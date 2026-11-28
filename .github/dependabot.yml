@@ -42,3 +42,35 @@ updates:
           - version-update:semver-major
           - version-update:semver-minor
           - version-update:semver-patch
+      # Changesets action v1.9.0 is contracted to CLI v2; v3 changes the
+      # coordinated release boundary.
+      - dependency-name: "@changesets/changelog-github"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@changesets/cli"
+        update-types:
+          - version-update:semver-major
+      # Root Bits UI remains on the separately qualified 2.19.5 contract.
+      - dependency-name: "bits-ui"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+      # TypeScript 7 splits the compiler into platform packages that are not
+      # yet portable through the independent package fixtures.
+      - dependency-name: "typescript"
+        update-types:
+          - version-update:semver-major
+      # CI and the validation image run Node 22, with package publication on
+      # Node 24; newer ambient Node APIs require a coordinated runtime update.
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
+      # Plugin v4 rewrites the maintained Svelte source inventory and needs a
+      # separately governed formatter migration.
+      - dependency-name: "prettier-plugin-svelte"
+        update-types:
+          - version-update:semver-major
+      # Prettier 3.10 rewrites the governed generated-spec inventory; retain the
+      # qualified 3.9.x formatter until that migration is reviewed separately.
+      - dependency-name: "prettier"
+        versions: [">=3.10.0"]

@@ -55,13 +55,14 @@ epoch. Start/status/cancel responses use the local task DTO, and cancellation is
 bodyless. Generated contracts and actual HTTP responses qualify these additions;
 native routes, persisted identities and companion formats remain unchanged.
 
-Local prepared generations add the disposable `local-reference-filter` redb4.3.0
-file and its SHA-256 sidecar. Its `JSTLRF1` metadata binds the selected 64-byte
-operation and lexical row count. Text lengths, lowercase text and sparse/dense
-4096-row substring postings are derived only; they change no native, companion,
-WAL, receipt, cursor or public DTO format. Upstream JJ format6 index files
-remain byte-identical and independently verified. Cache loss uses existing
-preparation; this local artifact is never imported into source JJ metadata.
+Under JST-COMPAT-003, local prepared generations add the disposable
+`local-reference-filter` redb5.0.0 file and its SHA-256 sidecar. Its `JSTLRF1`
+metadata binds the selected 64-byte operation and lexical row count. Text
+lengths, lowercase text and sparse/dense 4096-row substring postings are derived
+only; they change no native, companion, WAL, receipt, cursor or public DTO
+format. Upstream JJ format6 index files remain byte-identical and independently
+verified. Cache loss uses existing preparation; this local artifact is never
+imported into source JJ metadata.
 
 E-APP-RELOAD-001 adds version-1 runtime reload/status/outcome DTOs and the
 independent operator `manage-configuration` role. Format-2 TOML, native object,

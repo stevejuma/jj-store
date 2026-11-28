@@ -374,16 +374,12 @@ command but increased total runner use and complete PR wall time, so two shards
 remain selected. M30 stays In progress: the dispatched integrated full
 qualification and release gates remain outstanding.
 
-E-CI-COLD-RESPONSE-001 repairs two of five cold failures; three remained.
-E-CI-COLD-REFRESH-001 passes the external-publication timeout repair; project
-preview, reaction geometry and complete qualification remained open.
-
-E-CI-STORY-TURN-SELECTION-001 and E-CI-STORY-TURN-TYPECHECK-001 select the exact
-accessible turn identity without an unsupported role-query option. Required
-hosted checks pass; the cold and release gates remain independent.
-
-E-CI-COLD-PROJECT-ROUTE-001 passes the operation-pinned project/document cold
-gate. Reaction geometry and complete release qualification remain open.
+E-CI-COLD-RESPONSE-001 repairs two of five cold failures; three remained, while
+E-CI-COLD-REFRESH-001 passes the external-publication timeout repair.
+E-CI-STORY-TURN-SELECTION-001/E-CI-STORY-TURN-TYPECHECK-001 select the exact
+accessible turn identity and pass hosted checks. E-CI-COLD-PROJECT-ROUTE-001
+passes the operation-pinned project/document gate. Reaction geometry, other cold
+failures and complete release qualification remain open.
 
 E-PUBLIC-SURFACES-001 qualifies Pages, workflows, bounded image tags and eight
 checksummed native assets. E-CI-SCHEDULED-FRESHNESS-001 proves scheduled health;
@@ -391,8 +387,12 @@ E-DEPENDENCY-AUTOMATION-004 records unchanged Design Core 0.10.1 compatibility;
 E-CI-IMAGE-WEB-PLAYWRIGHT-001 records the missing hosted Chromium prerequisite.
 M30 remains In progress until exact-source GHCR and final release qualification.
 
-E-S6-UI-TOOLING-001/E-UI-VISIBLE-NAMES-001: Storybook 1047/0/2, web 114/0/1. M30
-remains in progress (E-DEPENDENCY-AUTOMATION-006, E-CI-COLD-BRANCH-GIT-001).
+E-S6-UI-TOOLING-001/E-UI-VISIBLE-NAMES-001: Storybook 1047/0/2, web 114/0/1
+(E-DEPENDENCY-AUTOMATION-006, E-CI-COLD-BRANCH-GIT-001).
+E-DEPENDENCY-AUTOMATION-007 combines compatible npm, Cargo and Actions updates,
+holds Changesets, Bits UI, TypeScript/Node type and formatter majors, and adapts
+rebuildable redb consumers to v5. M30 remains In progress pending required CI
+and the exact-source image; other release and platform gaps remain.
 <!-- generated-navigation -->
 
 ## Pages

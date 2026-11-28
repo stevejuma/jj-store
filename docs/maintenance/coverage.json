@@ -193,8 +193,8 @@
       "docs/site/technical/architecture.md"
     ],
     "review": {
-      "reason": "Reviewed redb 4.6 against version-independent custom index docs; fingerprint implementation sources only so Dependabot Cargo pins no longer invalidate the acknowledgement.",
-      "fingerprint": "73957f8f84f435a4fb5d54fd9343851cd4644e36d401881fbb90c56f02894f8c"
+      "reason": "Confirmed the redb 5 API adaptation preserves documented rebuildable index behavior, quotas, and formats; no guide change is required.",
+      "fingerprint": "fa8fe70316df1cecb33a47608df387fae2aca45fcf8e1a2b1bc3650becbabc5c"
     }
   },
   {

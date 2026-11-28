@@ -21,10 +21,10 @@ matching published tarball succeeds without provenance. A different tarball
 fails. This review does not rerun repository-wide heavy qualification or upload
 0.1.0 again.
 
-The M33 delivery checklist under `docs/maintenance` summarizes completed slices,
-current work, previews and remaining gates. Update its stable task IDs after
-verified implementation slices; canonical milestone ledgers retain status
-authority and evidence keeps original qualification failures visible.
+The M33 delivery checklist under `docs/maintenance` summarizes slices, previews
+and remaining gates; under JST-DOC-002, E-DEPENDENCY-AUTOMATION-007 refreshes
+custom-data-index coverage for redb 5 without guide changes. Update stable task
+IDs after verified slices; milestone ledgers retain authority and failures.
 
 E-FILE-HISTORY-001 records exact native file predicates and Notes'
 editor-following sidebar in that checklist. The local manual distinguishes

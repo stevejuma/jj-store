@@ -3,7 +3,9 @@
 //! postings are candidates only: exact text and pinned visible targets decide.
 use super::*;
 use crate::query::memory::Lease;
-use redb::{ReadOnlyDatabase, ReadableDatabase as _, ReadableTableMetadata as _};
+use redb::{
+    ReadOnlyDatabase, ReadableDatabase as _, ReadableTable as _, ReadableTableMetadata as _,
+};
 use sha2::{Digest as _, Sha256};
 use std::{
     collections::BTreeMap,
@@ -279,8 +281,9 @@ impl Reader {
         let header = table
             .get(b"selection".as_slice())
             .map_err(disk::db_error)?
-            .ok_or(Error::Corrupt)?;
-        let header = header.value();
+            .ok_or(Error::Corrupt)?
+            .value()
+            .to_owned();
         if header.len() != 76 || &header[..8] != MAGIC || &header[8..72] != selected.as_bytes() {
             return Err(Error::Corrupt);
         }
@@ -367,7 +370,7 @@ impl Reader {
             (true, Some(a)) => (Bound::Unbounded, Bound::Excluded(a.as_bytes())),
             _ => (Bound::Unbounded, Bound::Unbounded),
         };
-        let mut range = keys.range::<&[u8]>(bounds).map_err(disk::db_error)?;
+        let mut range = keys.range(bounds).map_err(disk::db_error)?;
         let start = if backward {
             range.next_back()
         } else {
@@ -401,7 +404,7 @@ impl Reader {
             },
         );
         let mut blocks = postings
-            .range::<&[u8]>(low.as_slice()..=high.as_slice())
+            .range(low.as_slice()..=high.as_slice())
             .map_err(disk::db_error)?;
         let mut result = Vec::with_capacity(limit);
         loop {

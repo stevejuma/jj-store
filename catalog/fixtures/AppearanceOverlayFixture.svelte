@@ -9,9 +9,8 @@
   import CommunitySearchCommand from "../../web/src/lib/ui/community-search-command/CommunitySearchCommand.svelte";
   import * as DropdownMenu from "@lapismd/design-core/shadcn/dropdown-menu";
   import { Button } from "@lapismd/design-core/shadcn/button";
-  let { initialTheme = buzzThemeNames[0]! } = $props<{
-    initialTheme?: string;
-  }>();
+  let { initialTheme = buzzThemeNames[0]! }: { initialTheme?: string } =
+    $props();
   const appearance = ownAppearance(
     createAppearanceStore(createMemoryStoryStorage()),
   );

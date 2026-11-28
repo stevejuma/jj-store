@@ -10,6 +10,7 @@ export default defineConfig({
   test: {
     projects: [
       {
+        extends: false,
         plugins: [svelte()],
         test: {
           name: "catalog-unit",
@@ -43,10 +44,10 @@ export default defineConfig({
                 : 0,
           setupFiles: [".storybook/vitest.setup.ts"],
           testTimeout: 60000,
+          fileParallelism: false,
           browser: {
             enabled: true,
             headless: true,
-            fileParallelism: false,
             provider: playwright({
               ...(process.env.PW_TEST_CONNECT_WS_ENDPOINT
                 ? {

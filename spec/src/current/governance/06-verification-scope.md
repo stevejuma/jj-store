@@ -7,6 +7,10 @@ regressions, workflow validation and an integrated hosted full run. Narrower PR
 selection remains disabled pending that run; local regressions establish neither
 full product qualification nor measured latency.
 
+E-DEPENDENCY-AUTOMATION-007 preserves JST-GOV-002/003/007: it begins at each
+failing dependency boundary, widens to clean governance/spec/release lanes and
+still requires the selected hosted checks before merge.
+
 Freshness evidence from a manual main run requires a successful complete gate
 and confirmation of the dispatch SHA in the same run attempt.
 
