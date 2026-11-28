@@ -80,30 +80,40 @@
       }),
     ).toHaveFocus();
     if (import.meta.env.MODE === "test") {
-      const { userEvent: pointer, page: browser } =
+      const { userEvent: browserEvent, page: browser } =
         await import("vitest/browser");
       const before = window.getBoundingClientRect();
-      await pointer.dragAndDrop(
-        window.querySelector<HTMLElement>("[data-floating-pane-header]")!,
-        canvasElement,
+      await browserEvent.pointer([
         {
-          sourcePosition: { x: 24, y: 16 },
-          targetPosition: { x: before.left + 100, y: before.top + 80 },
+          target: window.querySelector<HTMLElement>(
+            "[data-floating-pane-header]",
+          )!,
+          coords: { x: 24, y: 16 },
+          keys: "[MouseLeft>]",
         },
-      );
+        {
+          coords: { x: before.left + 100, y: before.top + 80 },
+          keys: "[/MouseLeft]",
+        },
+      ]);
       await waitFor(() =>
         expect(window.getBoundingClientRect().left).toBeGreaterThan(
           before.left + 20,
         ),
       );
       const moved = window.getBoundingClientRect();
-      await pointer.dragAndDrop(
-        within(window).getByRole("button", { name: "Resize floating pane se" }),
-        canvasElement,
+      await browserEvent.pointer([
         {
-          targetPosition: { x: moved.right - 70, y: moved.bottom - 60 },
+          target: within(window).getByRole("button", {
+            name: "Resize floating pane se",
+          }),
+          keys: "[MouseLeft>]",
         },
-      );
+        {
+          coords: { x: moved.right - 70, y: moved.bottom - 60 },
+          keys: "[/MouseLeft]",
+        },
+      ]);
       await waitFor(() =>
         expect(window.getBoundingClientRect().width).toBeLessThan(
           moved.width - 20,

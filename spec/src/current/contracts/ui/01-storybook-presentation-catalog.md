@@ -12,6 +12,10 @@ Under JST-UI-001, E-DEPENDENCY-AUTOMATION-007 adapts catalog configuration and
 typed fixtures to Vitest 5 and Svelte 5.59 without changing story ownership,
 interaction, accessibility or separate visual-approval gates.
 
+E-DEPENDENCY-AUTOMATION-009 uses Vitest 5 coordinate pointer input for floating
+pane drag and resize acceptance. Real press, move and release input, retained
+editor state, geometry and responsive bounds remain required.
+
 JST-UI-001 accessible names MUST retain the visible labels of cards, profile
 menus, search, stack actions and forge account/status and native identifier
 controls. Text-bearing controls derive names from their contents; search exposes
