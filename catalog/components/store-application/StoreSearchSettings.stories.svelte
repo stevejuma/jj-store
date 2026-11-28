@@ -220,7 +220,7 @@
     const budget = c.getByRole("spinbutton", { name: "Index budget" });
     await expect(budget).toHaveValue(512);
     await userEvent.click(
-      c.getByRole("combobox", { name: "Index budget unit: bytes" }),
+      c.getByRole("combobox", { name: "Index budget unit: MiB" }),
     );
     await userEvent.click(page.getByRole("option", { name: "GiB" }));
     await waitFor(() =>
