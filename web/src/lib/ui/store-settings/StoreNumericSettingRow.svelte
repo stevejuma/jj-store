@@ -186,7 +186,7 @@
               }}
             >
               <Select.Trigger
-                aria-label={`${label} unit`}
+                aria-label={`${label} unit: ${unit.label}`}
                 class="store-numeric-setting__unit-trigger"
                 >{unit.label}</Select.Trigger
               >

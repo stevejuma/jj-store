@@ -180,7 +180,7 @@
     const c = within(canvasElement),
       page = within(canvasElement.ownerDocument.body);
     await userEvent.click(
-      c.getByRole("combobox", { name: "Polling interval unit" }),
+      c.getByRole("combobox", { name: "Polling interval unit: ms" }),
     );
     await userEvent.click(page.getByRole("option", { name: "sec" }));
     await expect(
@@ -220,7 +220,7 @@
     const budget = c.getByRole("spinbutton", { name: "Index budget" });
     await expect(budget).toHaveValue(512);
     await userEvent.click(
-      c.getByRole("combobox", { name: "Index budget unit" }),
+      c.getByRole("combobox", { name: "Index budget unit: bytes" }),
     );
     await userEvent.click(page.getByRole("option", { name: "GiB" }));
     await waitFor(() =>

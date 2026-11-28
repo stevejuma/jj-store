@@ -389,7 +389,7 @@ M30 remains In progress until exact-source GHCR and final release qualification.
 
 E-S6-UI-TOOLING-001/E-UI-VISIBLE-NAMES-001: Storybook 1047/0/2, web 114/0/1
 (E-DEPENDENCY-AUTOMATION-006, E-CI-COLD-BRANCH-GIT-001).
-E-DEPENDENCY-AUTOMATION-007/010 combine compatible updates, hold Changesets,
+E-DEPENDENCY-AUTOMATION-007/010/011 combine compatible updates, hold Changesets,
 Bits UI, Svelte 5.58+, TypeScript/Node type and formatter majors, and adapt redb
 consumers to v5. M30 remains In progress pending required CI and the
 exact-source image; other release and platform gaps remain.

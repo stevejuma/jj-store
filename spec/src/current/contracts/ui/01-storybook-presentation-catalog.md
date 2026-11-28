@@ -19,6 +19,12 @@ E-DEPENDENCY-AUTOMATION-009 uses Vitest 5 coordinate pointer input for floating
 pane drag and resize acceptance. Real press, move and release input, retained
 editor state, geometry and responsive bounds remain required.
 
+E-DEPENDENCY-AUTOMATION-011 retains Axe 4.14 and repairs the visible-label
+regressions it detects. Numeric-unit and harness selectors include their current
+visible value, repository filter options include their displayed short identity,
+and the Thread Codebase trigger includes its visible count or add action in the
+accessible name. Existing intent, selection and exact identity semantics remain.
+
 JST-UI-001 accessible names MUST retain the visible labels of cards, profile
 menus, search, stack actions and forge account/status and native identifier
 controls. Text-bearing controls derive names from their contents; search exposes

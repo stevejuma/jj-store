@@ -35,7 +35,9 @@
       dialog.getByRole("button", { name: "Save workflow name" }),
     );
     await userEvent.click(dialog.getByRole("button", { name: "build build" }));
-    const unit = dialog.getByRole("combobox", { name: "Timeout unit" });
+    const unit = dialog.getByRole("combobox", {
+      name: "Timeout unit: sec",
+    });
     await expect(
       getComputedStyle(unit.closest('[data-slot="input-group-addon"]')!)
         .backgroundColor,

@@ -71,7 +71,8 @@ Search (index budget and worker limits) and Sync configuration adopt time units
 Changing the display unit does not modify a draft or enable Save. Fractional
 canonical values, unsafe values and values outside existing bounds remain
 invalid; never silently round or clamp them. Repeating display conversions are
-marked approximate beside the exact canonical value. Labels, help, bounds,
+marked approximate beside the exact canonical value. Unit-selector names retain
+both their field intent and visible current unit. Labels, help, bounds,
 validation and read-only/disabled states remain accessible. Optional sliders
 display both endpoint labels in the selected unit with compact formatting, using
 at most two decimal places. Tiny minima display as zero; a tiny nonzero maximum

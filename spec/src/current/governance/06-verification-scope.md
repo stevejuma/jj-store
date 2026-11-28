@@ -16,6 +16,11 @@ stale virtual-row DOM with the unchanged Native Activity contract. Repeated cold
 acceptance on 5.57.3 and the complete owning story file are required before the
 dependency hold can proceed to hosted qualification.
 
+E-DEPENDENCY-AUTOMATION-011 retains Axe 4.14 after its complete application
+browser run exposed six serious visible-label mismatches. Exact failing browser
+cases, directly affected Storybook accessibility surfaces and the complete
+application browser lane remain required; no Axe rule or assertion is waived.
+
 Freshness evidence from a manual main run requires a successful complete gate
 and confirmation of the dispatch SHA in the same run attempt.
 
