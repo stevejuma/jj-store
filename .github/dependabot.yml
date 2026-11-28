@@ -56,6 +56,10 @@ updates:
           - version-update:semver-major
           - version-update:semver-minor
           - version-update:semver-patch
+      # Svelte 5.58+ can leave TanStack virtual row DOM on the prior range
+      # after a scroll during continuation growth; retain the qualified 5.57.x.
+      - dependency-name: "svelte"
+        versions: [">=5.58.0"]
       # TypeScript 7 splits the compiler into platform packages that are not
       # yet portable through the independent package fixtures.
       - dependency-name: "typescript"

@@ -9,8 +9,11 @@ selector, interaction or accessibility waiver is accepted; visual approval
 remains separate.
 
 Under JST-UI-001, E-DEPENDENCY-AUTOMATION-007 adapts catalog configuration and
-typed fixtures to Vitest 5 and Svelte 5.59 without changing story ownership,
-interaction, accessibility or separate visual-approval gates.
+typed fixtures to Vitest 5. E-DEPENDENCY-AUTOMATION-010 retains Svelte 5.57.3
+after 5.59.1 and 5.59.2 intermittently left a continued virtual list rendering
+the prior scroll range at scroll offset zero. The original Native Activity
+continuation, bounded-row and return-to-first-row assertions remain required;
+story ownership, accessibility and separate visual approval are unchanged.
 
 E-DEPENDENCY-AUTOMATION-009 uses Vitest 5 coordinate pointer input for floating
 pane drag and resize acceptance. Real press, move and release input, retained
