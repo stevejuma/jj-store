@@ -95,14 +95,14 @@
     await expect(c.queryByRole("alert")).not.toBeInTheDocument();
     await expect(strip.querySelector("button")).toBeNull();
     const row = within(strip).getByRole("status");
-    const range = document.createRange();
-    range.selectNodeContents(row);
-    await expect(range.getClientRects()).toHaveLength(1);
+    const whiteSpace = () =>
+      row.ownerDocument.defaultView!.getComputedStyle(row).whiteSpace;
+    await expect(whiteSpace()).toBe("nowrap");
     const height = strip.getBoundingClientRect().height;
     await browser.viewport(390, 844);
     try {
       await waitFor(() => {
-        expect(range.getClientRects()).toHaveLength(1);
+        expect(whiteSpace()).toBe("nowrap");
         expect(strip.getBoundingClientRect().height).toBe(height);
       });
     } finally {

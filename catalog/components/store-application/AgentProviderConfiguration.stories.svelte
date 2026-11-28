@@ -131,7 +131,7 @@
     const fields = rows.querySelectorAll('[data-slot="field"]');
     await expect(getComputedStyle(fields[1]).borderTopWidth).toBe("1px");
     for (const control of rows.querySelectorAll(".store-work__control"))
-      await expect(getComputedStyle(control).justifyContent).toBe("flex-end");
+      await expect(getComputedStyle(control).justifyContent).toBe("flow-end");
     await expect(
       p
         .getByRole("textbox", { name: "Agent name" })

@@ -41,6 +41,7 @@
 
 spec/.generated/
 .qmd/index.sqlite*
+.qmd/*.lock.sqlite*
 
 .release/
 
