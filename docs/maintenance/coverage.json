@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed browsing, editing, settings and conversion against the source-owned accessibility repairs: visible labels, exact native-ID copy, multi-select filters, drafts, menu actions and workflow history retain their documented operations and permissions. This refresh acknowledges source coverage; complete UI, native and publication qualification remains separate.",
-      "fingerprint": "242a8fc4a67a261d68c4f81498da5a5b5398afab35ad8b3422cf0ef5e8c00ad3"
+      "reason": "Story locator now matches the existing visible MiB unit; application behavior and documentation are unchanged.",
+      "fingerprint": "f604f20f06423e8fcb993a3fea75e8afd653407a6aaaf0ddd2b466ad7f3d0a2f"
     }
   },
   {
