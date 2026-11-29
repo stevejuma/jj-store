@@ -30,8 +30,10 @@ move its persisted data or introduce a new configuration format.
 **Add server** above Help saves a device-local connection outside repositories.
 Selecting a server scopes its repositories, projects, agents and directory to
 that installation. Appearance remains device-owned. Public selection and
-destinations resume after restart; sign in again because credentials are
-memory-only. Unknown connections require explicit recovery.
+destinations resume after restart. A direct same-origin authenticated server
+restores its encrypted first-party browser session; proxied connections retain
+their separate memory-only bearer session and require sign-in again. Unknown
+connections require explicit recovery.
 
 The gateway's activity WebSocket uses the registered remote origin and retained
 installation identity. It never forwards the local browser's Origin or local
@@ -75,7 +77,10 @@ unchanged.
 `[access]` uses `mode = "local-trusted"` or `"authenticated"`. LocalTrusted
 names installation/catalog files, `rpc_socket` and `permission`. Authenticated
 access names installation/catalog files and uses repository-scoped credentials
-at request time. Changing a mode is not a supported implicit state migration.
+at request time. Browser login exchanges one validated credential for an opaque
+seven-day session under `state_dir/browser-sessions`; its key and encrypted
+records are owner-only private installation state, not repository objects.
+Changing a mode is not a supported implicit state migration.
 
 `[storage]` uses `mode = "embedded-rustfs"`, `"filesystem"`, or the retained
 `"external-s3"` schema. Managed RustFS names its runtime executable, persistent

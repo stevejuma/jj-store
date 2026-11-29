@@ -146,11 +146,11 @@ test("LocalTrusted bootstrap exposes Projects for several repositories", async (
 test("authenticated bootstrap accepts one token and exposes every authorized repository", async () => {
   const second = "cd".repeat(16);
   const token = "manual-token";
-  const seen: { path: string; headers: Headers }[] = [];
+  const seen: { path: string; init?: RequestInit; headers: Headers }[] = [];
   const controller = createProductionStoreController({
     fetcher: async (input, init) => {
       const path = String(input);
-      seen.push({ path, headers: new Headers(init?.headers) });
+      seen.push({ path, init, headers: new Headers(init?.headers) });
       if (path === "/v1/bootstrap")
         return response({
           version: 1,
@@ -159,6 +159,13 @@ test("authenticated bootstrap accepts one token and exposes every authorized rep
           backups: [],
           capabilities: {},
         });
+      if (path === "/v1/session" && init?.method === "GET")
+        return new Response(JSON.stringify({ code: "session_required" }), {
+          status: 401,
+          headers: { "content-type": "application/json" },
+        });
+      if (path === "/v1/session" && init?.method === "POST")
+        return response({ version: 1, authenticated: true });
       if (path.startsWith("/v1/repositories?"))
         return response({
           version: 1,
@@ -190,7 +197,11 @@ test("authenticated bootstrap accepts one token and exposes every authorized rep
       throw new Error(`unexpected request ${path}`);
     },
   });
-  await ready(() => controller.state.accessMode === "authenticated");
+  await ready(
+    () =>
+      controller.state.accessMode === "authenticated" &&
+      controller.state.status.connection === "disconnected",
+  );
   await controller.actions.connect({ repository: "", token });
   expect(controller.state.status.connection).toBe("disconnected");
   expect(controller.state.repositories.map(({ name }) => name)).toEqual([
@@ -206,7 +217,78 @@ test("authenticated bootstrap accepts one token and exposes every authorized rep
     name: "lapis/two",
     permission: "write",
   });
-  for (const request of seen.filter(({ path }) => path !== "/v1/bootstrap"))
-    expect(request.headers.get("authorization")).toBe(`Bearer ${token}`);
+  const login = seen.find(
+    ({ path, init }) => path === "/v1/session" && init?.method === "POST",
+  );
+  expect(JSON.parse(String(login?.init?.body))).toEqual({ token });
+  for (const request of seen.filter(
+    ({ path }) => path !== "/v1/bootstrap" && path !== "/v1/session",
+  )) {
+    expect(request.headers.has("authorization")).toBe(false);
+    expect(request.init?.credentials).toBe("same-origin");
+  }
   controller.actions.destroy();
+});
+
+test("authenticated bootstrap restores its secure browser session after a cold refresh", async () => {
+  let sessionChecks = 0;
+  const seen: { path: string; init?: RequestInit; headers: Headers }[] = [];
+  const fetcher: typeof fetch = async (input, init) => {
+    const path = String(input);
+    seen.push({ path, init, headers: new Headers(init?.headers) });
+    if (path === "/v1/bootstrap")
+      return response({
+        version: 1,
+        access_mode: "authenticated",
+        storage: { ready: true },
+        backups: [],
+        capabilities: {},
+      });
+    if (path === "/v1/session") {
+      sessionChecks += 1;
+      return response({ version: 1, authenticated: true });
+    }
+    if (path.startsWith("/v1/repositories?"))
+      return response({
+        version: 1,
+        generation: 1,
+        repositories: [
+          { id: repository, name: "lapis/one", permission: "read" },
+        ],
+      });
+    if (path.endsWith("/capabilities"))
+      return response({
+        typed_mutations: [],
+        conflict_resolution_actions: [],
+        conflict_upload_bytes: 0,
+        search: false,
+      });
+    if (path.endsWith("/snapshot"))
+      return response({
+        repository,
+        epoch: "ef".repeat(16),
+        position: 0,
+        revision: 0,
+        heads: [],
+      });
+    if (path.includes("/events"))
+      return new Response("", {
+        headers: { "content-type": "text/event-stream" },
+      });
+    throw new Error(`unexpected request ${path}`);
+  };
+
+  for (let refresh = 0; refresh < 2; refresh += 1) {
+    const controller = createProductionStoreController({ fetcher });
+    await ready(() => controller.state.status.connection === "connected");
+    expect(controller.state.authenticated).toBe(true);
+    expect(controller.state.member.status).toContain("secure browser session");
+    controller.actions.destroy();
+  }
+
+  expect(sessionChecks).toBe(2);
+  for (const request of seen.filter(({ path }) => path !== "/v1/bootstrap")) {
+    expect(request.headers.has("authorization")).toBe(false);
+    expect(request.init?.credentials).toBe("same-origin");
+  }
 });

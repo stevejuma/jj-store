@@ -1,0 +1,360 @@
+use super::*;
+use jj_store_service::{
+    directory::{
+        Caller, Directory, DirectoryReceipt, DirectoryRequest, EmojiSelection, IdentityBinding,
+        LibraryEmoji, Media, PublicProfile, UserProfile,
+    },
+    registry::{RegistrySnapshot, RepositoryEntry, RepositoryRegistry},
+};
+use std::{collections::BTreeMap, sync::Mutex};
+use tokio_tungstenite::{
+    connect_async,
+    tungstenite::{Message as Wire, client::IntoClientRequest as _},
+};
+use tower::ServiceExt as _;
+
+#[derive(Default)]
+struct Registry;
+
+#[async_trait::async_trait]
+impl RepositoryRegistry for Registry {
+    async fn snapshot(
+        &self,
+        _: Option<m::TokenId>,
+    ) -> std::result::Result<RegistrySnapshot, jj_store_service::registry::Error> {
+        Ok(RegistrySnapshot {
+            generation: 1,
+            repositories: Vec::<RepositoryEntry>::new(),
+        })
+    }
+
+    async fn reserve(
+        &self,
+        _: m::RepositoryId,
+        _: String,
+    ) -> std::result::Result<(), jj_store_service::registry::Error> {
+        unreachable!()
+    }
+
+    async fn register(
+        &self,
+        _: m::RepositoryId,
+        _: String,
+        _: Option<m::TokenId>,
+    ) -> std::result::Result<(), jj_store_service::registry::Error> {
+        unreachable!()
+    }
+
+    async fn token_candidate(
+        &self,
+        _: m::RepositoryId,
+        _: m::TokenId,
+        _: bool,
+    ) -> std::result::Result<(), jj_store_service::registry::Error> {
+        unreachable!()
+    }
+}
+
+struct TestDirectory {
+    token: m::TokenId,
+    principal: m::PrincipalId,
+}
+
+impl TestDirectory {
+    fn caller(&self, caller: &Caller) -> jj_store_service::directory::Result<m::PrincipalId> {
+        match caller {
+            Caller::Token(token) if token.id() == self.token => Ok(self.principal),
+            _ => Err(jj_store_service::directory::Error::Denied),
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl Directory for TestDirectory {
+    async fn principal(
+        &self,
+        caller: &Caller,
+    ) -> jj_store_service::directory::Result<m::PrincipalId> {
+        self.caller(caller)
+    }
+
+    async fn profile(&self, _: &Caller) -> jj_store_service::directory::Result<UserProfile> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn profiles(
+        &self,
+        _: &Caller,
+        _: Vec<m::PrincipalId>,
+    ) -> jj_store_service::directory::Result<Vec<PublicProfile>> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn emojis(&self, _: &Caller) -> jj_store_service::directory::Result<Vec<LibraryEmoji>> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn emoji_snapshot(
+        &self,
+        _: &Caller,
+        _: m::RequestId,
+        _: &str,
+    ) -> jj_store_service::directory::Result<EmojiSelection> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn media(&self, _: &Caller, _: &str) -> jj_store_service::directory::Result<Media> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn execute(
+        &self,
+        _: &Caller,
+        _: DirectoryRequest,
+    ) -> jj_store_service::directory::Result<DirectoryReceipt> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn receipt(
+        &self,
+        _: &Caller,
+        _: m::RequestId,
+    ) -> jj_store_service::directory::Result<Option<DirectoryReceipt>> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn identities(
+        &self,
+        _: &Caller,
+    ) -> jj_store_service::directory::Result<Vec<IdentityBinding>> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn enroll(
+        &self,
+        _: &Caller,
+        _: m::RequestId,
+        _: m::PrincipalId,
+        _: &BearerToken,
+        _: Option<u64>,
+    ) -> jj_store_service::directory::Result<DirectoryReceipt> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+
+    async fn revoke(
+        &self,
+        _: &Caller,
+        _: m::RequestId,
+        _: m::TokenId,
+    ) -> jj_store_service::directory::Result<DirectoryReceipt> {
+        Err(jj_store_service::directory::Error::Denied)
+    }
+}
+
+#[derive(Default)]
+struct TestSessions {
+    records: Mutex<BTreeMap<String, BearerToken>>,
+}
+
+#[async_trait::async_trait]
+impl Sessions for TestSessions {
+    async fn create(&self, token: BearerToken) -> std::result::Result<String, ()> {
+        let id = format!("{:064x}", self.records.lock().unwrap().len() + 1);
+        self.records.lock().unwrap().insert(id.clone(), token);
+        Ok(id)
+    }
+
+    async fn resolve(&self, id: &str) -> Option<BearerToken> {
+        self.records.lock().unwrap().get(id).cloned()
+    }
+
+    async fn revoke(&self, id: &str) {
+        assert!(
+            self.records.lock().unwrap().remove(id).is_some(),
+            "logout attempted to revoke an unknown browser session"
+        );
+    }
+}
+
+fn request(method: &str, path: &str, content_length: usize) -> axum::http::request::Builder {
+    axum::http::Request::builder()
+        .method(method)
+        .uri(path)
+        .header(header::HOST, "jj.ju.ma")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header(header::CONTENT_TYPE, "application/json")
+        .header(header::CONTENT_LENGTH, content_length.to_string())
+}
+
+#[tokio::test]
+async fn login_cookie_authenticates_reads_conflicts_with_bearer_and_logout_revokes() {
+    let root = tempfile::tempdir().unwrap();
+    let token = BearerToken::generate().unwrap();
+    let sessions = Arc::new(TestSessions::default());
+    let api = HttpApi::with_search(
+        None,
+        root.path().into(),
+        Config {
+            origin: "https://jj.ju.ma".into(),
+            registry: Some(Arc::new(Registry)),
+            directory: Some(Arc::new(TestDirectory {
+                token: token.id(),
+                principal: m::PrincipalId::new([7; 16]),
+            })),
+            browser_sessions: Some(sessions.clone()),
+            ..Default::default()
+        },
+        BTreeMap::new(),
+    )
+    .unwrap();
+    let previous = Sessions::create(sessions.as_ref(), token.clone())
+        .await
+        .unwrap();
+    let exposed = token.expose();
+    let login_body = serde_json::json!({"token": exposed.as_str()}).to_string();
+    let login = request("POST", "/v1/session", login_body.len())
+        .header(header::COOKIE, format!("{COOKIE}={previous}"))
+        .body(Body::from(login_body))
+        .unwrap();
+    let response = api.router().oneshot(login).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let set_cookie = response.headers()[header::SET_COOKIE].to_str().unwrap();
+    assert!(set_cookie.contains("Path=/"));
+    assert!(set_cookie.contains("Secure"));
+    assert!(set_cookie.contains("HttpOnly"));
+    assert!(set_cookie.contains("SameSite=Strict"));
+    let cookie = set_cookie.split(';').next().unwrap().to_owned();
+    assert!(!sessions.records.lock().unwrap().contains_key(&previous));
+    assert_eq!(sessions.records.lock().unwrap().len(), 1);
+
+    let repositories = axum::http::Request::builder()
+        .uri("/v1/repositories")
+        .header(header::HOST, "jj.ju.ma")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header(header::COOKIE, &cookie)
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        api.router().oneshot(repositories).await.unwrap().status(),
+        StatusCode::OK
+    );
+
+    let conflict = axum::http::Request::builder()
+        .uri("/v1/repositories")
+        .header(header::HOST, "jj.ju.ma")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header(header::COOKIE, &cookie)
+        .header(
+            header::AUTHORIZATION,
+            format!("Bearer {}", exposed.as_str()),
+        )
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        api.router().oneshot(conflict).await.unwrap().status(),
+        StatusCode::FORBIDDEN
+    );
+
+    let logout = request("POST", "/v1/session/logout", 2)
+        .header(header::COOKIE, &cookie)
+        .body(Body::from("{}"))
+        .unwrap();
+    let response = api.router().oneshot(logout).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    assert!(
+        response.headers()[header::SET_COOKIE]
+            .to_str()
+            .unwrap()
+            .contains("Max-Age=0")
+    );
+    assert!(sessions.records.lock().unwrap().is_empty());
+
+    let stale = axum::http::Request::builder()
+        .uri("/v1/session")
+        .header(header::HOST, "jj.ju.ma")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header(header::COOKIE, cookie)
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        api.router().oneshot(stale).await.unwrap().status(),
+        StatusCode::UNAUTHORIZED
+    );
+}
+
+#[tokio::test]
+async fn websocket_accepts_cookie_session_without_bearer_in_hello() {
+    use futures::{SinkExt as _, StreamExt as _};
+
+    let root = tempfile::tempdir().unwrap();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let origin = format!("http://{}", listener.local_addr().unwrap());
+    let token = BearerToken::generate().unwrap();
+    let sessions = Arc::new(TestSessions::default());
+    let id = Sessions::create(sessions.as_ref(), token.clone())
+        .await
+        .unwrap();
+    let api = HttpApi::with_search(
+        None,
+        root.path().into(),
+        Config {
+            origin: origin.clone(),
+            registry: Some(Arc::new(Registry)),
+            directory: Some(Arc::new(TestDirectory {
+                token: token.id(),
+                principal: m::PrincipalId::new([7; 16]),
+            })),
+            browser_sessions: Some(sessions),
+            ..Default::default()
+        },
+        BTreeMap::new(),
+    )
+    .unwrap();
+    let task = tokio::spawn(async move {
+        axum::serve(listener, api.router()).await.unwrap();
+    });
+    let protocol = crate::application_events::websocket::PROTOCOL;
+    let mut request = format!("{}/v1/events/ws", origin.replace("http:", "ws:"))
+        .into_client_request()
+        .unwrap();
+    request
+        .headers_mut()
+        .insert(header::ORIGIN, origin.parse().unwrap());
+    request
+        .headers_mut()
+        .insert(header::SEC_WEBSOCKET_PROTOCOL, protocol.parse().unwrap());
+    request
+        .headers_mut()
+        .insert("sec-fetch-site", "same-origin".parse().unwrap());
+    request
+        .headers_mut()
+        .insert("sec-fetch-mode", "websocket".parse().unwrap());
+    request
+        .headers_mut()
+        .insert("sec-fetch-dest", "empty".parse().unwrap());
+    request
+        .headers_mut()
+        .insert(header::COOKIE, format!("{COOKIE}={id}").parse().unwrap());
+    let (mut socket, response) = connect_async(request).await.unwrap();
+    assert_eq!(response.headers()[header::SEC_WEBSOCKET_PROTOCOL], protocol);
+    socket
+        .send(Wire::Text(
+            serde_json::json!({"version":1,"token":null,"after":null})
+                .to_string()
+                .into(),
+        ))
+        .await
+        .unwrap();
+    let message = tokio::time::timeout(Duration::from_secs(2), socket.next())
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
+    let frame: serde_json::Value = serde_json::from_str(message.to_text().unwrap()).unwrap();
+    assert_eq!(frame["event"]["type"], "ready");
+    task.abort();
+}

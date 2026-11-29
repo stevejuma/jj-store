@@ -15658,6 +15658,28 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
 }
 ```
 
+## Session
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "authenticated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "authenticated"
+  ]
+}
+```
+
 ## ApplicationFreshnessEvent
 
 ```text

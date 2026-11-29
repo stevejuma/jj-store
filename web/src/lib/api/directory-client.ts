@@ -6,6 +6,7 @@ export type DirectoryRequest = Exact<
   >["content"]["application/json"]
 >;
 import { ApiError, decode, pretty, responseBytes } from "./client.js";
+import { bearerCredential, credentialMode } from "./credentials.js";
 /** Installation transport shares admission, memory-only credentials and cancellation. */
 export class DirectoryClient {
   readonly lifetime = new AbortController();
@@ -20,14 +21,15 @@ export class DirectoryClient {
   ): Promise<Response> {
     const token = this.token();
     const headers: Record<string, string> = { "x-jj-store-protocol": "1" };
-    if (token) headers.authorization = `Bearer ${token}`;
+    const bearer = bearerCredential(token);
+    if (bearer) headers.authorization = `Bearer ${bearer}`;
     if (body !== undefined) headers["content-type"] = "application/json";
     if (bytes) headers["content-type"] = "application/octet-stream";
     const response = await this.fetcher(`/v1/directory/${path}`, {
       method: body === undefined && !bytes ? "GET" : "POST",
       headers,
       body: bytes ?? (body === undefined ? undefined : pretty(body)),
-      credentials: "omit",
+      credentials: credentialMode(token),
       redirect: "error",
       cache: "no-store",
       signal: AbortSignal.any([

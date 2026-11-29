@@ -22,8 +22,10 @@ an already-running service.
 Inject credentials from the appropriate private secret facility into the process
 that needs them. Put the variable's name in configuration, not its value. Do not
 place secrets in command arguments, repository files, URLs, copied logs or
-browser storage. Browser tokens remain in memory. Logging out does not remove an
-inherited environment override from your shell.
+browser storage. A same-origin authenticated browser holds the manual bearer
+credential only long enough to exchange it for a Secure, HttpOnly session and
+persists only a non-credential sentinel. Logging out revokes that server-side
+session; it does not remove an inherited environment override from your shell.
 
 The external-storage schema additionally accepts environment references for
 access key, secret key and optional session token. Those belong to server-side

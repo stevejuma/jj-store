@@ -4,6 +4,11 @@ import { storeErrorMessage } from "./store-error.js";
 import type { ProductionStoreState } from "./production-store-state.svelte.js";
 import type { ProjectsHubController } from "./projects-hub-types.js";
 import type { StoreRoute } from "./contracts.js";
+import {
+  browserSessionCredential,
+  createBrowserSession,
+  isBrowserSessionCredential,
+} from "../api/browser-session.js";
 export function createProductionConnect(context: {
   data: ProductionStoreState;
   route: () => StoreRoute;
@@ -17,12 +22,14 @@ export function createProductionConnect(context: {
   discovery: (abort: AbortController) => void;
   token: (token: string) => void;
   fetcher?: typeof fetch;
+  browserSessions?: boolean;
   events?(token: string): Promise<void>;
 }) {
   return async (repository: string, token: string | null) => {
     const { data, projects } = context;
+    let credential = token;
     const authenticating =
-      data.accessMode === "authenticated" && token !== null;
+      data.accessMode === "authenticated" && credential !== null;
     if (!authenticating && context.route().globalSettings) {
       data.status.connection = "disconnected";
       data.status.navigation = "ready";
@@ -56,17 +63,29 @@ export function createProductionConnect(context: {
     data.status.connection = "connecting";
     data.status.repositories = "loading";
     try {
-      await context.events?.(token);
+      if (
+        context.browserSessions &&
+        credential !== null &&
+        !isBrowserSessionCredential(credential)
+      ) {
+        await createBrowserSession(
+          credential,
+          context.fetcher,
+          discovery.signal,
+        );
+        credential = browserSessionCredential;
+      }
+      await context.events?.(credential!);
       if (ticket !== context.version()) return;
       const repositories = await loadRepositories(
-        token,
+        credential,
         context.fetcher,
         discovery.signal,
       );
       if (ticket !== context.version()) return;
       data.repositories = repositories.map((candidate) => ({ ...candidate }));
       data.status.repositories = data.repositories.length ? "ready" : "empty";
-      context.token(token);
+      context.token(credential!);
       if (
         context.route().globalSettings ||
         context.route().page === "workflows" ||
@@ -91,7 +110,7 @@ export function createProductionConnect(context: {
         if (context.route().page === "projects") await projects.restore();
         else await projects.openHub();
         data.status.connection = "disconnected";
-      } else await context.connectRepository(selected.id, token);
+      } else await context.connectRepository(selected.id, credential);
     } catch (cause) {
       context.disconnect(storeErrorMessage(cause), cause instanceof ApiError);
       data.status.connection = "failed";

@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed capture-control and import journal guard release with inherited descriptors. Lifecycle guidance now states completed-operation lock release and exact unknown-outcome retry; TOML fields, environment names, reload, authority and credential rules remain unchanged.",
-      "fingerprint": "f0de42f796817d855e5035d460eac1a048898e2a28bb0dc0326fcb565098d28e"
+      "reason": "Reviewed encrypted browser-session persistence under state_dir, reload lifecycle and credential custody; no new TOML or environment secret.",
+      "fingerprint": "632ca7002609ab2f9d52cd59c59c2e9e02ac9f542a91fdee62cf917bb848aed5"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed hmac 0.13 KeyInit imports for HTTP cursor signatures. Admission, wire format, and route contracts are unchanged, so the transport and security pages stay accurate.",
-      "fingerprint": "6d581d7f2bf41d62afc7c35b48d99374cb55a287bddc96baa8f45faa810c5f06"
+      "reason": "Reviewed first-party session routes, opaque cookie REST/WebSocket authentication, bearer ambiguity denial and unchanged external bearer and LocalTrusted transports.",
+      "fingerprint": "5460ccf2135a7d18e7679d643353f757326529c4d230ca1e6d133ab0e63cd1f2"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Story locator now matches the existing visible MiB unit; application behavior and documentation are unchanged.",
-      "fingerprint": "f604f20f06423e8fcb993a3fea75e8afd653407a6aaaf0ddd2b466ad7f3d0a2f"
+      "reason": "Reviewed hosted sign-in exchange, reload restoration and explicit sign-out while retaining proxied connection behavior.",
+      "fingerprint": "b6a750893def7cdb9c5e4e4b4aeb997ea2c8e1e6f49417aed5641766ca8fb1d5"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated the locked OpenAPI artifact after property ordering changed. Parsed documents are structurally identical across all 204 paths; authorization, wire DTOs and the transport reference remain unchanged.",
-      "fingerprint": "78d2eabb59dd3a0c931579fd9beb88a263bcf85f3a3c53cbf986f212939440fd"
+      "reason": "Reviewed additive browser-session OpenAPI routes and cookie security scheme, regenerated installation/types references and retained CLI command contracts.",
+      "fingerprint": "cc48dfb0e0c838aabff5b9b1687b0414041c5cc7c3df954621ae84081206fb35"
     }
   },
   {

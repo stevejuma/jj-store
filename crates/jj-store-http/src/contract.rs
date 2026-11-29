@@ -355,6 +355,43 @@ impl Document {
             );
         }
     }
+    pub(crate) fn browser_session_endpoint<Q: JsonSchema, R: JsonSchema>(
+        &mut self,
+        method: &str,
+        path: &str,
+        id: &str,
+    ) {
+        self.endpoint::<Q, R>(method, path, id, Reply::Json(200));
+        let item = self.paths.get_mut(&format!("/v1{path}")).unwrap();
+        for verb in if method == "get" {
+            vec!["get", "head"]
+        } else {
+            vec![method]
+        } {
+            let operation = item.get_mut(verb).unwrap();
+            operation["tags"] = json!(["sessions"]);
+            operation["security"] = if method == "post" && path == "/session" {
+                json!([{}, {"browserSession":[]}])
+            } else {
+                json!([{"browserSession":[]}])
+            };
+            operation["description"] = json!(match (method, path) {
+                ("get", "/session") =>
+                    "Reports whether the opaque first-party browser session is current. The server resolves the Secure, HttpOnly cookie to repository credentials; bearer material is never returned to the browser.",
+                ("post", "/session") =>
+                    "Exchanges one repository Bearer credential for a new opaque first-party browser session after proving repository access. An existing browser session is rotated. The credential is accepted only in this bounded JSON body and is not retained by the web client.",
+                ("post", "/session/logout") =>
+                    "Revokes the presented opaque first-party browser session and expires its Secure, HttpOnly cookie. Repository Bearer credentials remain independently revocable.",
+                _ => unreachable!("unknown browser-session contract"),
+            });
+            operation["responses"]["401"]["description"] =
+                json!(if method == "post" && path == "/session" {
+                    "The supplied repository credential is missing, invalid, expired or revoked."
+                } else {
+                    "The opaque browser session is missing, expired or revoked."
+                });
+        }
+    }
     pub(crate) fn local_endpoint<Q: JsonSchema, R: JsonSchema>(
         &mut self,
         method: &str,
@@ -445,12 +482,13 @@ impl Document {
         );
         json!({"openapi":"3.1.0", "jsonSchemaDialect":"https://json-schema.org/draft/2020-12/schema",
             "info":{"title":"jj-store application API", "version":"1.0.0", "license":{"name":"Apache-2.0","identifier":"Apache-2.0"},
-                "description":"Native JJ read and typed mutation contracts. Access is deployment-dependent: authenticated deployments require repository Bearer credentials, while LocalTrusted installations admit only protected literal-loopback requests and bind an installation principal. Tokens never appear in paths, query strings or cookies. Shared deployments require TLS. Numeric JSON values retain Rust widths: clients must handle precision beyond JavaScript safe integers explicitly."},
-            "servers":[{"url":"/"}], "tags":[{"name":"reads"},{"name":"mutations"},{"name":"search"},{"name":"collaboration"}],
+                "description":"Native JJ read and typed mutation contracts. Access is deployment-dependent: authenticated deployments accept repository Bearer credentials and first-party opaque browser sessions, while LocalTrusted installations admit only protected literal-loopback requests and bind an installation principal. Bearer material never appears in paths, query strings or browser cookies. Shared browser deployments require HTTPS. Numeric JSON values retain Rust widths: clients must handle precision beyond JavaScript safe integers explicitly."},
+            "servers":[{"url":"/"}], "tags":[{"name":"reads"},{"name":"mutations"},{"name":"search"},{"name":"collaboration"},{"name":"sessions"}],
             "security":[],
             "x-jj-store-access-policies":["authenticated","local_trusted"],
             "paths":self.paths,
-            "components":{"securitySchemes":{"repositoryBearer":{"type":"http","scheme":"bearer","description":"Revocable repository-scoped token; read routes require read permission, mutation routes require write permission."}},
+            "components":{"securitySchemes":{"repositoryBearer":{"type":"http","scheme":"bearer","description":"Revocable repository-scoped token; read routes require read permission, mutation routes require write permission."},
+                "browserSession":{"type":"apiKey","in":"cookie","name":crate::browser_session::COOKIE,"description":"Opaque Secure, HttpOnly, SameSite=Strict first-party session. Server-side state resolves to repository credentials and expires after seven days."}},
                 "schemas":self.output.take_definitions(true)}})
     }
 }
@@ -481,6 +519,7 @@ fn non_null(mut value: Value) -> Value {
 pub fn openapi() -> Value {
     let mut document = Document::new();
     routes::document(&mut document);
+    crate::browser_session::document(&mut document);
     crate::application_events::document(&mut document);
     crate::local_browser::document(&mut document);
     crate::capture_management::document(&mut document);

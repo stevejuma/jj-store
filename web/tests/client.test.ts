@@ -89,6 +89,7 @@ test("bootstrap_and_local_clients_use_protocol_binding_without_credentials", asy
     );
   };
   const result = await bootstrap(fetcher);
+  assert.equal(requests[0]?.credentials, "same-origin");
   assert.equal(result.access_mode, "local_trusted");
   assert.equal((await repositories(null, fetcher))[0]?.name, "Local");
   const client = new Client(repo, null, () => {}, fetcher);

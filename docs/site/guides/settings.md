@@ -63,6 +63,11 @@ path or endpoint to copy the complete value. Workflow host fields appear only
 under **Local service → Workflows**, keeping Launch focused on service,
 installation and access configuration.
 
+On an authenticated first-party server, **Sign out** in that same profile menu
+revokes the opaque browser session and clears protected repository state. The
+underlying bearer credential is not stored in browser settings and is not
+returned by session status. LocalTrusted installations have no bearer sign-out.
+
 Global Settings links record the section and tab, for example
 `#/settings?section=agents&tab=runtimes`. Reload restores that page, and a root
 app restart resumes the last open Settings destination. An explicit link takes

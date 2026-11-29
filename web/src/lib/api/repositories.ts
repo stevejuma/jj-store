@@ -1,4 +1,5 @@
 import { ApiError, decode, responseBytes, type Model } from "./client.js";
+import { bearerCredential, credentialMode } from "./credentials.js";
 
 export type RepositoryPage = Model<"RepositoryPage">;
 export type RepositorySummary = Omit<
@@ -18,9 +19,10 @@ async function page(
   const query = new URLSearchParams({ limit: "100" });
   if (cursor) query.set("cursor", cursor);
   const headers: Record<string, string> = { "x-jj-store-protocol": "1" };
-  if (token) headers.authorization = `Bearer ${token}`;
+  const bearer = bearerCredential(token);
+  if (bearer) headers.authorization = `Bearer ${bearer}`;
   const response = await fetcher(`/v1/repositories?${query}`, {
-    credentials: "omit",
+    credentials: credentialMode(token),
     redirect: "error",
     cache: "no-store",
     signal,

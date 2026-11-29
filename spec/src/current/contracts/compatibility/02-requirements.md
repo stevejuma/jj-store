@@ -84,5 +84,7 @@ than merging existing sessions or changing the interpretation of an old receipt.
 Focused authenticated compatibility now covers private registry initialization,
 case-sensitive slash-separated aliases, one manual token with independent
 repository permissions and revocation, forged-secret rejection, cursor reset,
-and memory-only browser selection. It does not qualify an external S3 provider,
-public shared listener, OIDC, Linux package or deployment topology.
+and an encrypted persistent browser-session exchange with reload restoration and
+explicit logout. This is additive to the unchanged bearer HTTP/CLI and
+LocalTrusted admission contracts. It does not yet qualify an external S3
+provider, public shared listener, OIDC, Linux package or deployment topology.

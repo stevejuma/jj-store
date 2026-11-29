@@ -15,6 +15,7 @@ import type { createProductionStoreReader } from "./production-store-reader.svel
 import type { ProductionStoreState } from "./production-store-state.svelte.js";
 import { storeErrorMessage } from "./http-store-data-source.js";
 import type { createStoreRouteHistory } from "./store-route-history.svelte.js";
+import { initializeAuthenticatedBrowserStore } from "./production-browser-sessions.js";
 
 type History = ReturnType<typeof createStoreRouteHistory>;
 type Reader = ReturnType<typeof createProductionStoreReader>;
@@ -125,6 +126,7 @@ export async function initializeProductionStore(options: {
   connect: (repository: string, token: string | null) => Promise<void>;
   fetcher?: typeof fetch;
   signal: AbortSignal;
+  browserSessions?: boolean;
   events?(supported: boolean, token: string | null | undefined): Promise<void>;
 }) {
   options.data.status.connection = "connecting";
@@ -160,9 +162,14 @@ export async function initializeProductionStore(options: {
       return;
     }
     if (bootstrap.access_mode === "authenticated") {
-      options.data.repositories = [];
-      options.data.status.repositories = "idle";
-      options.data.status.connection = "disconnected";
+      await initializeAuthenticatedBrowserStore({
+        data: options.data,
+        enabled: options.browserSessions,
+        repository: options.history.route.repository,
+        connect: options.connect,
+        fetcher: options.fetcher,
+        signal: options.signal,
+      });
       return;
     }
     options.data.status.repositories = "loading";
@@ -199,6 +206,7 @@ export function startProductionStoreLifecycle(options: {
   restore: () => Promise<void>;
   fetcher?: typeof fetch;
   signal: AbortSignal;
+  browserSessions?: boolean;
   events?(supported: boolean, token: string | null | undefined): Promise<void>;
 }) {
   if (options.history.error)
@@ -250,15 +258,6 @@ export function createProductionSelections(
     ),
     branchActions: createProductionBranchActions(context),
   };
-}
-
-export function authorizationReady(
-  data: ProductionStoreState,
-  token: string | null,
-) {
-  return (
-    data.storageReady && (data.accessMode === "local_trusted" || token !== null)
-  );
 }
 
 export function controllerAbortScopes() {

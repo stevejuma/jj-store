@@ -15,6 +15,15 @@ are checked before use; redirects, arbitrary targets and LocalTrusted authority
 are refused. Tokens and connection handles remain in memory. Browser admission,
 CSP and repository authorization remain enforced on both sides.
 
+The direct first-party authenticated origin additionally exposes
+`POST /v1/session`, `GET /v1/session` and `POST /v1/session/logout`. Login
+proves the submitted bearer credential through current repository discovery,
+then rotates an opaque Secure, HttpOnly cookie. REST requests use the cookie
+without an Authorization header; the application-events WebSocket omits its
+hello token and resolves the same server-side session. Presenting bearer and
+cookie credentials together is rejected. The bearer contract for CLI and
+external API clients is unchanged.
+
 Authenticated agent APIs additionally enforce operator agent/principal
 allowlists. Private native Unix sockets delegate the initiating principal's
 current repository grants to admitted workspaces, without process-supplied

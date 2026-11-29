@@ -1,5 +1,6 @@
 //! One-way freshness delivery; the only client message is bounded authentication.
 use super::*;
+use axum::Extension;
 use axum::extract::ws::{CloseFrame, Message, WebSocket, WebSocketUpgrade};
 use futures::{SinkExt, StreamExt};
 
@@ -40,6 +41,7 @@ pub(crate) fn admission(request: &axum::extract::Request) -> Result<()> {
 
 pub(super) async fn upgrade(
     ExtractState(state): ExtractState<Arc<State>>,
+    credential: Option<Extension<crate::browser_session::Credential>>,
     ws: WebSocketUpgrade,
 ) -> Result<Response> {
     let permit = state
@@ -54,8 +56,15 @@ pub(super) async fn upgrade(
         .on_upgrade(move |mut socket| async move {
             // Unlike HTTP response-body admission, this permit owns the upgraded socket.
             let _permit = permit;
-            let result =
-                tokio::time::timeout(state.config.event_lifetime, run(&state, &mut socket)).await;
+            let result = tokio::time::timeout(
+                state.config.event_lifetime,
+                run(
+                    &state,
+                    &mut socket,
+                    crate::browser_session::websocket_credential(credential),
+                ),
+            )
+            .await;
             let code = match result {
                 Ok(Ok(())) | Err(_) => 1000,
                 Ok(Err(error)) => match error.into_response().status() {
@@ -76,7 +85,11 @@ pub(super) async fn upgrade(
         .into_response())
 }
 
-async fn run(state: &Arc<State>, socket: &mut WebSocket) -> Result<()> {
+async fn run(
+    state: &Arc<State>,
+    socket: &mut WebSocket,
+    browser: Option<BearerToken>,
+) -> Result<()> {
     let mut subscription = tokio::time::timeout(IO_TIMEOUT, async {
         let Some(Ok(Message::Text(text))) = socket.recv().await else {
             return Err(Error::invalid());
@@ -90,8 +103,17 @@ async fn run(state: &Arc<State>, socket: &mut WebSocket) -> Result<()> {
             return Err(Error::invalid());
         }
         let mut headers = HeaderMap::new();
+        if hello.token.is_some() && browser.is_some() {
+            return Err(Error::denied());
+        }
         if let Some(token) = hello.token {
             let mut value = format!("Bearer {token}")
+                .parse::<axum::http::HeaderValue>()
+                .map_err(|_| Error::invalid())?;
+            value.set_sensitive(true);
+            headers.insert(header::AUTHORIZATION, value);
+        } else if let Some(token) = browser {
+            let mut value = format!("Bearer {}", token.expose().as_str())
                 .parse::<axum::http::HeaderValue>()
                 .map_err(|_| Error::invalid())?;
             value.set_sensitive(true);

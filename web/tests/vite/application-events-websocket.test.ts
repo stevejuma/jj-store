@@ -3,6 +3,7 @@ import { websocketApplicationEvents } from "../../src/lib/api/application-events
 import { ApplicationEventHub } from "../../src/lib/api/application-event-hub.js";
 import { sharedApplicationEvents } from "../../src/lib/api/shared-application-events.js";
 import { EventSocket, installSockets } from "./event-websocket-fixture.js";
+import { browserSessionCredential } from "../../src/lib/api/credentials.js";
 const prefix = `jse1:${"aa".repeat(16)}:${"bb".repeat(16)}:`;
 const ready = {
   id: `${prefix}0`,
@@ -44,6 +45,17 @@ test("credentials and resume cursor travel only in the first message; heartbeat 
   f.socket.onclose?.({ code: 1000 });
   await f.promise;
   expect(f.socket.close).toHaveBeenCalledOnce();
+});
+test("secure browser sessions authenticate the socket with its cookie, not the hello frame", async () => {
+  const f = fixture(browserSessionCredential);
+  f.socket.onopen?.();
+  expect(JSON.parse(f.socket.send.mock.calls[0]![0])).toEqual({
+    version: 1,
+    token: null,
+    after: `${prefix}0`,
+  });
+  f.abort.abort();
+  await expect(f.promise).rejects.toMatchObject({ name: "AbortError" });
 });
 test("abort, silent startup and stalled delivery all release their sockets", async () => {
   const f = fixture();

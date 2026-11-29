@@ -35,6 +35,12 @@ or tray actions reopen the window. Explicit Quit ends the owning process
 lifetime. An interrupted command retains normal unknown-outcome semantics—window
 closure cannot prove that a mutation was rejected.
 
+Authenticated serving opens an owner-only browser-session key and encrypted
+record directory beneath private installation state. Records survive a normal
+server restart for at most seven days, fail closed after expiry or tampering and
+are removed on logout. They resolve only to the existing repository bearer
+policy and are excluded from repository objects and portable backup data.
+
 Capture-control and import operations release their private coordination locks
 when their owning guard ends. A descriptor briefly inherited while starting a
 subprocess cannot prolong a completed operation. Unknown outcomes still retain

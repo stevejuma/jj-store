@@ -514,6 +514,14 @@ pub(super) async fn prepare(
             local_workspaces,
             storage_ready: true,
             backups,
+            browser_sessions: matches!(http_access, HttpAccess::Authenticated)
+                .then(|| {
+                    crate::browser_sessions::BrowserSessions::open(state.join("browser-sessions"))
+                        .map(|sessions| {
+                            Arc::new(sessions) as Arc<dyn jj_store_http::BrowserSessions>
+                        })
+                })
+                .transpose()?,
             concurrency: config.limits.concurrent_requests.min(64),
             timeout,
             read: jj_store_service::reads::ReadLimits {

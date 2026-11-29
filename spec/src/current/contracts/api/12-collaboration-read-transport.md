@@ -11,9 +11,13 @@
 `GET /v1/repos/{repo}/reviews/threads/{thread}`, are bounded collaboration
 routes. LocalTrusted admits them through the existing literal-loopback
 protection and installation principal, without a bearer credential.
-Authenticated deployments retain their repository bearer policy. Both modes
+Authenticated deployments retain their repository bearer policy and may resolve
+the same policy through an opaque first-party browser session. Both modes
 require current repository read permission before and after every root-pinned
-read.
+read. Retained session, transcript, tool, association, checkpoint, review and
+workflow reads never depend on a local capture provider, directory watcher or
+agent runner being available; those optional execution capabilities may report
+unavailable without suppressing committed read data.
 
 The JSON response contains version 1, an exact AgentStore read snapshot, bounded
 session summaries and an optional continuation. The snapshot carries repository,

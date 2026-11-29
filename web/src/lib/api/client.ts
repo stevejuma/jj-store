@@ -1,6 +1,7 @@
 import { ApiError } from "./api-error.js";
 export { ApiError } from "./api-error.js";
 import { readReactionAsset } from "./reaction-asset.js";
+import { bearerCredential, credentialMode } from "./credentials.js";
 import { parse, stringify } from "lossless-json";
 import type { components } from "./generated";
 
@@ -102,11 +103,12 @@ export class Client {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(query))
       if (value !== undefined) params.set(key, String(value));
+    const bearer = bearerCredential(this.#token);
     const response = await this.fetcher(
       `${url}${params.size ? `?${params}` : ""}`,
       {
         ...init,
-        credentials: "omit",
+        credentials: credentialMode(this.#token),
         redirect: "error",
         cache: "no-store",
         signal: AbortSignal.any([
@@ -117,9 +119,7 @@ export class Client {
         headers: {
           ...init.headers,
           "x-jj-store-protocol": "1",
-          ...(this.#token === null
-            ? {}
-            : { authorization: `Bearer ${this.#token}` }),
+          ...(bearer === null ? {} : { authorization: `Bearer ${bearer}` }),
         },
       },
     );

@@ -1,4 +1,5 @@
 import { ApiError, decode } from "./client.js";
+import { bearerCredential } from "./credentials.js";
 import {
   applicationEvents,
   validateApplicationEvent,
@@ -65,7 +66,9 @@ export function websocketApplicationEvents(
       if (socket.protocol !== "jj-store-events-v1" || socket.url !== url.href)
         return finish(new ApiError("invalid_application_event"));
       // Never put credentials into URLs, subprotocols, storage or diagnostics.
-      socket.send(JSON.stringify({ version: 1, token, after }));
+      socket.send(
+        JSON.stringify({ version: 1, token: bearerCredential(token), after }),
+      );
     };
     socket.onmessage = ({ data }) => {
       try {

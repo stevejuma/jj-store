@@ -38,6 +38,15 @@ that account for automation. There is no plaintext credential fallback inside
 the checkout. LocalTrusted rejects login/logout because it does not use that
 bearer credential profile.
 
+The first-party authenticated web application submits a manual bearer credential
+once to `POST /v1/session`. After current repository discovery is proved, the
+server rotates any previous session and returns only the opaque
+`__Host-jj-store-session` Secure, HttpOnly, SameSite=Strict cookie. The browser
+stores no bearer material; reload checks `GET /v1/session`, REST and WebSocket
+reads resolve the cookie server-side, and sign-out revokes it through
+`POST /v1/session/logout`. Supplying both cookie and Authorization credentials
+is denied. Bearer CLI and API clients remain independent.
+
 ## Authorization during long-lived work
 
 Authorization precedes object, history, staging, search, preview and publication

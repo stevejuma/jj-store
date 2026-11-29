@@ -154,7 +154,7 @@ export function productionStoreView(
       status: options.connected
         ? data.accessMode === "local_trusted"
           ? `${data.status.live} · trusted local access`
-          : `${data.status.live} · token held in memory`
+          : `${data.status.live} · secure browser session`
         : "No repository session",
     },
     status: data.status,
