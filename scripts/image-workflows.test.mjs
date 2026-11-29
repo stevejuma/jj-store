@@ -22,3 +22,12 @@ test("local candidates stay loadable while registry images retain attestations",
     assert.equal(published.with.sbom, true, `${path} SBOM`);
   }
 });
+
+test("server container installs its runtime D-Bus library before dropping privileges", () => {
+  const dockerfile = readFileSync("Dockerfile", "utf8");
+  assert.match(dockerfile, /^FROM debian:12-slim@sha256:[a-f0-9]{64}$/m);
+  const install = dockerfile.indexOf("libdbus-1-3");
+  const nonroot = dockerfile.indexOf("USER 65532:65532");
+  assert.ok(install >= 0 && install < nonroot);
+  assert.match(dockerfile, /rm -rf \/var\/lib\/apt\/lists\/\*/);
+});

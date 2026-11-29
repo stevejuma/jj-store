@@ -1,7 +1,10 @@
 FROM scratch AS qualified-payload
 COPY .release/image/ /payload/
 
-FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
+FROM debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y ca-certificates libdbus-1-3 \
+    && rm -rf /var/lib/apt/lists/*
 LABEL org.opencontainers.image.source="https://github.com/stevejuma/jj-store" \
       org.opencontainers.image.description="Authenticated native JJ server with external RustFS" \
       org.opencontainers.image.licenses="Apache-2.0"
