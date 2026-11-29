@@ -7,6 +7,20 @@ regressions, workflow validation and an integrated hosted full run. Narrower PR
 selection remains disabled pending that run; local regressions establish neither
 full product qualification nor measured latency.
 
+E-DEPENDENCY-AUTOMATION-007 preserves JST-GOV-002/003/007: it begins at each
+failing dependency boundary, widens to clean governance/spec/release lanes and
+still requires the selected hosted checks before merge.
+
+E-DEPENDENCY-AUTOMATION-010 rejects the Svelte 5.58+ intake after reproducing
+stale virtual-row DOM with the unchanged Native Activity contract. Repeated cold
+acceptance on 5.57.3 and the complete owning story file are required before the
+dependency hold can proceed to hosted qualification.
+
+E-DEPENDENCY-AUTOMATION-011 retains Axe 4.14 after its complete application
+browser run exposed six serious visible-label mismatches. Exact failing browser
+cases, directly affected Storybook accessibility surfaces and the complete
+application browser lane remain required; no Axe rule or assertion is waived.
+
 Freshness evidence from a manual main run requires a successful complete gate
 and confirmation of the dispatch SHA in the same run attempt.
 

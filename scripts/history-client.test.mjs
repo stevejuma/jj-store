@@ -49,7 +49,7 @@ test("history package exports built independent entries and matches its native s
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.exports["."].import, "./dist/index.js");
   assert.equal(pkg.exports["./tauri"].types, "./dist/tauri.d.ts");
-  assert.deepEqual(pkg.dependencies, { "lossless-json": "^4.3.1" });
+  assert.deepEqual(pkg.dependencies, { "lossless-json": "^4.3.4" });
   for (const field of ["peerDependencies", "optionalDependencies"])
     assert.deepEqual(pkg[field] ?? {}, {});
   assert.equal(pkg.scripts.postinstall, undefined);

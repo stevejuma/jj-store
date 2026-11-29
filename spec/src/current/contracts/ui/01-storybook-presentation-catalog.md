@@ -8,6 +8,23 @@ stack recovery retains its disappearance assertion with a bounded async wait. No
 selector, interaction or accessibility waiver is accepted; visual approval
 remains separate.
 
+Under JST-UI-001, E-DEPENDENCY-AUTOMATION-007 adapts catalog configuration and
+typed fixtures to Vitest 5. E-DEPENDENCY-AUTOMATION-010 retains Svelte 5.57.3
+after 5.59.1 and 5.59.2 intermittently left a continued virtual list rendering
+the prior scroll range at scroll offset zero. The original Native Activity
+continuation, bounded-row and return-to-first-row assertions remain required;
+story ownership, accessibility and separate visual approval are unchanged.
+
+E-DEPENDENCY-AUTOMATION-009 uses Vitest 5 coordinate pointer input for floating
+pane drag and resize acceptance. Real press, move and release input, retained
+editor state, geometry and responsive bounds remain required.
+
+E-DEPENDENCY-AUTOMATION-011 retains Axe 4.14 and repairs the visible-label
+regressions it detects. Numeric-unit and harness selectors include their current
+visible value, repository filter options include their displayed short identity,
+and the Thread Codebase trigger includes its visible count or add action in the
+accessible name. Existing intent, selection and exact identity semantics remain.
+
 JST-UI-001 accessible names MUST retain the visible labels of cards, profile
 menus, search, stack actions and forge account/status and native identifier
 controls. Text-bearing controls derive names from their contents; search exposes

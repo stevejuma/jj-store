@@ -521,6 +521,12 @@ test("cold LocalTrusted Threads shell settings references scoped search and repl
     page.getByRole("heading", { name: "release planning", exact: true }),
   ).toBeVisible();
   await expect(page.locator("body")).not.toHaveCSS("pointer-events", "none");
+  await expect(
+    page.getByRole("button", {
+      name: "Thread repositories: Codebase · 1",
+      exact: true,
+    }),
+  ).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto("/#/projects?tab=projects");
   const rail = page.getByRole("complementary", {

@@ -25,9 +25,10 @@ bounded content Scroll Area are client presentation only. Existing conditional
 saves, explicit activation requirements, stale-response rejection and exact
 pending request identities are unchanged; no API or persisted format is added.
 
-E-NUMERIC-SETTINGS-001 retains JST-API-001/004 canonical integer units, ranges,
-conditional save and authorization contracts. Repository numeric units and
-per-field Reset modify draft presentation only. Search Save/Apply and Sync
+E-NUMERIC-SETTINGS-001 and E-DEPENDENCY-AUTOMATION-011 retain JST-API-001/004
+canonical integer units, ranges, conditional save and authorization contracts.
+Repository numeric units, accessible current-unit names and per-field Reset
+modify draft presentation only. Search Save/Apply and Sync
 save/explicit-activation semantics, request identities and configuration formats
 remain unchanged; invalid converted drafts cannot be silently rounded into valid
 saves.

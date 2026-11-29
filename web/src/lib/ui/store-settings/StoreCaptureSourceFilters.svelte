@@ -17,13 +17,16 @@
     repositories?: string[];
     repositoryOptions: CaptureSourceFilterOption[];
   } = $props();
+  const harnessLabel = $derived(
+    captureSourceHarnesses.find((option) => option.value === harness)?.label ??
+      harness,
+  );
 </script>
 
 <div class="store-capture-sources__filters" aria-label="Source table filters">
   <Select.Root type="single" bind:value={harness}>
-    <Select.Trigger aria-label="Filter by harness"
-      >{captureSourceHarnesses.find((h) => h.value === harness)
-        ?.label}</Select.Trigger
+    <Select.Trigger aria-label={`Filter by harness: ${harnessLabel}`}
+      >{harnessLabel}</Select.Trigger
     >
     <Select.Content aria-label="Capture source harnesses"
       ><Select.Group

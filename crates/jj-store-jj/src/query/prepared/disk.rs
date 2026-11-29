@@ -40,13 +40,13 @@ struct BoundedFile {
     space: Arc<Space>,
 }
 impl StorageBackend for BoundedFile {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
         self.inner.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
         self.inner.read(offset, out)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> std::result::Result<(), redb::BackendError> {
         let mut size = self.size.lock().unwrap();
         let growth = len.saturating_sub(*size);
         self.space.reserve(growth)?;
@@ -58,10 +58,10 @@ impl StorageBackend for BoundedFile {
         *size = len;
         Ok(())
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
         self.inner.sync_data()
     }
-    fn write(&self, offset: u64, data: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, data: &[u8]) -> std::result::Result<(), redb::BackendError> {
         let mut size = self.size.lock().unwrap();
         let end = offset
             .checked_add(data.len() as u64)
@@ -72,7 +72,7 @@ impl StorageBackend for BoundedFile {
         *size = (*size).max(end);
         self.inner.write(offset, data)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
         self.inner.close()
     }
     fn try_lock_range(
@@ -130,7 +130,7 @@ impl Disk {
         builder.set_cache_size(8 * 1024 * 1024);
         let db = builder
             .create_with_backend(BoundedFile {
-                inner: redb::backends::FileBackend::new(file).map_err(db_error)?,
+                inner: redb::backends::FileBackend::new(file),
                 size: Mutex::new(0),
                 space,
             })
@@ -220,7 +220,7 @@ impl Disk {
     }
     pub fn after(&self, table: Table, key: &[u8]) -> Result<Option<Row>> {
         self.table(table)?
-            .range::<&[u8]>((Bound::Excluded(key), Bound::Unbounded))
+            .range((Bound::Excluded(key), Bound::Unbounded))
             .map_err(db_error)?
             .next()
             .transpose()
@@ -263,15 +263,18 @@ mod tests {
             .unwrap();
         let space = Space::new(4096);
         let backend = BoundedFile {
-            inner: redb::backends::FileBackend::new(file).unwrap(),
+            inner: redb::backends::FileBackend::new(file),
             size: Mutex::new(0),
             space: space.clone(),
         };
         backend.set_len(4000).unwrap();
         backend.write(3999, &[1]).unwrap();
-        assert_eq!(io_error(backend.set_len(4097).unwrap_err()), Error::Limit);
         assert_eq!(
-            io_error(backend.write(4096, &[1]).unwrap_err()),
+            io_error(backend.set_len(4097).unwrap_err().into()),
+            Error::Limit
+        );
+        assert_eq!(
+            io_error(backend.write(4096, &[1]).unwrap_err().into()),
             Error::Limit
         );
         assert_eq!(std::fs::metadata(&path).unwrap().len(), 4000);

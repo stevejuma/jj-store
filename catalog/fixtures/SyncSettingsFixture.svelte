@@ -11,13 +11,13 @@
     supported = true,
     configured = true,
     failed = false,
-  } = $props<{
+  }: {
     embedded?: boolean;
     loading?: boolean;
     supported?: boolean;
     configured?: boolean;
     failed?: boolean;
-  }>();
+  } = $props();
   let settings = $state<SyncSettings>(
     untrack(() => ({
       ...emptySyncSettings(),

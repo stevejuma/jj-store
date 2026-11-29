@@ -57,8 +57,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed immutable ancestral-head selection with capture-independent publication review: unique maximal history reads preserve pinned commits, exact intents, capture leases, divergent refusal and working files.",
-      "fingerprint": "85311b793f10a5e3a4101e9a73c655a860c3380c625563e0dd815d306f7714ff"
+      "reason": "Confirmed redb 5 changes only disposable prepared scratch internals; local, Git, and conversion guide behavior remains unchanged.",
+      "fingerprint": "4d5c5357953813a3b64882f9fec3c6067e98af00eae78be5c48901d6a2bb1943"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed browsing, editing, settings and conversion against the source-owned accessibility repairs: visible labels, exact native-ID copy, multi-select filters, drafts, menu actions and workflow history retain their documented operations and permissions. This refresh acknowledges source coverage; complete UI, native and publication qualification remains separate.",
-      "fingerprint": "242a8fc4a67a261d68c4f81498da5a5b5398afab35ad8b3422cf0ef5e8c00ad3"
+      "reason": "Story locator now matches the existing visible MiB unit; application behavior and documentation are unchanged.",
+      "fingerprint": "f604f20f06423e8fcb993a3fea75e8afd653407a6aaaf0ddd2b466ad7f3d0a2f"
     }
   },
   {
@@ -193,8 +193,8 @@
       "docs/site/technical/architecture.md"
     ],
     "review": {
-      "reason": "Reviewed redb 4.6 against version-independent custom index docs; fingerprint implementation sources only so Dependabot Cargo pins no longer invalidate the acknowledgement.",
-      "fingerprint": "73957f8f84f435a4fb5d54fd9343851cd4644e36d401881fbb90c56f02894f8c"
+      "reason": "Confirmed the redb 5 API adaptation preserves documented rebuildable index behavior, quotas, and formats; no guide change is required.",
+      "fingerprint": "fa8fe70316df1cecb33a47608df387fae2aca45fcf8e1a2b1bc3650becbabc5c"
     }
   },
   {
@@ -272,8 +272,8 @@
     ],
     "pages": ["docs/site/technical/local.md"],
     "review": {
-      "reason": "Reviewed @lapismd/jj-history 0.2.0 public publishConfig against unchanged local history manual: admitted heads/open/status/read/blame/close contracts and explicit handle closure remain as documented.",
-      "fingerprint": "a4956a9fecbb9c4aa8e855cfff325fd2e945e4bfc926948dd3ab8a1c2ca668c7"
+      "reason": "Confirmed lossless-json 4.3.4 preserves the published jj-history exports, native schema handling, admitted history operations, and explicit handle closure.",
+      "fingerprint": "f6dfbf6f27f889647cd46a202bb1022582fdb3e399dafc53ed891fc53b52b0cf"
     }
   }
 ]

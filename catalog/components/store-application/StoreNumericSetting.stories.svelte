@@ -2,6 +2,8 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect, userEvent, waitFor, within } from "storybook/test";
   import NumericSettingFixture from "../../fixtures/NumericSettingFixture.svelte";
+  const pollingUnit = /^Polling interval unit: (?:ms|sec|min)$/;
+  const byteUnit = /^Maximum text file size unit: (?:bytes|KiB|MiB|GiB)$/;
   const { Story } = defineMeta({
     parameters: {
       jjStoreStory: {
@@ -23,7 +25,7 @@
     await expect(
       c.queryByRole("button", { name: "Reset Polling interval to default" }),
     ).toBeNull();
-    const unit = c.getByRole("combobox", { name: "Polling interval unit" });
+    const unit = c.getByRole("combobox", { name: pollingUnit });
     await userEvent.click(unit);
     await userEvent.click(page.getByRole("option", { name: "sec" }));
     await waitFor(() => expect(page.queryByRole("listbox")).toBeNull());
@@ -74,9 +76,7 @@
   play={async ({ canvasElement }) => {
     const c = within(canvasElement),
       page = within(canvasElement.ownerDocument.body);
-    await userEvent.click(
-      c.getByRole("combobox", { name: "Maximum text file size unit" }),
-    );
+    await userEvent.click(c.getByRole("combobox", { name: byteUnit }));
     await userEvent.click(page.getByRole("option", { name: "KiB" }));
     await waitFor(() => expect(page.queryByRole("listbox")).toBeNull());
     const input = c.getByRole("spinbutton");
@@ -112,9 +112,7 @@
       page = within(canvasElement.ownerDocument.body);
     await userEvent.click(c.getByRole("spinbutton"));
     await userEvent.tab();
-    await expect(
-      c.getByRole("combobox", { name: "Polling interval unit" }),
-    ).toHaveFocus();
+    await expect(c.getByRole("combobox", { name: pollingUnit })).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() => expect(page.queryByRole("listbox")).toBeNull());
@@ -131,9 +129,7 @@
   play={async ({ canvasElement }) => {
     const c = within(canvasElement);
     await expect(c.getByRole("spinbutton")).toBeDisabled();
-    await expect(
-      c.getByRole("combobox", { name: "Polling interval unit" }),
-    ).toBeDisabled();
+    await expect(c.getByRole("combobox", { name: pollingUnit })).toBeDisabled();
     await expect(
       c.getByRole("button", { name: "Reset Polling interval to default" }),
     ).toBeDisabled();
@@ -145,9 +141,7 @@
   play={async ({ canvasElement }) => {
     const c = within(canvasElement);
     await expect(c.getByRole("spinbutton")).toHaveAttribute("readonly");
-    await expect(
-      c.getByRole("combobox", { name: "Polling interval unit" }),
-    ).toBeDisabled();
+    await expect(c.getByRole("combobox", { name: pollingUnit })).toBeDisabled();
     await expect(
       c.getByRole("button", { name: "Reset Polling interval to default" }),
     ).toBeDisabled();
@@ -193,7 +187,7 @@
       ),
     );
     await userEvent.tab();
-    const unit = c.getByRole("combobox", { name: "Polling interval unit" });
+    const unit = c.getByRole("combobox", { name: pollingUnit });
     await expect(unit).toHaveFocus();
     await waitFor(() => expect(getComputedStyle(unit).boxShadow).toBe("none"));
     await expect(getComputedStyle(group).borderRightColor).toBe(border);
@@ -217,14 +211,11 @@
     const { userEvent: pointer } = await import("vitest/browser");
     const c = within(canvasElement);
     await pointer.hover(c.getByRole("button", { name: "Save" }));
-    for (const name of [
-      "Polling interval unit",
-      "Reset Polling interval to default",
-    ]) {
-      const control = c.getByRole(
-        name === "Polling interval unit" ? "combobox" : "button",
-        { name },
-      );
+    for (const [role, name] of [
+      ["combobox", pollingUnit],
+      ["button", "Reset Polling interval to default"],
+    ] as const) {
+      const control = c.getByRole(role, { name });
       const background = getComputedStyle(control).backgroundColor;
       await pointer.hover(control);
       await waitFor(() =>
@@ -277,14 +268,11 @@
     ]) {
       await waitFor(() =>
         expect(
-          getComputedStyle(
-            c.getByRole("combobox", { name: "Polling interval unit" }),
-          ).pointerEvents,
+          getComputedStyle(c.getByRole("combobox", { name: pollingUnit }))
+            .pointerEvents,
         ).toBe("auto"),
       );
-      await userEvent.click(
-        c.getByRole("combobox", { name: "Polling interval unit" }),
-      );
+      await userEvent.click(c.getByRole("combobox", { name: pollingUnit }));
       await userEvent.click(page.getByRole("option", { name: unit }));
       await waitFor(() => expect(page.queryByRole("listbox")).toBeNull());
       await expect(range.children[0]).toHaveTextContent(minimum);
@@ -320,14 +308,11 @@
     ]) {
       await waitFor(() =>
         expect(
-          getComputedStyle(
-            c.getByRole("combobox", { name: "Maximum text file size unit" }),
-          ).pointerEvents,
+          getComputedStyle(c.getByRole("combobox", { name: byteUnit }))
+            .pointerEvents,
         ).toBe("auto"),
       );
-      await userEvent.click(
-        c.getByRole("combobox", { name: "Maximum text file size unit" }),
-      );
+      await userEvent.click(c.getByRole("combobox", { name: byteUnit }));
       await userEvent.click(page.getByRole("option", { name: unit }));
       await waitFor(() => expect(page.queryByRole("listbox")).toBeNull());
       await expect(range.children[0]).toHaveTextContent(minimum);

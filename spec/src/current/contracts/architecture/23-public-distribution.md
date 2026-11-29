@@ -1,15 +1,15 @@
 # Public distribution and release orchestration
 
 [Qualified automation](32-version-pr-authentication.md) retains all gates.
-
-E-DEPENDENCY-AUTOMATION-003 retains Core 0.7.0 and root Bits UI 2.19.5 while
-publishing Mira 0.1.4 with its verified Bits UI 2.20.2 patch. Core 0.7.4 stays
-held after its accessibility failure; the private root remains a non-publishing
-consumer. Frozen installs and source/attempt-bound artifacts remain required.
-E-UI-CATALOG-HELP-001 leaves JST-ARCH-005 publication gates unchanged.
-E-VAULT-BACKUP-021 retains exact source and sibling pins when Docker validation
-runs from a separate Jujutsu workspace. The explicit generic Rust lane uses
-managed Cargo and the existing disk reserve; publication gates are unchanged.
+E-DEPENDENCY-AUTOMATION-003 keeps Core 0.7.0 and root Bits UI 2.19.5; Mira 0.1.4
+uses verified Bits UI 2.20.2. Core 0.7.4 failed accessibility, the private root
+does not publish, and frozen source/attempt-bound installs remain required.
+E-DEPENDENCY-AUTOMATION-007/008/010 combine safe updates, pin Playwright 1.65.1
+and retain Svelte 5.57.3; Svelte 5.58+ leaves virtual rows stale after continued
+list growth. Changesets v2, Bits UI 2.19.5, TypeScript 5/Node types 24 and
+Svelte formatter v3 stay held. Exact assertions and hosted shards remain
+required. E-UI-CATALOG-HELP-001/E-VAULT-BACKUP-021 preserve gates, workspace
+pins and managed-Cargo reserve.
 
 JST-ARCH-006's injectable core is a coordinated library package under the
 existing JST-ARCH-005 release policy. Source extraction and package checks do

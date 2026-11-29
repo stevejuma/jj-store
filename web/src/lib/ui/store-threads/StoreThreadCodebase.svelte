@@ -63,7 +63,7 @@
           variant="secondary"
           size="xs"
           class="conversation-context-trigger"
-          aria-label="Thread repositories"
+          aria-label={`Thread repositories: ${members.length ? `Codebase · ${members.length}` : "Add repositories"}`}
           ><FolderGitIcon
             data-icon="inline-start"
             aria-hidden="true"

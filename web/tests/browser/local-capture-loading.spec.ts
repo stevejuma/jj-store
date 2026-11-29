@@ -177,7 +177,9 @@ test("cold grouped Codex configuration and harness-filtered source table retain 
   await page.getByRole("tab", { name: "Sources", exact: true }).click();
   const table = page.getByRole("table", { name: "Capture sources" });
   await expect(table.locator("tbody > tr")).toHaveCount(3);
-  const filter = page.getByRole("button", { name: "Filter by harness" });
+  const filter = page.getByRole("button", {
+    name: /^Filter by harness: (?:All harnesses|Codex|Cursor|OpenCode)$/,
+  });
   await filter.click();
   await expect(
     page.getByRole("listbox", { name: "Capture source harnesses" }),
@@ -375,7 +377,10 @@ test("cold repository source filtering composes with status and harness filters"
   ).toBeVisible();
   await search.fill("");
   await page
-    .getByRole("option", { name: "Previously bound repository", exact: true })
+    .getByRole("option", {
+      name: "Previously bound repository dededede",
+      exact: true,
+    })
     .click();
   await expect(repositoryFilter).toHaveText(
     "Filter by source repository: 2 repositories",
@@ -396,7 +401,9 @@ test("cold repository source filtering composes with status and harness filters"
   });
   await search.press("Escape");
   await expect(repositoryFilter).toBeFocused();
-  await page.getByRole("button", { name: "Filter by harness" }).click();
+  await page
+    .getByRole("button", { name: "Filter by harness: All harnesses" })
+    .click();
   await page.getByRole("option", { name: "Codex", exact: true }).click();
   await page
     .getByRole("button", { name: /^Filter by source status: / })
@@ -414,7 +421,10 @@ test("cold repository source filtering composes with status and harness filters"
     }),
   ).toBeVisible();
   await page
-    .getByRole("option", { name: "Previously bound repository", exact: true })
+    .getByRole("option", {
+      name: "Previously bound repository dededede",
+      exact: true,
+    })
     .click();
   await expect(
     page.getByText("No sources match these filters", { exact: true }),

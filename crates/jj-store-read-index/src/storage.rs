@@ -1,5 +1,5 @@
 use crate::{Error, Index, MAX_BYTES, Result, Row, SCHEMA};
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{

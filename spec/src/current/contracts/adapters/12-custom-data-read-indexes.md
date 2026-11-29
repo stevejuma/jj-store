@@ -30,7 +30,10 @@ schema requires reconstruction. Derived storage failure never fails publication.
 A bounded authorized fallback uses the same selected root and the existing
 public error/timeout contract. Cache loss cannot hide a source integrity
 failure. Documentation review fingerprints the read-index implementation
-sources; dependency pin bumps alone do not invalidate that acknowledgement.
+sources; dependency pin bumps alone do not invalidate that acknowledgement. The
+redb 5 backend-error and key-range APIs preserve the same quota admission,
+derived version-1 rows, atomic generation replacement and rebuild-on-mismatch
+behavior; they introduce no authoritative or portable storage format.
 
 Incremental projection reuse compares exact immutable object selections and
 handles edits and removals. Partial traversal and additions-only comparisons

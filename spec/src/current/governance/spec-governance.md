@@ -313,15 +313,15 @@ real-storage, desktop or visual-baseline qualification. Advance main only after
 verification, then forget and remove the temporary workspace while preserving
 development data.
 
-E-BUILD-STORAGE-001 adds application-owned local build reporting, managed Cargo
-pre/postflight and explicitly registered temporary-target lifecycle. JST-CLI-004
-now governs cache budgets and guarded cleanup; JST-DESK-001 custody is
-unchanged. Tests use disposable Cargo/JJ workspaces and synthetic output, native
-locks and open-file consumers. Actual cleanup measures filesystem free space and
-never removes application state, credentials or a live target. Shared tooling
-changes require the full affected launcher, documentation and contract-helper
-tests plus isolated cold UI startup; they do not expand storage/platform/release
-gates.
+E-BUILD-STORAGE-001 owns local build reporting, managed Cargo pre/postflight and
+registered temporary-target lifecycle under JST-CLI-004 cache budgets and
+guarded cleanup; JST-DESK-001 custody is unchanged. Tests use disposable
+Cargo/JJ workspaces with synthetic output, native locks and open-file consumers.
+Actual cleanup measures free space and never removes application state,
+credentials or a live target. `lsof` suppresses unrelated filesystem warnings
+while selected-target inspection failures still refuse cleanup. Shared tooling
+changes require affected launcher, documentation and contract-helper tests plus
+isolated cold UI startup; they do not expand storage/platform/release gates.
 
 E-APP-RELOAD-001 adds explicit runtime activation, current shared policy and
 publication fencing, retaining storage/native formats and operation pins. Its
@@ -380,7 +380,7 @@ Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change
 spec/evidence gates. Static checks, PR governance and publication qualification
 remain. Version automation writes no spec or evidence. A maintainer may combine
 Dependabot Cargo updates; only crates that are not git-only are published.
-E-DEPENDENCY-AUTOMATION-006 ignores `changesets/action` and fingerprints `src`.
+E-DEPENDENCY-AUTOMATION-006/011 map action and Axe intake to owned chapters.
 
 E-CI-STANDARD-001 changes JST-ARCH-005 distribution qualification as explicitly
 requested: standard PR gates remain required, while the complete heavy workflow

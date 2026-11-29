@@ -25,12 +25,14 @@ export async function sourceRepositoryCommand({
   await userEvent.type(search, "capture");
   await userEvent.keyboard("{ArrowDown}{Enter}");
   await expect(
-    page.getByRole("option", { name: "Capture repository" }),
+    page.getByRole("option", { name: "Capture repository efefefef" }),
   ).toHaveAttribute("data-checked", "true");
   await expect(counts().getByText("1 shown")).toBeVisible();
   await expect(c.getByText("Codex CLI source 1")).toBeVisible();
   await userEvent.clear(search);
-  await userEvent.click(page.getByRole("option", { name: "Other repository" }));
+  await userEvent.click(
+    page.getByRole("option", { name: "Other repository dededede" }),
+  );
   await expect(filter).toHaveTextContent("2 repositories");
   await expect(counts().getByText("2 shown")).toBeVisible();
   await userEvent.click(

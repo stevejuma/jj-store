@@ -77,7 +77,7 @@
             <CommandView.Item
               value={status.value}
               keywords={[status.label, status.description ?? ""]}
-              aria-label={status.label}
+              aria-label={`${status.label}${status.description ? ` ${status.description}` : ""}`}
               aria-describedby={`${uid}-${index}`}
               data-checked={checked}
               onSelect={() => toggle(status.value)}
