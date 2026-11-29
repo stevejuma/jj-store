@@ -4,6 +4,12 @@ The WAL overview introduces Coordinator with qualified source, guard and limits.
 E-CRATE-READMES-001 preserves JST-PUB-001/004/005 manifest selection, native
 publication and original-request recovery; no staging step becomes publication.
 
+E-DEPENDENCY-AUTOMATION-016 keeps the workflow manifest fault assertions while
+separating their deadlines: an immediate pre-commit unknown outcome has a
+five-second hang guard, while the deliberately pending post-commit write keeps
+its 50-millisecond timeout. Hosted scheduling delay cannot impersonate a
+storage-contract failure, and neither branch is retried or quarantined.
+
 The WAL facade exposes a pure normalized tool-alias lookup for timing reads from
 selected sanitized observations. It reuses the owning AgentStore normalizer and
 returns a native ID only for one unambiguous matching tool target. The lookup
