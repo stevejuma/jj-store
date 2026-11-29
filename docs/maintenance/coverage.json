@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed encrypted browser-session persistence under state_dir, reload lifecycle and credential custody; no new TOML or environment secret.",
-      "fingerprint": "632ca7002609ab2f9d52cd59c59c2e9e02ac9f542a91fdee62cf917bb848aed5"
+      "reason": "Reviewed explicit authenticated reverse-proxy HTTP mode, HTTPS public authority and external TLS termination.",
+      "fingerprint": "4956c37365f83e32d73d92bc819b9241761d7673671e78400017cf7a80efce12"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Git cache accounting tolerates lockfiles and directories renamed during a fetch. Commands, limits and operator recovery guidance are unchanged.",
-      "fingerprint": "36c947f969930b32f3672ced600e1bd12094d17a9e773a0f94312e578fd196e8"
+      "reason": "Reviewed reverse-proxy-http readiness reporting; command and lifecycle behavior remain unchanged.",
+      "fingerprint": "25c35dd85ca7388856789f44b0e2d5ca073d1d02c6b47cbd56f9adaa669a6bd0"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed first-party session routes, opaque cookie REST/WebSocket authentication, bearer ambiguity denial and unchanged external bearer and LocalTrusted transports.",
-      "fingerprint": "5460ccf2135a7d18e7679d643353f757326529c4d230ca1e6d133ab0e63cd1f2"
+      "reason": "Reviewed preserved Host/Origin admission and forwarding-header non-authority behind reverse proxies.",
+      "fingerprint": "4fd6d250b333af643ce8308783eba4bf078478ec95c6eeecd8020a6769f3c51d"
     }
   },
   {

@@ -352,6 +352,66 @@ fn insecure_shared_endpoints_credentials_and_checkout_control_paths_are_rejected
 }
 
 #[test]
+fn reverse_proxy_http_requires_https_authenticated_public_origin() {
+    use jj_store_server::config::{Access, Tls};
+    let root = tempfile::tempdir().unwrap();
+    let proxied = EXAMPLE
+        .replace("bind = \"127.0.0.1:7443\"", "bind = \"0.0.0.0:8080\"")
+        .replace(
+            "public_url = \"http://127.0.0.1:7443/\"",
+            "public_url = \"https://jj.ju.ma/\"",
+        )
+        .replacen("insecure_loopback = true", "insecure_loopback = false", 1)
+        .replace("reverse_proxy = false", "reverse_proxy = true");
+    let mut config = load(root.path(), &proxied).unwrap();
+    assert!(
+        toml::to_string(&config)
+            .unwrap()
+            .contains("reverse_proxy = true")
+    );
+    assert!(config.tls.is_none());
+
+    config.tls = Some(Tls {
+        certificate: root.path().join("server.crt"),
+        private_key: root.path().join("server.key"),
+    });
+    assert!(
+        config.validate().is_err(),
+        "proxy and direct TLS are exclusive"
+    );
+    config.tls = None;
+    config.insecure_loopback = true;
+    assert!(config.validate().is_err());
+    config.insecure_loopback = false;
+    config.access = Access::LocalTrusted {
+        installation: root.path().join("installation.json"),
+        catalog: root.path().join("repositories.json"),
+        rpc_socket: root.path().join("native.sock"),
+        permission: Permission::Admin,
+    };
+    config.bind = "127.0.0.1:8080".parse().unwrap();
+    assert!(
+        config.validate().is_err(),
+        "proxy mode is never LocalTrusted"
+    );
+
+    assert!(
+        load(
+            root.path(),
+            &proxied.replace("https://jj.ju.ma/", "http://jj.ju.ma/")
+        )
+        .is_err()
+    );
+    assert!(
+        load(
+            root.path(),
+            &proxied.replace("reverse_proxy = true", "reverse_proxy = false")
+        )
+        .is_err()
+    );
+}
+
+#[test]
 fn explicit_ignored_development_root_allows_only_its_descendants() {
     let root = tempfile::tempdir().unwrap();
     let checkout = root.path().join("repo");

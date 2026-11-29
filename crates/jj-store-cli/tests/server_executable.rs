@@ -860,6 +860,52 @@ fn server_rejects_missing_credentials_invalid_tls_and_shared_plaintext_before_li
 
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn cold_reverse_proxy_http_preserves_public_authority_without_local_tls() {
+    let f = Fixture::new();
+    let config = fs::read_to_string(&f.config)
+        .unwrap()
+        .replace(
+            "public_url = \"http://127.0.0.1:7443/\"",
+            "public_url = \"https://jj.ju.ma/\"",
+        )
+        .replacen("insecure_loopback = true", "insecure_loopback = false", 1)
+        .replace("reverse_proxy = false", "reverse_proxy = true");
+    fs::write(&f.config, config).unwrap();
+    let mut running = f.start(false);
+    assert_eq!(running.event["transport"], "reverse-proxy-http");
+    let address = running.event["address"].as_str().unwrap();
+    let client = protected_http_client()
+        .no_proxy()
+        .http1_only()
+        .timeout(Duration::from_secs(3))
+        .build()
+        .unwrap();
+    let endpoint = format!("http://{address}/v1/bootstrap");
+    let admitted = client
+        .get(&endpoint)
+        .header(reqwest::header::HOST, "jj.ju.ma")
+        .header(reqwest::header::ORIGIN, "https://jj.ju.ma")
+        .header("x-forwarded-host", "evil.invalid")
+        .header("x-forwarded-proto", "http")
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(admitted.status(), reqwest::StatusCode::OK);
+    let denied = client
+        .get(&endpoint)
+        .header(reqwest::header::HOST, "internal:8080")
+        .header(reqwest::header::ORIGIN, "https://jj.ju.ma")
+        .header("x-forwarded-host", "jj.ju.ma")
+        .header("x-forwarded-proto", "https")
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(denied.status(), reqwest::StatusCode::FORBIDDEN);
+    running.terminate();
+}
+
+#[cfg(unix)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn cold_tls_server_checks_trust_hostname_and_plaintext() {
     use jj_store_rpc::client::{NativeClient, Options};
     let f = Fixture::new();

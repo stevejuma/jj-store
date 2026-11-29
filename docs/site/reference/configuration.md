@@ -57,6 +57,7 @@ platform gates.
 | `bind`                               | Listener socket address; LocalTrusted requires literal loopback                            |
 | `public_url`                         | Advertised browser/API origin; must match the admitted listener context                    |
 | `insecure_loopback`                  | Explicitly permit plain HTTP for literal loopback                                          |
+| `reverse_proxy`                      | Authenticated HTTP listener behind an external TLS terminator; defaults to false           |
 | `custom_data_index_persistence`      | Persist disposable custom-data indexes; defaults to true and requires restart when changed |
 | `state_dir`                          | Private installation state outside checkouts                                               |
 | `operator_policy`                    | Private repository-creation policy path                                                    |
@@ -71,6 +72,14 @@ native read projections for collaboration. Setting
 disables disk persistence. Missing or damaged index files rebuild from the same
 authorized source. Native repository formats and model capacity limits are
 unchanged.
+
+`reverse_proxy = true` is the only non-loopback plaintext server mode. It
+requires authenticated access, `insecure_loopback = false`, no `[tls]` block and
+an HTTPS `public_url`. The proxy must preserve the public `Host` and browser
+`Origin`, pass WebSocket upgrades and keep the application port private.
+jj-store ignores `Forwarded` and `X-Forwarded-*`; those headers never replace
+the configured public authority. Coolify/Traefik can therefore own certificate
+issuance and renewal while the image listens on ordinary HTTP.
 
 ## Access and storage
 
@@ -118,6 +127,39 @@ permission = "admin"
 
 [storage]
 mode = "filesystem"
+```
+
+The following authenticated reverse-proxy example is also parser-tested. It is
+appropriate for a private container network where the proxy owns HTTPS and the
+application owns embedded RustFS on loopback.
+
+<!-- config-example:reverse-proxy -->
+
+```toml
+format = 2
+bind = "0.0.0.0:8080"
+public_url = "https://jj.ju.ma/"
+insecure_loopback = false
+reverse_proxy = true
+state_dir = "/DOCS_STATE"
+operator_policy = "/DOCS_STATE/operators.json"
+web_root = "/DOCS_WEB"
+
+[access]
+mode = "authenticated"
+installation = "/DOCS_STATE/installation.json"
+catalog = "/DOCS_STATE/repositories.json"
+
+[storage]
+mode = "embedded-rustfs"
+runtime_executable = "/usr/local/bin/jj-store-rustfs"
+volume = "/DOCS_STATE/rustfs/data"
+installation = "/DOCS_STATE/rustfs/installation.json"
+credentials = "/DOCS_STATE/rustfs/credentials.json"
+ownership = "/DOCS_STATE/rustfs/ownership.json"
+address = "127.0.0.1:9000"
+bucket = "jj-store"
+region = "us-east-1"
 ```
 
 ## Request limits and protection

@@ -69,7 +69,7 @@ pub async fn serve_with_workflows(
         writeln!(
             ui.stdout(),
             "{}",
-            serde_json::json!({"version":1,"event":"listening","address":address,"transport":if config.tls.is_some(){"tls"}else{"explicit-loopback"},"storage_readiness":"unverified"})
+            serde_json::json!({"version":1,"event":"listening","address":address,"transport":if config.tls.is_some(){"tls"}else if config.reverse_proxy{"reverse-proxy-http"}else{"explicit-loopback"},"storage_readiness":"unverified"})
         )?;
     } else {
         writeln!(

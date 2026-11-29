@@ -56,8 +56,11 @@ current authorization; an old request ID is not an access token.
 
 TLS verifies endpoint trust and hostname. Custom CA configuration adds the
 explicit deployment trust material. Plain HTTP requires literal loopback and an
-explicit setting; do not replace that requirement with broad CORS or disabled
-certificate validation.
+explicit setting unless an authenticated server explicitly selects reverse proxy
+mode with an HTTPS public origin. In that mode the application port stays
+private, the proxy terminates TLS and preserves Host/Origin, and jj-store never
+derives authority from forwarding headers. Do not replace these requirements
+with broad CORS or disabled certificate validation.
 
 ## Help and browser state
 

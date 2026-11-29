@@ -268,6 +268,7 @@ fn local_config(state: &Path, storage: config::Storage) -> config::Config {
         bind: "127.0.0.1:7443".parse().expect("constant address"),
         public_url: "http://127.0.0.1:7443/".into(),
         insecure_loopback: true,
+        reverse_proxy: false,
         state_dir: state.into(),
         operator_policy: state.join("operators.json"),
         tls: None,

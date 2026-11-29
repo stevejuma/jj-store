@@ -24,6 +24,13 @@ hello token and resolves the same server-side session. Presenting bearer and
 cookie credentials together is rejected. The bearer contract for CLI and
 external API clients is unchanged.
 
+An authenticated deployment may explicitly terminate TLS at a reverse proxy. The
+application then serves HTTP on its private listener while continuing to admit
+the configured HTTPS public Host and Origin. Proxies must preserve Host, forward
+WebSocket upgrades and keep the backend port private. `Forwarded` and
+`X-Forwarded-*` are informational only and cannot override jj-store authority;
+direct application TLS remains supported independently.
+
 Authenticated agent APIs additionally enforce operator agent/principal
 allowlists. Private native Unix sockets delegate the initiating principal's
 current repository grants to admitted workspaces, without process-supplied

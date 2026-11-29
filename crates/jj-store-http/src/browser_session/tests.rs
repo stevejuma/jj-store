@@ -188,6 +188,59 @@ fn request(method: &str, path: &str, content_length: usize) -> axum::http::reque
 }
 
 #[tokio::test]
+async fn forwarded_headers_never_replace_the_configured_public_authority() {
+    let root = tempfile::tempdir().unwrap();
+    let api = HttpApi::with_search(
+        None,
+        root.path().into(),
+        Config {
+            origin: "https://jj.ju.ma".into(),
+            ..Default::default()
+        },
+        BTreeMap::new(),
+    )
+    .unwrap();
+    let admitted = axum::http::Request::builder()
+        .method("GET")
+        .uri("/v1/bootstrap")
+        .header(header::HOST, "jj.ju.ma")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header("forwarded", "for=192.0.2.1;host=evil.invalid;proto=http")
+        .header("x-forwarded-host", "evil.invalid")
+        .header("x-forwarded-proto", "http")
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        api.clone()
+            .router()
+            .oneshot(admitted)
+            .await
+            .unwrap()
+            .status(),
+        StatusCode::OK,
+        "forwarding metadata is ignored when the preserved Host and Origin are exact",
+    );
+
+    let denied = axum::http::Request::builder()
+        .method("GET")
+        .uri("/v1/bootstrap")
+        .header(header::HOST, "internal:8080")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header("forwarded", "host=jj.ju.ma;proto=https")
+        .header("x-forwarded-host", "jj.ju.ma")
+        .header("x-forwarded-proto", "https")
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        api.router().oneshot(denied).await.unwrap().status(),
+        StatusCode::FORBIDDEN,
+        "forwarded authority cannot repair an incorrect Host header",
+    );
+}
+
+#[tokio::test]
 async fn login_cookie_authenticates_reads_conflicts_with_bearer_and_logout_revokes() {
     let root = tempfile::tempdir().unwrap();
     let token = BearerToken::generate().unwrap();

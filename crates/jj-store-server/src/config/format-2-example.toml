@@ -2,11 +2,14 @@ format = 2
 bind = "127.0.0.1:7443"
 public_url = "http://127.0.0.1:7443/"
 insecure_loopback = true
+reverse_proxy = false
 state_dir = "./state"
 operator_policy = "./operators.json"
 # Optional browser bundle built with pnpm web:build:
 # web_root = "./web/dist"
-# Shared deployments require both files and an https public_url:
+# Direct shared deployments require both files and an https public_url.
+# To terminate TLS at a reverse proxy instead, omit [tls], set
+# reverse_proxy = true, insecure_loopback = false and use an https public_url.
 # [tls]
 # certificate = "./server.crt"
 # private_key = "./server.key"
