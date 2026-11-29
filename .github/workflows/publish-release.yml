@@ -205,7 +205,7 @@ jobs:
           name: image-digest-${{ matrix.arch }}
           path: dist/image-*.digest
           if-no-files-found: error
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Sign exact architecture digest
         env:
           IMAGE_DIGEST: ${{ steps.push.outputs.digest }}
@@ -283,7 +283,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
           RELEASE_SOURCE: ${{ inputs.source }}
         run: node scripts/release-finalize.mjs
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Sign release image index
         env:
           RELEASE_TAG: ${{ inputs.tag }}
