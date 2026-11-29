@@ -12,6 +12,6 @@
     ".prettierrc.json": "3903606ac55876c427b91a02ae22266fa259370f02c21313ed0f5a95c1726b50",
     ".prettierignore": "cd1d7a0ed8f05df0108a46bb54d1d1902fe3361677cfdff1f20353f89e62beeb",
     "scripts/release-version.mjs": "7d988fa4eba990ab9a3c192d733db9f641f479ead2e9ca691b111e2b9fd1d849",
-    "scripts/release-metadata.mjs": "ced30358a97d4802c45a6c58e9dbfa33c0507ce0a557b57cdf2e75aba29e0933"
+    "scripts/release-metadata.mjs": "905a37666b1c350a0d8e0c8a1cabc0765c7619cdbe70219f0715af1d8af72e17"
   }
 }

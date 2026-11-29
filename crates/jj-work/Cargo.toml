@@ -1,5 +1,5 @@
 [package]
-name = "jj-work"
+name = "jj-store-work"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,6 +8,9 @@ description = "jj work for native Jujutsu repository storage"
 repository.workspace = true
 homepage.workspace = true
 readme = "README.md"
+
+[lib]
+name = "jj_work"
 
 [dependencies]
 schemars.workspace = true

@@ -1,4 +1,4 @@
-# jj-work
+# jj-store-work
 
 Storage-independent projects, repository links, task hierarchy, task state and
 threaded comments. Both native repositories and Git companion metadata use the

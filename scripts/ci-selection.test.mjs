@@ -217,8 +217,8 @@ test("real read-index and model impacts preserve the agreed standard cohort", ()
     "jj-store-service",
     "jj-store-tantivy",
     "jj-store-wal",
+    "jj-store-work",
     "jj-vault",
-    "jj-work",
     "jj-workflow",
     "tauri-plugin-jj-store",
   ]);
@@ -254,8 +254,8 @@ test("real read-index and model impacts preserve the agreed standard cohort", ()
     "jj-store-service",
     "jj-store-tantivy",
     "jj-store-wal",
+    "jj-store-work",
     "jj-vault",
-    "jj-work",
     "jj-workflow",
     "tauri-plugin-jj-store",
   ]);

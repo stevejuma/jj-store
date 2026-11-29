@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
+export const releaseRepository = "https://github.com/stevejuma/jj-store";
+
 export const nativeReleaseTargets = [
   "x86_64-unknown-linux-gnu",
   "aarch64-unknown-linux-gnu",
@@ -13,6 +15,26 @@ export function nativeReleaseAssetNames(selectedVersion) {
     const executable = `jj-store-${selectedVersion}-${target}`;
     return [executable, `${executable}.tar.gz`];
   });
+}
+
+export function releaseNotes(changelog, data = metadata()) {
+  const tag = `v${data.version}`;
+  const download = `${releaseRepository}/releases/download/${tag}`;
+  const labels = new Map([
+    ["x86_64-unknown-linux-gnu", "Linux x86-64"],
+    ["aarch64-unknown-linux-gnu", "Linux ARM64"],
+    ["aarch64-apple-darwin", "macOS Apple Silicon"],
+    ["x86_64-apple-darwin", "macOS Intel"],
+  ]);
+  const native = nativeReleaseTargets.map((target) => {
+    const executable = `jj-store-${data.version}-${target}`;
+    return `- ${labels.get(target)}: [bundled CLI/server](${download}/${executable}.tar.gz) · [standalone server](${download}/${executable})`;
+  });
+  const packages = publishablePackages(data).map(
+    ({ name }) =>
+      `- [${name} ${data.version}](https://crates.io/crates/${name}/${data.version}) · [download .crate](https://crates.io/api/v1/crates/${name}/${data.version}/download)`,
+  );
+  return `${changelog.trim()}\n\n## Native downloads\n\n${native.join("\n")}\n\n## Container image\n\n\`docker pull ghcr.io/stevejuma/jj-store:${tag}\`\n\n## Rust packages\n\n${packages.join("\n")}\n`;
 }
 
 export function metadata(root = ".") {
@@ -32,7 +54,7 @@ for rel in w['workspace']['members']+['runtime/embedded-rustfs']:
  for name,value in d.get('dependencies',{}).items():
   if isinstance(value,dict) and value.get('workspace'):
    v=w['workspace']['dependencies'].get(name,{})
-   if isinstance(v,dict) and 'path' in v: deps.append(name)
+   if isinstance(v,dict) and 'path' in v: deps.append(v.get('package',name))
  items.append(dict(name=p['name'],path=rel,version=w['workspace']['package']['version'] if isinstance(p['version'],dict) else p['version'],dependencies=deps,publish=p.get('publish', True) is not False))
 print(json.dumps(dict(version=w['workspace']['package']['version'],packages=items)))
 `,

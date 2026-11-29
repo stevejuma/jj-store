@@ -40,3 +40,8 @@ stable entities, actor attribution, versions, reply history and original project
 repository links. Staging cannot select a root; source receipts remain
 provenance and do not grant destination authority. Historical source snapshots
 must remain archived and map explicitly to independent destination selections.
+
+E-CARGO-RELEASE-SURFACES-001 changes only the registry-facing package name from
+the unavailable `jj-work` name to repository-owned `jj-store-work`. The Rust
+library and dependency alias remain `jj_work`; JST-WORK-001/004/005 project,
+storage, root, version and receipt contracts remain unchanged.

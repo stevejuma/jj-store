@@ -1,7 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import {
+  metadata,
   nativeReleaseAssetNames,
+  releaseNotes,
   version,
   validateTag,
 } from "./release-metadata.mjs";
@@ -11,6 +13,12 @@ validateTag(tag, version());
 if (!/^[a-f0-9]{40}$/.test(source || "")) throw Error("invalid release source");
 const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
 const repository = "stevejuma/jj-store";
+mkdirSync(".release", { recursive: true });
+const notes = ".release/github-release.md";
+writeFileSync(
+  notes,
+  releaseNotes(readFileSync("CHANGELOG.md", "utf8"), metadata()),
+);
 let existing;
 try {
   existing = JSON.parse(gh(["api", `repos/${repository}/git/ref/tags/${tag}`]));
@@ -113,9 +121,10 @@ try {
     "--title",
     `jj-store ${tag}`,
     "--notes-file",
-    "CHANGELOG.md",
+    notes,
   ]);
 }
+gh(["release", "edit", tag, "--notes-file", notes]);
 execFileSync(process.execPath, ["scripts/release-assets.mjs"], {
   stdio: "inherit",
 });

@@ -10,7 +10,9 @@ import {
   metadata,
   nativeReleaseAssetNames,
   nativeReleaseTargets,
+  releaseNotes,
 } from "./release-metadata.mjs";
+import { assertCrateNameAvailableOrOwned } from "./release-registry-client.mjs";
 import {
   releaseArchitectureTag,
   shortSource,
@@ -142,4 +144,44 @@ test("all public package versions have an acyclic coordinated graph", () => {
     assert.equal(published.includes(name), false, name);
   assert.ok(published.includes("jj-store"));
   assert.ok(published.includes("jj-store-model"));
+});
+test("coordinated release uses repository-owned Cargo package names", () => {
+  const published = publishablePackages(metadata()).map((pkg) => pkg.name);
+  assert.ok(published.includes("jj-store-work"));
+  assert.equal(published.includes("jj-work"), false);
+});
+test("GitHub release notes link native downloads and every Cargo package", () => {
+  const data = metadata();
+  const notes = releaseNotes("# Changes", data);
+  assert.match(
+    notes,
+    /releases\/download\/v0\.2\.0\/jj-store-0\.2\.0-aarch64-apple-darwin\.tar\.gz/,
+  );
+  assert.match(notes, /docker pull ghcr\.io\/stevejuma\/jj-store:v0\.2\.0/);
+  for (const { name } of publishablePackages(data)) {
+    assert.match(notes, new RegExp(`crates\\.io/crates/${name}/0\\.2\\.0`));
+    assert.match(
+      notes,
+      new RegExp(`crates\\.io/api/v1/crates/${name}/0\\.2\\.0/download`),
+    );
+  }
+});
+test("Cargo publication rejects a package name owned by another repository", async () => {
+  const response = (status, repository) => async () => ({
+    status,
+    ok: status >= 200 && status < 300,
+    json: async () => ({ crate: { repository } }),
+  });
+  await assertCrateNameAvailableOrOwned("new-name", response(404));
+  await assertCrateNameAvailableOrOwned(
+    "owned-name",
+    response(200, "https://github.com/stevejuma/jj-store.git/"),
+  );
+  await assert.rejects(
+    assertCrateNameAvailableOrOwned(
+      "taken-name",
+      response(200, "https://github.com/other/project"),
+    ),
+    /belongs to https:\/\/github\.com\/other\/project/,
+  );
 });

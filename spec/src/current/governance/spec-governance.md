@@ -363,17 +363,17 @@ patches. Native formats, host authority and execution gates stay unchanged;
 approved visual baselines remain separate.
 
 E-WORKFLOW-SETTINGS-001 retains JST-GOV-002/008 local ownership. Host Settings
-compose maintained application rows and released Design Core, including chip
-entry and numeric units. Shared owned configuration replaces duplicate CLI
-schema; the CLI runtime remains optional behind a service interface. Workflow
-native objects and receipts remain unchanged. Focused cross-layer activation,
-HTTP/RPC, cold lifecycle and UI evidence do not promote live providers, Forgejo
-protocol or visual baseline gates.
+use maintained application rows and released Design Core, with chip entry and
+numeric units. Owned configuration replaces duplicate CLI schema; CLI runtime
+stays optional behind a service interface. Workflow objects/receipts stay
+unchanged. Cross-layer, cold lifecycle and UI evidence do not promote live
+providers, Forgejo protocol or visual baseline gates.
 
-Distribution ownership: architecture/23-public-distribution.md.
-E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001/002: runtime/init.
-E-CI-MAIN-IMAGE-PUSH-001/E-CI-MAIN-IMAGE-SCAN-001/E-CI-RERUN-ARTIFACT-001/
-E-CI-RELEASE-SELECTION-001: main/advisory scans, reruns, light policy selection.
+Distribution ownership: architecture/23-public-distribution.md. Runtime/init:
+E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001/002. Images/scans/reruns:
+E-CI-MAIN-IMAGE-PUSH-001/E-CI-MAIN-IMAGE-SCAN-001/E-CI-RERUN-ARTIFACT-001.
+Downloads/selection:
+E-CARGO-RELEASE-SURFACES-001/E-CARGO-RELEASE-SURFACES-002/E-CI-RELEASE-SELECTION-001.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change
