@@ -53,11 +53,12 @@ republish an artifact. No dependency automation merges PRs, signs artifacts,
 publishes packages or deploys applications.
 
 GNU/Linux and macOS ARM64/x86-64 bundles include server, client and RustFS, Help
-and checksummed standalone server assets. The main-image web job installs
-pkg-config and libdbus-1-dev before `web:build` because Help stages
-`docs_reference`. Qualified-release identity pins Python 3.12 before parsing
-coordinated TOML. Main publishes bounded source and `main` tags; releases add
-the Git tag and `latest`. RustFS, desktop and provider gates remain separate.
+and checksummed standalone server assets. The main-image web job installs pinned
+uv 0.9.28, pkg-config and libdbus-1-dev before `web:build` because Help stages
+`docs_reference` and builds its locked MkDocs environment. Qualified-release
+identity pins Python 3.12 before parsing coordinated TOML. Main publishes
+bounded source and `main` tags; releases add the Git tag and `latest`. RustFS,
+desktop and provider gates remain separate.
 
 Rust 1.99 and released Kingfisher libraries replace checkout-only dependencies.
 Privacy policy and compiled cache identities distinguish the released rule set.

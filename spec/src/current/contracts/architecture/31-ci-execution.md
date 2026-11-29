@@ -212,6 +212,12 @@ image does not establish complete qualification. Qualified publication MUST also
 tag its independently qualified index with the exact immutable Git version tag
 and advance `latest` only after all release gates pass.
 
+E-CI-IMAGE-WEB-UV-001 retains this contract while repairing the web producer.
+The least-capability Node setup MUST install pinned uv 0.9.28 before
+`web:build`, because Help staging invokes the locked MkDocs environment. A
+missing documentation tool MUST fail before architecture image publication; a
+source-only success cannot admit a partial manifest or signature.
+
 E-DEPENDENCY-AUTOMATION-015 updates the pinned cosign installer without changing
 this admission order, immutable tag scheme, per-architecture signing, source
 index signing, scanning or provenance requirements.
