@@ -17,6 +17,11 @@ to every qualified native archive lane. The cross-platform installer is pinned,
 reported before compilation and covered by parsed workflow regression. Source
 admission, full qualification, package/image authority and M30 gates remain.
 
+E-CI-IMAGE-CANDIDATE-ATTESTATION-001 retains JST-ARCH-005 container provenance.
+Disposable candidate builds disable provenance and SBOM attestations because the
+local Docker exporter cannot load their manifest lists. Registry pushes retain
+max provenance, SBOMs, architecture signatures and signed multi-arch indexes.
+
 The read-only native SSH trust-file profile retains E-VAULT-BACKUP-027 as a
 separate transport receipt. Loopback proof cannot promote M34.5 beyond Partial
 or substitute for host/provider and cold application acceptance.
