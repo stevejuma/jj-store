@@ -12,6 +12,11 @@ experiment. It leaves routine protected checks and manual heavy qualification
 unchanged. Three warm samples per backend, exact inventories and passing tests
 precede the measured adoption decision; no test-pass cache is introduced.
 
+E-CI-RELEASE-PROTOC-001 extends the existing JST-ARCH-005 compiler prerequisite
+to every qualified native archive lane. The cross-platform installer is pinned,
+reported before compilation and covered by parsed workflow regression. Source
+admission, full qualification, package/image authority and M30 gates remain.
+
 The read-only native SSH trust-file profile retains E-VAULT-BACKUP-027 as a
 separate transport receipt. Loopback proof cannot promote M34.5 beyond Partial
 or substitute for host/provider and cold application acceptance.
