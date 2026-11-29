@@ -134,6 +134,7 @@ test("empty and documentation selections stay light while force runs all standar
 });
 test("release and image tooling changes stay light", () => {
   const files = [
+    ".github/workflows/publish-main-image.yml",
     "scripts/changeset-check.mjs",
     "scripts/container-acceptance.py",
     "scripts/image-tags.mjs",

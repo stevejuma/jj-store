@@ -10,6 +10,7 @@ import {
 } from "./ci-packages.mjs";
 
 const policyToolingInputs = new Set([
+  ".github/workflows/publish-main-image.yml",
   "scripts/changeset-check.mjs",
   "scripts/ci-plan.mjs",
   "scripts/ci-selection.test.mjs",

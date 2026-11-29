@@ -45,12 +45,18 @@ Help and contract surfaces; it MUST NOT be described as a full-suite or release
 qualification pass.
 
 E-CI-RELEASE-SELECTION-001 classifies a bounded, reviewed inventory of release,
-image and change-selection scripts as policy tooling rather than product input.
+image and change-selection files as policy tooling rather than product input.
 Their pull requests retain formatting, tooling, governance and the aggregate
 gate while skipping Rust/backend/UI product lanes unless another changed path
 selects them. The selector's exact regression suite is its required product-lane
 proof. Unknown scripts and explicit full/main/qualification execution remain
 broad; this optimization is not container or release qualification evidence.
+
+E-CI-MAIN-IMAGE-SCAN-001 keeps the qualified release image's HIGH/CRITICAL scan
+blocking while making the every-main development scan advisory. The scan still
+runs and reports findings after container acceptance; only successful acceptance
+can reach registry publication. This policy-only workflow change uses the light
+PR lane and does not qualify the resulting image.
 
 E-CI-SETUP-001 changes setup capability admission without changing any selected
 test. The setup/workflow regressions and actionlint are the complete local

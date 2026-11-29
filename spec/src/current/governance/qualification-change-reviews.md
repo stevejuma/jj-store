@@ -28,6 +28,11 @@ checks and exact selector regressions remain; mixed, unknown, main and
 qualification inputs fail closed to their broader surfaces. No publication
 authority, artifact content or release qualification is changed.
 
+E-CI-MAIN-IMAGE-SCAN-001 changes only the development publisher's scan admission
+under JST-ARCH-005. Container acceptance remains blocking, scan findings remain
+visible and qualified release publication retains its independent blocking scan.
+No release qualification or `latest` authority is promoted.
+
 The read-only native SSH trust-file profile retains E-VAULT-BACKUP-027 as a
 separate transport receipt. Loopback proof cannot promote M34.5 beyond Partial
 or substitute for host/provider and cold application acceptance.

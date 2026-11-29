@@ -372,8 +372,8 @@ protocol or visual baseline gates.
 
 Distribution ownership: architecture/23-public-distribution.md.
 E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001/002: runtime/init.
-E-CI-MAIN-IMAGE-PUSH-001/E-CI-RERUN-ARTIFACT-001/E-CI-RELEASE-SELECTION-001
-retain main images, reruns and light reviewed policy-tool selection.
+E-CI-MAIN-IMAGE-PUSH-001/E-CI-MAIN-IMAGE-SCAN-001/E-CI-RERUN-ARTIFACT-001/
+E-CI-RELEASE-SELECTION-001: main/advisory scans, reruns, light policy selection.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change
