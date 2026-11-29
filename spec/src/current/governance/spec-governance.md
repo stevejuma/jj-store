@@ -372,8 +372,8 @@ protocol or visual baseline gates.
 
 Public distribution maps `.github/`, Changesets, containers and workflow tests
 to architecture/23-public-distribution.md. Workflows keep explicit owners.
-E-CI-IMAGE-DBUS-RUNTIME-001 requires pinned runtime D-Bus and per-architecture
-execution; M30 publication gates still bind.
+E-CI-IMAGE-DBUS-RUNTIME-001 pins runtime D-Bus and architecture execution;
+E-CI-IMAGE-STATE-DIR-001 preserves explicit fresh-state init. M30 gates bind.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change

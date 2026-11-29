@@ -31,3 +31,11 @@ test("server container installs its runtime D-Bus library before dropping privil
   assert.ok(install >= 0 && install < nonroot);
   assert.match(dockerfile, /rm -rf \/var\/lib\/apt\/lists\/\*/);
 });
+
+test("server container leaves the registry state directory for explicit initialization", () => {
+  const dockerfile = readFileSync("Dockerfile", "utf8");
+  assert.doesNotMatch(
+    dockerfile,
+    /^WORKDIR\s+\/var\/lib\/jj-store(?:\/|\s*$)/mu,
+  );
+});

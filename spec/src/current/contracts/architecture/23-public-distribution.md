@@ -57,13 +57,13 @@ checksummed standalone server. Main-image web installs pinned uv 0.9.28,
 pkg-config and libdbus-1-dev before `web:build` for staged docs/locked MkDocs;
 release pins Python 3.12 for TOML. Main publishes bounded source/`main` tags;
 releases add Git/`latest`; RustFS/desktop/provider gates stay separate. Linux
-images pin Debian 12 with D-Bus for bundled credentials. Acceptance MUST run
-each numeric-non-root/read-only server before scan/publish and include only
-qualified payload/runtime dependencies. Rust 1.99 and released Kingfisher
-libraries replace checkout-only dependencies. Privacy policy and compiled cache
-identities distinguish the released rule set. Source admission, immutable
-identities, manifest CAS and WAL receipts remain authoritative; distribution and
-derived caches cannot publish repository state.
+images pin Debian 12 with D-Bus and MUST leave registry state absent until
+explicit init. Acceptance MUST run every numeric-non-root/read-only server
+before scan/publish with qualified dependencies. Rust 1.99 and released
+Kingfisher libraries replace checkout-only dependencies. Privacy policy and
+compiled cache identities distinguish the released rule set. Source admission,
+immutable identities, manifest CAS and WAL receipts remain authoritative;
+distribution and derived caches cannot publish repository state.
 
 E-CI-TARGETED-SHARDS-001 retains the affected-backend heavy cohort at two hash
 partitions after a four-partition hosted trial. Build archives remain distinct;

@@ -13,7 +13,7 @@ COPY --from=qualified-payload /payload/web/ /usr/share/jj-store/web/
 COPY --from=qualified-payload /payload/licenses/ /usr/share/licenses/jj-store/
 COPY --from=qualified-payload /payload/LICENSE.md /usr/share/licenses/jj-store/LICENSE.md
 USER 65532:65532
-WORKDIR /var/lib/jj-store
+WORKDIR /
 EXPOSE 7443
 STOPSIGNAL SIGTERM
 ENTRYPOINT ["/usr/local/bin/jj-store"]
