@@ -372,8 +372,8 @@ protocol or visual baseline gates.
 
 Public distribution maps `.github/`, Changesets, containers and workflow tests
 to architecture/23-public-distribution.md. Workflows keep explicit owners.
-E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001 retain image runtime/init;
-E-CI-RERUN-ARTIFACT-001 keeps UI producer attempts. M30 gates bind.
+E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001 retain runtime/init;
+E-CI-MAIN-IMAGE-PUSH-001 starts images; E-CI-RERUN-ARTIFACT-001 keeps reruns.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change
