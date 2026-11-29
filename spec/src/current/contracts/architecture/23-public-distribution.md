@@ -226,11 +226,11 @@ E-CI-SUITES-FIX-001 confirms JST-ARCH-005 is unchanged by extracting artifact
 layout declarations to satisfy the module-size gate. Source admission, checksum
 verification, coverage and complete qualification remain mandatory.
 
-The embedded runtime producer provisions and reports the protocol compiler
-required by its Pulsar dependency before compilation. Real-storage reports
-retain the fixture test inventory, counts and startup/cleanup failures alongside
-logs. API, native and embedded-storage standalone runs still compile local
-targets; their timings must not be described as execution-only archive reruns.
+Embedded runtime producers and every qualified native archive lane provision and
+report the pinned protocol compiler required by Pulsar before compilation.
+Real-storage reports retain fixture inventories, counts, startup/cleanup
+failures and logs. API, native and embedded standalone runs still compile local
+targets; their timings are not execution-only archive reruns.
 
 Timing reports retain Node TAP counts and separate Cargo target preparation from
 completed libtest execution. Job creation-to-start measures scheduler waiting,
