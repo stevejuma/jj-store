@@ -120,7 +120,8 @@ jobs:
           load: true
           tags: jj-store:candidate
           platforms: ${{ matrix.platform }}
-          sbom: true
+          provenance: false
+          sbom: false
       - run: python3 scripts/container-acceptance.py jj-store:candidate
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
