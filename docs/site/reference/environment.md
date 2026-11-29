@@ -8,6 +8,7 @@ an already-running service.
 | -------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `JJ_STORE_TOKEN`                 | Custom CLI bearer credential override; takes precedence over the selected OS credential account |
 | `JJ_STORE_OPERATOR_TOKEN`        | Separate repository-creation operator credential                                                |
+| `JJ_STORE_PUBLIC_URL`            | HTTPS public origin used only when `serve-hosted` initializes or verifies its container profile |
 | `JJ_STORE_PAGER`                 | Custom text pager command; empty or `cat` disables it                                           |
 | `JJ_STORE_SEARCH_TOKEN_…`        | Names referenced by authenticated search entries; values are per-repository read credentials    |
 | `JJ_STORE_REPLICATION_TOKEN_…`   | Names referenced by replication entries; values authorize the configured upstream repository    |

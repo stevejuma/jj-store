@@ -19,3 +19,4 @@ Read the owning topic and requirement before implementation.
 - [Desktop browser development documentation](12-desktop-browser-development.md)
 
 - [Native remotes source qualification](13-native-remotes-source-qualification.md)
+- [Hosted deployment documentation](14-hosted-deployment.md)

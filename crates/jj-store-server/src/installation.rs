@@ -1,11 +1,12 @@
 //! Installation-owned state for local access and managed RustFS authority.
 use crate::{Error, Result, config, policy};
-use jj_store_service::auth::{Scope, TokenPolicy};
+use jj_store_service::auth::{BearerToken, Permission, Scope, TokenPolicy};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use sha2::{Digest as _, Sha256};
 use std::{
     fs::{self, File},
     io::Write as _,
+    net::SocketAddr,
     path::{Path, PathBuf},
 };
 
@@ -75,6 +76,15 @@ pub use crate::registry::Catalog;
 pub struct InitializedLocal {
     pub version: u32,
     pub installation: String,
+    pub state_dir: PathBuf,
+    pub config: PathBuf,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct InitializedHosted {
+    pub version: u32,
+    pub installation: String,
+    pub operator_principal: jj_store_model::PrincipalId,
     pub state_dir: PathBuf,
     pub config: PathBuf,
 }
@@ -252,6 +262,133 @@ pub fn initialize_local(state_dir: &Path, runtime_executable: &Path) -> Result<I
     Ok(InitializedLocal {
         version: 1,
         installation,
+        config: state_dir.join(CONFIG_FILE),
+        state_dir,
+    })
+}
+
+/// Atomically create authenticated reverse-proxy state with installation-owned RustFS.
+pub fn initialize_hosted(
+    state_dir: &Path,
+    runtime_executable: &Path,
+    public_url: &str,
+    bind: SocketAddr,
+    web_root: Option<PathBuf>,
+    operator_token: &BearerToken,
+) -> Result<InitializedHosted> {
+    let state_dir = policy::outside_checkout(state_dir)?;
+    if state_dir.exists() {
+        return Err(Error::Config(
+            "hosted state directory must not already exist",
+        ));
+    }
+    let runtime_executable = runtime_executable.canonicalize()?;
+    if !runtime_executable.is_file() {
+        return Err(Error::Config("embedded RustFS runtime executable"));
+    }
+    let parent = state_dir
+        .parent()
+        .ok_or(Error::Config("hosted state directory parent"))?;
+    private_directory(parent)?;
+    let staging = tempfile::Builder::new()
+        .prefix(".jj-store-hosted-")
+        .tempdir_in(parent)?;
+    set_private_directory(staging.path())?;
+    let volume = staging.path().join(VOLUME_DIRECTORY);
+    fs::create_dir(&volume)?;
+    set_private_directory(&volume)?;
+
+    let installation = random_hex::<16>()?;
+    let bucket = format!("jj-store-hosted-{installation}");
+    let identity = Identity {
+        version: 1,
+        installation: installation.clone(),
+    };
+    let operator_principal = identity.principal(b"hosted-operator");
+    let credentials = InternalCredentials {
+        version: 1,
+        access_key: random_hex::<16>()?,
+        secret_key: random_hex::<32>()?,
+    };
+    let ownership = Ownership {
+        version: 1,
+        installation: installation.clone(),
+        volume: state_dir.join(VOLUME_DIRECTORY),
+        bucket: bucket.clone(),
+        region: "us-east-1".into(),
+        sentinel_installed: false,
+    };
+    let mut operator_policy = TokenPolicy::new(Scope::Operator);
+    operator_policy
+        .grant(
+            operator_token,
+            operator_principal,
+            Permission::CreateRepository,
+            None,
+        )
+        .map_err(|_| Error::Config("operator grant"))?;
+    let config = config::Config {
+        custom_data_index_persistence: true,
+        workflow_hosts: Default::default(),
+        workflow_host: None,
+        remote_agents: None,
+        agent_capture: Default::default(),
+        format: 2,
+        bind,
+        public_url: public_url.into(),
+        insecure_loopback: false,
+        reverse_proxy: true,
+        state_dir: state_dir.clone(),
+        operator_policy: state_dir.join("operators.json"),
+        tls: None,
+        web_root,
+        development_browser_annotations: false,
+        access: config::Access::Authenticated {
+            installation: state_dir.join(INSTALLATION_FILE),
+            catalog: state_dir.join(CATALOG_FILE),
+        },
+        storage: config::Storage::EmbeddedRustfs {
+            runtime_executable,
+            volume: state_dir.join(VOLUME_DIRECTORY),
+            installation: state_dir.join(INSTALLATION_FILE),
+            credentials: state_dir.join(CREDENTIALS_FILE),
+            ownership: state_dir.join(OWNERSHIP_FILE),
+            address: "127.0.0.1:0".into(),
+            bucket,
+            region: "us-east-1".into(),
+        },
+        backup: Vec::new(),
+        limits: config::Limits::default(),
+        protection: config::Protected::default(),
+        search: Vec::new(),
+        replication: Vec::new(),
+    };
+    config.validate()?;
+    write_json(staging.path().join(INSTALLATION_FILE), &identity)?;
+    write_json(
+        staging.path().join(CATALOG_FILE),
+        &Catalog::empty(&identity),
+    )?;
+    write_json(staging.path().join(CREDENTIALS_FILE), &credentials)?;
+    write_json(staging.path().join(OWNERSHIP_FILE), &ownership)?;
+    write_private(
+        &staging.path().join("operators.json"),
+        &operator_policy
+            .encode()
+            .map_err(|_| Error::Config("operator policy"))?,
+    )?;
+    let text = toml::to_string_pretty(&config)
+        .map_err(|_| Error::Config("hosted configuration serialization"))?;
+    write_private(&staging.path().join(CONFIG_FILE), text.as_bytes())?;
+    sync_directory(&volume)?;
+    sync_directory(staging.path())?;
+    fs::rename(staging.path(), &state_dir)?;
+    let _moved = staging.keep();
+    sync_directory(parent)?;
+    Ok(InitializedHosted {
+        version: 1,
+        installation,
+        operator_principal,
         config: state_dir.join(CONFIG_FILE),
         state_dir,
     })

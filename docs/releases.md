@@ -11,6 +11,12 @@ package. It synchronizes the 19 workspace Cargo packages, separate embedded
 RustFS package, four native bundles and Linux multi-architecture image. The npm
 package is never published.
 
+The Linux image includes the exact paired `jj-store-rustfs` helper, defaults to
+the authenticated `serve-hosted` profile on port 8080 and persists its complete
+installation under `/data`. Container acceptance proves a non-root read-only
+root filesystem, loopback-only child storage, external HTTPS authority and a
+cold restart from the same volume without reinjecting the operator token.
+
 ## Prepare
 
 1. Run `pnpm changeset` for package, behavior or distribution changes. Select

@@ -1,0 +1,16 @@
+# Hosted RustFS image
+
+The first-party hosted image includes the paired embedded RustFS executable and
+owns one persistent installation root. Its default command atomically creates an
+authenticated installation only when that root is empty, then reuses the exact
+configuration, object volume and browser-session store on restart. RustFS stays
+loopback-only and has no published port.
+
+The application listens on private HTTP only in the explicit reverse-proxy
+profile. An external proxy owns public HTTPS, certificate renewal and redirects
+without making forwarded headers an authority. Container publication requires
+both linux/amd64 and linux/arm64 builds plus the numeric-non-root,
+read-only-root, persistent-volume restart acceptance.
+
+An external verified backup remains a separate recovery authority and cannot
+replace the local RustFS primary or its volume lifecycle.

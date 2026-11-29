@@ -56,6 +56,7 @@ nav:
   - Home: index.md
   - Getting started:
       - Installation and setup: getting-started/install.md
+      - Coolify hosted server: getting-started/hosted.md
       - Choose a repository context: getting-started/contexts.md
       - Native repository tutorial: getting-started/native.md
       - Existing JJ folder tutorial: getting-started/local.md

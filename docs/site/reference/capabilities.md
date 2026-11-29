@@ -20,6 +20,7 @@ that every backend accepts the operation.
 | Replication                 | One authenticated upstream, bounded transfer, durable checkpoints and explicit controls              | Expanded pressure/topology and cold two-instance RustFS qualification remains open                                          |
 | Storage maintenance         | Bounded integrity and non-destructive checkpoints                                                    | Incomplete is not healthy; no qualified backup/restore workflow                                                             |
 | Desktop                     | Managed macOS development host, repository terminals and local resource composition                  | Full packaged app/DMG distribution qualification is separate                                                                |
+| Hosted container            | Linux amd64/arm64 image with authenticated proxy HTTP and installation-owned embedded RustFS         | One persistent `/data` volume; external proxy owns HTTPS and must keep port 8080 private                                    |
 | Repository conversion       | Bounded independent local/native copies with retained history and identity reports                   | Unsupported anchored, signed and conflicted profiles fail preflight; broader local full-flow qualification remains separate |
 
 ## Interpreting partial qualification

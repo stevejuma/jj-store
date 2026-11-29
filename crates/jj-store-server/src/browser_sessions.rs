@@ -150,8 +150,7 @@ impl BrowserSessions {
             )
             .ok()?;
         let value = std::str::from_utf8(plaintext).ok()?;
-        let token = BearerToken::parse(value).ok();
-        token
+        BearerToken::parse(value).ok()
     }
 }
 

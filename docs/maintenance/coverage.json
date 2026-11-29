@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed explicit authenticated reverse-proxy HTTP mode, HTTPS public authority and external TLS termination.",
-      "fingerprint": "4956c37365f83e32d73d92bc819b9241761d7673671e78400017cf7a80efce12"
+      "reason": "Reviewed hosted installation, persistent embedded RustFS state, public-origin initialization, and reverse-proxy TLS ownership across the configuration, environment, installation, lifecycle, and hosted deployment pages.",
+      "fingerprint": "488b73be7038fa90564bf0b9e7968d3ee0e675ba4b853cc6fcbb80c53a15a1bc"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed reverse-proxy-http readiness reporting; command and lifecycle behavior remain unchanged.",
-      "fingerprint": "25c35dd85ca7388856789f44b0e2d5ca073d1d02c6b47cbd56f9adaa669a6bd0"
+      "reason": "Reviewed current main CLI release surfaces together with standalone --version, hosted init and serve-hosted; generated CLI pages are current and existing client commands retain their contracts.",
+      "fingerprint": "a98b8f69d393b3e19cfcb5f22f89d27ba67778243c748f0cf9f4eeb2b99c273a"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed hosted sign-in exchange, reload restoration and explicit sign-out while retaining proxied connection behavior.",
-      "fingerprint": "b6a750893def7cdb9c5e4e4b4aeb997ea2c8e1e6f49417aed5641766ca8fb1d5"
+      "reason": "Reviewed the hosted browser-session lifecycle extraction after rebasing onto current main; the existing application documentation remains accurate.",
+      "fingerprint": "443ad62a9439bae1c2d8c94736b156a48cb10c75a71c687848d4192f3d7c7480"
     }
   },
   {
@@ -159,7 +159,7 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Reviewed additive browser-session OpenAPI routes and cookie security scheme, regenerated installation/types references and retained CLI command contracts.",
+      "reason": "Regenerated hosted CLI and configuration references after adding the container entry points while preserving existing client commands.",
       "fingerprint": "cc48dfb0e0c838aabff5b9b1687b0414041c5cc7c3df954621ae84081206fb35"
     }
   },

@@ -1,23 +1,22 @@
 # Requirements
 
-| ID             | Requirement                                                                                                                                                                                                                                                                  |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| JST-COMPAT-001 | Both JJ crates MUST be pinned to the same tested 0.45.1 release and upstream revision, with licenses, trait coverage, and golden identities recorded before native storage rollout.                                                                                          |
-| JST-COMPAT-002 | M0 MUST prove compiled extension/context/query boundaries and real RustFS conditional writes before dependent storage milestones can be completed.                                                                                                                           |
-| JST-COMPAT-003 | Local release qualification MUST include persistent graceful and abrupt restart, missing-state and ownership failures, bounded resource measurements, LocalTrusted security, semantic parity, and cold browser/lifecycle evidence.                                           |
-| JST-COMPAT-004 | Migration and passive replication MUST remain deferred for the first release; failed future imports MUST leave source repositories untouched and MUST NOT silently remap IDs.                                                                                                |
-| JST-COMPAT-005 | Local release qualification MUST pin the embedded RustFS crate/source/features and prove macOS ARM64 cold startup and persistent restart; Linux packaging, external images/providers, generic S3, backup/restore, replication and migration MUST remain explicitly deferred. |
+| ID             | Requirement                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| JST-COMPAT-001 | Both JJ crates MUST be pinned to the same tested 0.45.1 release and upstream revision, with licenses, trait coverage, and golden identities recorded before native storage rollout.                                                                                                                                                                                                  |
+| JST-COMPAT-002 | M0 MUST prove compiled extension/context/query boundaries and real RustFS conditional writes before dependent storage milestones can be completed.                                                                                                                                                                                                                                   |
+| JST-COMPAT-003 | Local release qualification MUST include persistent graceful and abrupt restart, missing-state and ownership failures, bounded resource measurements, LocalTrusted security, semantic parity, and cold browser/lifecycle evidence.                                                                                                                                                   |
+| JST-COMPAT-004 | Migration and passive replication MUST remain deferred for the first release; failed future imports MUST leave source repositories untouched and MUST NOT silently remap IDs.                                                                                                                                                                                                        |
+| JST-COMPAT-005 | Release qualification MUST pin the embedded RustFS crate/source/features and prove macOS ARM64 local cold startup/persistent restart plus non-root Linux amd64/arm64 image packaging with the exact paired helper, private proxy HTTP, one persistent volume and cold restart; external providers, generic S3, backup/restore and migration require separate explicit qualification. |
 
 A2 qualification runs the released embedded helper through the actual server and
 CLI binaries on macOS ARM64. It verifies tokenless native creation, a mode-0600
 Unix socket, protected loopback HTTP, explicit catalog registration, restart and
-browser bootstrap. Linux packaging, authenticated/shared deployment, external
-S3, backup/restore, generic-S3 qualification, replication and migration are
-deferred future-release work. Explicit LocalTrusted search uses the same native
-authority and embedded storage without a bearer credential. Registry-only shared
-browser integration and package publication are deferred independently. Windows
-remains unsupported for LocalTrusted because its required Unix peer boundary is
-absent.
+browser bootstrap. The hosted Linux image bundles that same helper, uses
+authenticated reverse-proxy serving and retains its complete installation on one
+volume. External S3, backup/restore, generic-S3 qualification and migration keep
+their independent gates. Explicit LocalTrusted search uses the same native
+authority and embedded storage without a bearer credential. Windows remains
+unsupported for LocalTrusted because its required Unix peer boundary is absent.
 
 Local agent capture pins MongoDB Kingfisher v2.7.0 at source revision
 `63dccba231b6b01990c84319d25f92f49428a431` under Apache-2.0. The scanner uses no

@@ -1,10 +1,94 @@
 use jj_store_server::{
     config::{Access, Config, Storage},
-    installation::{Catalog, Identity, initialize_local, initialize_registry},
+    installation::{Catalog, Identity, initialize_hosted, initialize_local, initialize_registry},
     registry::Registry,
 };
 use jj_store_service::registry::RepositoryRegistry as _;
 use std::fs;
+
+#[test]
+fn hosted_initialization_is_atomic_private_and_proxy_ready() {
+    let root = tempfile::tempdir().unwrap();
+    let state = root.path().join("hosted-state");
+    let runtime = std::env::current_exe().unwrap();
+    let operator = jj_store_service::auth::BearerToken::generate().unwrap();
+    let initialized = initialize_hosted(
+        &state,
+        &runtime,
+        "https://jj.ju.ma/",
+        "0.0.0.0:8080".parse().unwrap(),
+        Some(root.path().join("web")),
+        &operator,
+    )
+    .unwrap();
+    let state = state.canonicalize().unwrap();
+    assert_eq!(initialized.config, state.join("server.toml"));
+    assert_eq!(initialized.state_dir, state);
+    assert!(
+        initialize_hosted(
+            &state,
+            &runtime,
+            "https://jj.ju.ma/",
+            "0.0.0.0:8080".parse().unwrap(),
+            None,
+            &operator,
+        )
+        .is_err()
+    );
+
+    let config = Config::load(&initialized.config).unwrap();
+    assert_eq!(config.public_url, "https://jj.ju.ma/");
+    assert_eq!(config.bind, "0.0.0.0:8080".parse().unwrap());
+    assert!(config.reverse_proxy);
+    assert!(!config.insecure_loopback);
+    assert!(config.tls.is_none());
+    assert!(matches!(config.access, Access::Authenticated { .. }));
+    assert!(matches!(config.storage, Storage::EmbeddedRustfs { .. }));
+    assert!(config.backup.is_empty());
+    config.validate().unwrap();
+
+    let policy = jj_store_server::policy::PolicyFile::new(state.join("operators.json"))
+        .unwrap()
+        .read()
+        .unwrap();
+    assert_eq!(policy.tokens().len(), 1);
+    assert_eq!(policy.tokens()[0].id, operator.id());
+    assert_eq!(policy.tokens()[0].principal, initialized.operator_principal);
+    let exposed = operator.expose();
+    for name in [
+        "server.toml",
+        "installation.json",
+        "repositories.json",
+        "rustfs-credentials.json",
+        "storage-owner.json",
+        "operators.json",
+    ] {
+        let bytes = fs::read(state.join(name)).unwrap();
+        assert!(
+            !bytes
+                .windows(exposed.len())
+                .any(|window| window == exposed.as_bytes()),
+            "stored plaintext operator credential in {name}"
+        );
+    }
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt as _;
+        assert_eq!(
+            fs::metadata(&state).unwrap().permissions().mode() & 0o077,
+            0
+        );
+        assert_eq!(
+            fs::metadata(state.join("operators.json"))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o077,
+            0
+        );
+    }
+}
 
 #[test]
 fn local_initialization_is_atomic_private_and_restart_stable() {

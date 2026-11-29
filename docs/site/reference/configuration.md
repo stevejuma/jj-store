@@ -1,10 +1,9 @@
 # Configuration
 
 The server consumes strict **format 2 TOML**. `jj-store init --local` generates
-an installation-specific configuration and private identity files. Prefer that
-output to manually constructing installation state. `config example` instead
-shows the retained authenticated/external-provider schema; it is not the normal
-LocalTrusted bootstrap path.
+a LocalTrusted installation; `jj-store init --hosted` generates an authenticated
+reverse-proxy installation. Both create private identity and embedded RustFS
+state. Prefer their output to manually constructing installation state.
 
 ```sh
 jj-store config check --config /absolute/private/server.toml
@@ -16,6 +15,12 @@ runtime ownership, storage and credentials separately. Unknown keys and older
 formats are rejected. Relative paths resolve against the configuration file, not
 the shell's current directory. Secret values are never accepted in TOML; use the
 supported environment or OS-credential references.
+
+The published container defaults to `jj-store serve-hosted`. On an empty
+`/data/jj-store` it reads `JJ_STORE_PUBLIC_URL` and `JJ_STORE_OPERATOR_TOKEN`,
+writes only the operator verifier, and creates the same hosted configuration.
+Later starts reuse the persistent volume and no longer need the plaintext token
+for startup.
 
 ## Configuration locations in the app
 

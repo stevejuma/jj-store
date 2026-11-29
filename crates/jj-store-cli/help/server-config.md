@@ -1,15 +1,12 @@
 # Server configuration
 
-Use `init --local --state-dir PATH` to generate the supported strict format-2
-configuration, and `config check --config PATH/server.toml` to validate it.
-Older formats are rejected; this unreleased application has no compatibility or
-migration command. Paths are relative to the configuration file. Keep state
-outside Git/JJ checkouts. Unknown keys and invalid budgets fail.
-`config example` documents authenticated access with external S3 authority.
-Initialize its private installation identity and empty repository catalog with
-`jj-store registry init --state-dir PATH`, then reference those two files from
-`[access]`. External-provider release qualification remains deferred; this is
-not the LocalTrusted application setup path.
+Use `init --local --state-dir PATH` for LocalTrusted or
+`init --hosted --state-dir PATH --public-url https://HOST/` for authenticated
+reverse-proxy serving. Both generate strict format-2 configuration and private
+embedded RustFS state. `config check --config PATH/server.toml` validates
+without starting storage. Older formats are rejected; paths are relative to the
+configuration file. Keep state outside Git/JJ checkouts. Unknown keys and
+invalid budgets fail.
 
 Format 2 tags `[access]` and `[storage]`, and accepts repeated `[[backup]]`
 targets. Run `init --local --state-dir PATH` for the supported application
@@ -20,15 +17,20 @@ persistent volume, and backups disabled.
 Format 2 names environment or OS-credential references explicitly. Secret values
 are never accepted in TOML. A new managed installation creates its bucket once,
 publishes and verifies the installation sentinel, then requires both on every
-restart. Manual-token authenticated repository discovery is implemented. Shared
-deployment release qualification, external S3 provider qualification, backup
-targets and restore remain future work.
+restart. Manual-token authenticated repository discovery is implemented. The
+hosted initializer requires `JJ_STORE_OPERATOR_TOKEN` once and stores only its
+verifier. `serve-hosted` reads `JJ_STORE_PUBLIC_URL`, initializes an empty
+`/data/jj-store` installation, then reuses it across later starts. External S3
+provider qualification, backup targets and restore remain separate work.
 
-Shared listeners require TLS certificate and private-key paths. Plain HTTP is
-allowed only for an explicitly enabled literal loopback listener and endpoint.
-The default request limits are eight concurrent requests, 30 seconds and 32 MiB
-per native blob. Configure one serving instance per storage namespace; the local
-state lock does not provide distributed fencing.
+Shared listeners use either application TLS certificate/private-key paths or
+explicit authenticated reverse-proxy mode. In proxy mode the public URL remains
+HTTPS while the private application listener uses HTTP and ignores forwarding
+headers as authority. Plain HTTP otherwise remains restricted to explicitly
+enabled literal loopback. The default request limits are eight concurrent
+requests, 30 seconds and 32 MiB per native blob. Configure one serving instance
+per storage namespace; the local state lock does not provide distributed
+fencing.
 
 ## Authenticated remote agents
 

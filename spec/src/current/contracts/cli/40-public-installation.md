@@ -9,6 +9,17 @@ additionally provide UI/Help and the separate embedded RustFS helper.
 Installation paths and state paths remain explicit and private. Optional jj-acp
 is separately installed.
 
+`jj-store init --hosted` creates an authenticated format-2 installation for a
+declared public HTTPS origin while binding the application to a private HTTP
+listener behind an external reverse proxy. It admits only embedded native RustFS
+storage and requires the operator credential once; persisted state keeps only
+its verifier. `jj-store serve-hosted` is the container entry point. It
+initializes an empty `/data/jj-store` root from `JJ_STORE_PUBLIC_URL` and
+`JJ_STORE_OPERATOR_TOKEN`, then refuses partial or mismatched existing state and
+reuses a complete installation without the plaintext operator credential. These
+commands do not provision certificates, publish the RustFS port or treat an
+unverified remote object copy as primary storage.
+
 M32 persistence extraction preserves JST-CLI-002/JST-CLI-004 command and paired
 executable contracts. CLI and server source-evidence consumers use the shared
 full-reference JJ decoder; structural Git admission alone cannot qualify source

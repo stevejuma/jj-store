@@ -326,6 +326,21 @@ fn standalone_help_configuration_completions_and_build_info_are_consistent() {
 }
 
 #[test]
+fn standalone_version_flag_exits_successfully() {
+    let output = command().arg("--version").output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        String::from_utf8(output.stdout)
+            .unwrap()
+            .starts_with("jj-store ")
+    );
+}
+
+#[test]
 fn local_init_creates_strict_format_two_configuration() {
     let root = tempfile::tempdir().unwrap();
     let state = root.path().join("local");
@@ -745,6 +760,54 @@ fn operator_commands_provision_list_and_revoke_without_exposing_credentials() {
             .unwrap()
             .contains(&token.expose()[38..])
     );
+}
+
+#[test]
+fn hosted_init_command_creates_the_container_profile_without_exposing_credentials() {
+    let root = tempfile::tempdir().unwrap();
+    let state = root.path().join("hosted");
+    let web = root.path().join("web");
+    fs::create_dir(&web).unwrap();
+    let token = BearerToken::generate().unwrap();
+    let output = command()
+        .env("JJ_STORE_OPERATOR_TOKEN", token.expose().as_str())
+        .args([
+            "init",
+            "--hosted",
+            "--state-dir",
+            state.to_str().unwrap(),
+            "--rustfs-executable",
+            env!("CARGO_BIN_EXE_jj-store"),
+            "--public-url",
+            "https://jj.ju.ma/",
+            "--bind",
+            "0.0.0.0:8080",
+            "--web-root",
+            web.to_str().unwrap(),
+            "--format=json",
+        ])
+        .output()
+        .unwrap();
+    let text = success(output);
+    assert!(!text.contains(token.expose().as_str()));
+    let initialized: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let canonical = state.canonicalize().unwrap();
+    assert_eq!(initialized["state_dir"].as_str(), canonical.to_str());
+    assert_eq!(
+        initialized["config"].as_str(),
+        canonical.join("server.toml").to_str()
+    );
+    assert!(initialized["operator_principal"].as_str().is_some());
+    let config = jj_store_server::config::Config::load(&state.join("server.toml")).unwrap();
+    assert!(config.reverse_proxy);
+    assert!(matches!(
+        config.storage,
+        jj_store_server::config::Storage::EmbeddedRustfs { .. }
+    ));
+    assert!(matches!(
+        config.access,
+        jj_store_server::config::Access::Authenticated { .. }
+    ));
 }
 
 #[test]

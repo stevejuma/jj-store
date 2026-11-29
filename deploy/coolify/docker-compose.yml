@@ -1,0 +1,22 @@
+services:
+  jj-store:
+    image: ghcr.io/stevejuma/jj-store:main
+    restart: unless-stopped
+    environment:
+      JJ_STORE_PUBLIC_URL: https://jj.ju.ma/
+      JJ_STORE_OPERATOR_TOKEN:
+        ${JJ_STORE_OPERATOR_TOKEN:?set JJ_STORE_OPERATOR_TOKEN in Coolify}
+    expose:
+      - "8080"
+    volumes:
+      - jj_store_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  jj_store_data:

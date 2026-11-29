@@ -58,6 +58,16 @@ runs and reports findings after container acceptance; only successful acceptance
 can reach registry publication. This policy-only workflow change uses the light
 PR lane and does not qualify the resulting image.
 
+E-HOSTED-IMAGE-001 changes the image payload, release manifests, server CLI and
+managed-storage startup together, so its required surface includes exact hosted
+initialization/restart regressions, release-tool tests, generated documentation,
+architecture/specification/progress gates and native amd64/arm64 container
+acceptance. Local Python syntax and release-tool success do not establish that a
+published architecture starts. M8a.12 remains in progress until both immutable
+registry manifests pass the cold persistent-volume acceptance. Live Coolify
+HTTPS, browser reload restoration and latency are deployment acceptance, while
+R2 backup certificates and offline restore remain separate M8a.5/M8a.6 gates.
+
 E-CI-SETUP-001 changes setup capability admission without changing any selected
 test. The setup/workflow regressions and actionlint are the complete local
 surface; hosted timing remains required before claiming a latency improvement.
