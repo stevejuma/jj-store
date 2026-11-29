@@ -108,8 +108,13 @@ test("successful main builds publish bounded source and rolling image tags", () 
     (step) => step.run === "pnpm exec playwright install --with-deps chromium",
   );
   const webBuild = webSteps.findIndex((step) => step.run === "pnpm web:build");
+  const uv = webSteps.findIndex((step) =>
+    step.uses?.startsWith("taiki-e/install-action@"),
+  );
   assert.ok(dbus >= 0 && dbus < webBuild);
   assert.ok(chromium >= 0 && chromium < webBuild);
+  assert.equal(webSteps[uv]?.with.tool, "uv@0.9.28");
+  assert.ok(uv >= 0 && uv < webBuild);
   const releaseSource = readFileSync(
     ".github/workflows/publish-release.yml",
     "utf8",
