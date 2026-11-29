@@ -43,7 +43,7 @@ def scan(path):
 
 def consumers(path):
     # lsof includes running executables, cwd, mapped libraries and open compiler files.
-    command = ["lsof", "-nP", "-Fpn", "+D", path]
+    command = ["lsof", "-w", "-nP", "-Fpn", "+D", path]
     result = subprocess.run(command, capture_output=True, text=True, timeout=60)
     if result.returncode not in (0, 1) or result.stderr.strip():
         raise RuntimeError("Cannot prove target idle: " + result.stderr.strip())

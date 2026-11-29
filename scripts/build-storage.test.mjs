@@ -213,6 +213,30 @@ test("native Cargo locks and running target executables refuse cleanup", async (
   await assert.rejects(cleanTarget(context, entry, "all"));
 });
 
+test("unrelated lsof warnings do not block proof for the selected target", async (t) => {
+  const context = await fixture(t);
+  const bin = join(context.root, "bin");
+  await mkdir(bin);
+  await writeFile(
+    join(bin, "lsof"),
+    `#!/bin/sh
+case " $* " in
+  *" -w "*) exit 1 ;;
+  *) echo "lsof: WARNING: can't stat() unrelated overlay" >&2; exit 1 ;;
+esac
+`,
+    { mode: 0o755 },
+  );
+  const entry = (await snapshot(context))[0];
+  const { stdout } = await run("python3", [helper, "active", entry.path], {
+    env: {
+      ...process.env,
+      PATH: `${bin}:${process.env.PATH}`,
+    },
+  });
+  assert.deepEqual(JSON.parse(stdout), []);
+});
+
 test("Cargo-selected first-party cleanup retains dependency artifacts and can be repeated", async (t) => {
   const context = await fixture(t);
   await mkdir(join(context.root, "dependency/src"), { recursive: true });

@@ -39,11 +39,13 @@ POSIX shared build leases and exclusive cleanup leases live outside targets,
 grouped by the shared JJ repository. Registry/preflight changes are serialized;
 independent builds retain separate leases. Native Cargo lock contention and
 `lsof` observations of executable, mapped-library, cwd or open-file consumers
-make a target ineligible. Inspection failure is a refusal. Native full-cache
-removal retains Cargo lock files and the cache marker; package selection and
-native package-clean locking remain owned by Cargo. Direct Cargo invocations
-bypass budget maintenance and MUST NOT run concurrently with explicit cleanup;
-repository workflows use `pnpm dev:cargo -- <Cargo arguments>`.
+make a target ineligible. Scoped inspection suppresses warnings about unrelated
+filesystems, while a selected-target inspection failure remains a refusal.
+Native full-cache removal retains Cargo lock files and the cache marker; package
+selection and native package-clean locking remain owned by Cargo. Direct Cargo
+invocations bypass budget maintenance and MUST NOT run concurrently with
+explicit cleanup; repository workflows use
+`pnpm dev:cargo -- <Cargo arguments>`.
 
 Temporary targets MUST be registered with
 `pnpm dev:target:register -- --target .local/build-targets/NAME --reason TEXT`.
