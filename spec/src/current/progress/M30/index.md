@@ -391,8 +391,8 @@ E-S6-UI-TOOLING-001/E-UI-VISIBLE-NAMES-001: Storybook 1047/0/2, web 114/0/1
 (E-DEPENDENCY-AUTOMATION-006, E-CI-COLD-BRANCH-GIT-001).
 E-DEPENDENCY-AUTOMATION-007/010/011/015 retain compatible updates/held majors.
 E-CI-RELEASE-PROTOC-001/E-CI-IMAGE-STATE-DIR-001/002: archives/fresh state.
-E-CI-MAIN-IMAGE-PUSH-001/E-CI-RERUN-ARTIFACT-001/E-CI-RELEASE-SELECTION-001
-retain main images, reruns and light PRs. M30 awaits image/release.
+E-CI-MAIN-IMAGE-PUSH-001/E-CI-RERUN-ARTIFACT-001/E-CI-RELEASE-SELECTION-001/
+E-CI-POLICY-SELECTION-001: main images, reruns, light PRs; image/release await.
 <!-- generated-navigation -->
 
 ## Pages

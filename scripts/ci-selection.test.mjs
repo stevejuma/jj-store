@@ -172,7 +172,7 @@ test("release and image tooling changes stay light", () => {
   assert.equal(imageAcceptance.backend, false);
   assert.ok(
     imageAcceptance.reasons.every((reason) =>
-      reason.endsWith(": release or image tooling"),
+      reason.endsWith(": reviewed policy tooling"),
     ),
   );
   const mixed = impact(
@@ -183,6 +183,28 @@ test("release and image tooling changes stay light", () => {
   assert.equal(mixed.rust, true);
   assert.deepEqual(mixed.packages, ["consumer", "leaf"]);
   assert.equal(mixed.backend, true);
+});
+test("reviewed policy tooling changes stay light", () => {
+  const plan = impact(
+    ["scripts/ci-plan.mjs", "scripts/ci-selection.test.mjs"],
+    false,
+    graph(),
+  );
+  assert.equal(plan.rust, false);
+  assert.equal(plan.web, false);
+  assert.equal(plan.backend, false);
+  assert.deepEqual(plan.selection.domains, {
+    ui_source: false,
+    ui_browser: false,
+    help: false,
+    catalog: false,
+    contracts: false,
+  });
+  assert.ok(
+    plan.reasons.every((reason) =>
+      reason.endsWith(": reviewed policy tooling"),
+    ),
+  );
 });
 test("real read-index and model impacts preserve the agreed standard cohort", () => {
   const g = workspaceGraph();

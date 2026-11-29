@@ -9,8 +9,10 @@ import {
   workspaceGraph,
 } from "./ci-packages.mjs";
 
-const releaseToolingInputs = new Set([
+const policyToolingInputs = new Set([
   "scripts/changeset-check.mjs",
+  "scripts/ci-plan.mjs",
+  "scripts/ci-selection.test.mjs",
   "scripts/container-acceptance.py",
   "scripts/image-tags.mjs",
   "scripts/image-workflows.test.mjs",
@@ -58,8 +60,8 @@ export function impact(
   if (full) reasons.push("All standard checks requested (main or all_checks).");
   for (const file of files) {
     for (const owner of inputs.get(file) ?? []) selected.add(owner);
-    if (releaseToolingInputs.has(file)) {
-      reasons.push(`${file}: release or image tooling`);
+    if (policyToolingInputs.has(file)) {
+      reasons.push(`${file}: reviewed policy tooling`);
       continue;
     }
     if (
