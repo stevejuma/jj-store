@@ -1,9 +1,7 @@
 name: Publish main container image
 on:
-  workflow_run:
-    workflows: [PR checks]
+  push:
     branches: [main]
-    types: [completed]
 permissions:
   contents: read
 concurrency:
@@ -12,9 +10,8 @@ concurrency:
 jobs:
   source:
     if:
-      github.repository == 'stevejuma/jj-store' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_branch == 'main'
+      github.repository == 'stevejuma/jj-store' && github.ref ==
+      'refs/heads/main'
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     outputs:
@@ -23,10 +20,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.sha }}
       - id: identity
         env:
-          SOURCE: ${{ github.event.workflow_run.head_sha }}
+          SOURCE: ${{ github.sha }}
         run: |
           test "$SOURCE" = "$(git rev-parse HEAD)"
           git merge-base --is-ancestor HEAD origin/main

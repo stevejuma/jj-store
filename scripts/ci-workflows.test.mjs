@@ -88,12 +88,12 @@ test("successful main builds publish bounded source and rolling image tags", () 
   const main = parseYaml(
     readFileSync(".github/workflows/publish-main-image.yml", "utf8"),
   );
-  assert.deepEqual(main.on.workflow_run, {
-    workflows: ["PR checks"],
-    branches: ["main"],
-    types: ["completed"],
-  });
-  assert.match(main.jobs.source.if, /workflow_run\.conclusion == 'success'/);
+  assert.deepEqual(main.on, { push: { branches: ["main"] } });
+  assert.match(main.jobs.source.if, /github\.ref == 'refs\/heads\/main'/);
+  const [sourceCheckout, identity] = main.jobs.source.steps;
+  assert.match(sourceCheckout.uses, /^actions\/checkout@/);
+  assert.equal(sourceCheckout.with.ref, "${{ github.sha }}");
+  assert.equal(identity.env.SOURCE, "${{ github.sha }}");
   const publication = main.jobs.index.steps.find((step) =>
     step.name?.startsWith("Publish immutable source"),
   );

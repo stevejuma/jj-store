@@ -210,14 +210,15 @@ embedded RustFS assets, so the complete bundle remains the recommended
 installation. These asset guarantees do not close actual registry, container,
 signing, platform or publication gates.
 
-After the exact-source standard workflow succeeds on canonical `main`, the
-container publisher MUST build both Linux architectures, run container
-acceptance and vulnerability scanning, and publish an immutable
-`sha-<first-12-source-hex>` index plus rolling `main`. Architecture staging tags
-retain the same bounded identity with an architecture suffix. This development
-image does not establish complete qualification. Qualified publication MUST also
-tag its independently qualified index with the exact immutable Git version tag
-and advance `latest` only after all release gates pass.
+Every canonical `main` push MUST start its source-bound container publisher
+directly, without waiting for standard or complete qualification. It MUST build
+both Linux architectures, run container acceptance and vulnerability scanning,
+and publish an immutable `sha-<first-12-source-hex>` index plus rolling `main`.
+Architecture staging tags retain the same bounded identity with an architecture
+suffix. This development image does not establish standard or complete
+qualification. Qualified publication MUST independently tag the qualified index
+with the exact immutable Git version tag and advance `latest` only after all
+release gates pass.
 
 E-CI-IMAGE-WEB-UV-001 retains this contract while repairing the web producer.
 The least-capability Node setup MUST install pinned uv 0.9.28 before
