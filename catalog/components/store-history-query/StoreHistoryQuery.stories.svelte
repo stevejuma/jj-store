@@ -3,6 +3,7 @@
   import { expect, userEvent, waitFor, within } from "storybook/test";
   import StoreHistoryQuery from "../../../web/src/lib/ui/store-history-query/StoreHistoryQuery.svelte";
   import HistoryQueryFixture from "../../fixtures/HistoryQueryFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const { Story } = defineMeta({
     title: "JJ Store/Repository/History query",
     component: StoreHistoryQuery,
@@ -116,7 +117,7 @@
     );
     await waitFor(() => expect(applied).toHaveTextContent("mutable()"));
     await userEvent.click(input);
-    await userEvent.keyboard("{Control>}a{/Control}");
+    await selectAllText();
     await userEvent.keyboard("{Backspace}");
     await userEvent.type(input, "bad(");
     await userEvent.click(

@@ -380,8 +380,8 @@ Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change
 spec/evidence gates. Static checks, PR governance and publication qualification
 remain. Version automation writes no spec or evidence. A maintainer may combine
 Dependabot Cargo updates; only crates that are not git-only are published.
-E-DEPENDENCY-AUTOMATION-006/011 map action and Axe intake to owned chapters.
-
+E-DEPENDENCY-AUTOMATION-006/011/015 map action, Axe and compatible dependency
+intake plus the Changesets changelog hold to owned distribution and CI chapters.
 E-CI-STANDARD-001 changes JST-ARCH-005 distribution qualification as explicitly
 requested: standard PR gates remain required, while the complete heavy workflow
 runs manually and before publication. JST-GOV-003/004/011 retain same-change

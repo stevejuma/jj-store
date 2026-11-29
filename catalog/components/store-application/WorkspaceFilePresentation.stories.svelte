@@ -6,6 +6,7 @@
   import { expect, fn, userEvent, within, waitFor } from "storybook/test";
   import { page as browser, userEvent as browserEvent } from "vitest/browser";
   import Fixture from "../../fixtures/WorkspaceFilesFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const longBranch =
     "feature/retain-exact-workspace-source-and-conversation-reply-identities";
   async function viewFiles() {
@@ -156,7 +157,7 @@
       "café 🦀",
     );
     source.focus();
-    await userEvent.keyboard("{Control>}a{/Control}");
+    await selectAllText();
     await userEvent.click(
       inspector.getByRole("button", {
         name: "Comment on src/example.ts",

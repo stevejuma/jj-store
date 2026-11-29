@@ -3,6 +3,7 @@
   import { expect, userEvent, waitFor, within } from "storybook/test";
   import { views } from "../../../web/src/lib/ui/store-application/application-views.js";
   import ForgeWorkspaceFixture from "../../fixtures/ForgeWorkspaceFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const { Story } = defineMeta({
     title: "JJ Store/Forge/Floating panels",
     component: ForgeWorkspaceFixture,
@@ -39,7 +40,8 @@
       name: "Markdown editor",
     });
     await userEvent.click(editor);
-    await userEvent.keyboard("{Control>}a{/Control}{Backspace}");
+    await selectAllText();
+    await userEvent.keyboard("{Backspace}");
     await userEvent.type(editor, "Retained floating draft");
     const float = within(form).getByRole("button", {
       name: "Float PR composer",

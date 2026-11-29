@@ -4,6 +4,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect, userEvent, within, waitFor } from "storybook/test";
   import Fixture from "../../fixtures/AgentInlineCommentsFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   import {
     openInlineConversation,
     startInlineComment,
@@ -107,7 +108,8 @@
     const edited = await commentEditor(canvasElement);
     await expect(edited).toHaveTextContent("First inline comment");
     await userEvent.click(edited);
-    await userEvent.keyboard("{Control>}a{/Control}Edited inline comment");
+    await selectAllText();
+    await userEvent.keyboard("Edited inline comment");
     await sendInlineComments(canvasElement);
     const updated = promptCommands(canvasElement)[1];
     if (updated.action.action !== "prompt") throw new Error("Expected prompt");

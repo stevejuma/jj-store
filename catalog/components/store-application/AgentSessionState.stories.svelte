@@ -3,6 +3,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect, userEvent, waitFor, within } from "storybook/test";
   import Fixture from "../../fixtures/AgentExecutionFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const { Story } = defineMeta({
     title: "JJ Store/Agents/Agent session state",
     component: Fixture,
@@ -104,7 +105,8 @@
     expect(queue).toHaveAttribute("data-variant", "default");
     await waitFor(() => actionStyle(queue, "arrow-up", true));
     await userEvent.click(draft);
-    await userEvent.keyboard("{Control>}a{/Control}{Backspace}");
+    await selectAllText();
+    await userEvent.keyboard("{Backspace}");
     await userEvent.click(c.getByRole("button", { name: "Stop agent" }));
     const send = await c.findByRole("button", { name: "Send message" });
     await waitFor(() => actionStyle(send, "send-horizontal", true));

@@ -7,6 +7,10 @@ presentation, notifications, retained workspaces and actual repository/page
 composition. Catalog adapters supply deterministic controllers, state and
 callbacks. Production cannot import catalog fixtures.
 
+E-DEPENDENCY-AUTOMATION-015 keeps product shortcuts unchanged. Story play
+functions that replace text use the platform select-all modifier (`Meta` on
+macOS, `Control` elsewhere) before asserting the same retained behavior.
+
 Every story declares application, component or prototype classification.
 Application stories cannot substitute shell chrome, placeholder page content,
 layout dimensions or alternate rendering branches. Responsive application

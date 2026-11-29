@@ -2,6 +2,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect, userEvent, waitFor, within } from "storybook/test";
   import Fixture from "../../fixtures/AppearanceComposerFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   import { themeNames } from "../../../web/src/lib/appearance/theme-catalog.js";
 
   const { Story } = defineMeta({
@@ -61,7 +62,8 @@
       await userEvent.click(c.getByRole("button", { name: "Next palette" }));
     }
     await userEvent.click(editor);
-    await userEvent.keyboard("{Control>}a{/Control}{Backspace}");
+    await selectAllText();
+    await userEvent.keyboard("{Backspace}");
     const mutedText = c.getByText(
       "Text and placeholders follow the selected app palette.",
     );
