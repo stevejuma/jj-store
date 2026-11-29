@@ -45,6 +45,11 @@ const graph = () =>
     ),
     root,
   );
+function assertLight(plan, message) {
+  for (const key of ["rust", "web", "backend"])
+    assert.equal(plan[key], false, message);
+  assert.equal(Object.values(plan.selection.domains).some(Boolean), false);
+}
 test("affected packages include reverse transitive normal build dev optional and target edges", () => {
   const names = [
     "core",
@@ -131,6 +136,61 @@ test("empty and documentation selections stay light while force runs all standar
     assert.equal(client.web, true);
     assert.equal(client.rust, false);
   }
+});
+test("release and image tooling changes stay light", () => {
+  const files = [
+    ".github/workflows/publish-main-image.yml",
+    "scripts/changeset-check.mjs",
+    "scripts/container-acceptance.py",
+    "scripts/image-tags.mjs",
+    "scripts/image-workflows.test.mjs",
+    "scripts/published-foundations.test.mjs",
+    "scripts/release-archive.mjs",
+    "scripts/release-assets.mjs",
+    "scripts/release-finalize.mjs",
+    "scripts/release-metadata.mjs",
+    "scripts/release-orchestrate.mjs",
+    "scripts/release-registry.mjs",
+    "scripts/release-version.mjs",
+    "scripts/release.test.mjs",
+    "scripts/version-pr-auth.test.mjs",
+  ];
+  for (const file of files) {
+    const plan = impact([file], false, graph());
+    assertLight(plan, file);
+  }
+  const imageAcceptance = impact(
+    ["scripts/container-acceptance.py", "scripts/image-workflows.test.mjs"],
+    false,
+    graph(),
+  );
+  assertLight(imageAcceptance);
+  assert.ok(
+    imageAcceptance.reasons.every((reason) =>
+      reason.endsWith(": reviewed policy tooling"),
+    ),
+  );
+  const mixed = impact(
+    ["scripts/release.test.mjs", "crates/leaf/src/lib.rs"],
+    false,
+    graph(),
+  );
+  assert.equal(mixed.rust, true);
+  assert.deepEqual(mixed.packages, ["consumer", "leaf"]);
+  assert.equal(mixed.backend, true);
+});
+test("reviewed policy tooling changes stay light", () => {
+  const plan = impact(
+    ["scripts/ci-plan.mjs", "scripts/ci-selection.test.mjs"],
+    false,
+    graph(),
+  );
+  assertLight(plan);
+  assert.ok(
+    plan.reasons.every((reason) =>
+      reason.endsWith(": reviewed policy tooling"),
+    ),
+  );
 });
 test("real read-index and model impacts preserve the agreed standard cohort", () => {
   const g = workspaceGraph();

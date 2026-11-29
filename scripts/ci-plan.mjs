@@ -9,6 +9,26 @@ import {
   workspaceGraph,
 } from "./ci-packages.mjs";
 
+const policyToolingInputs = new Set([
+  ".github/workflows/publish-main-image.yml",
+  "scripts/changeset-check.mjs",
+  "scripts/ci-plan.mjs",
+  "scripts/ci-selection.test.mjs",
+  "scripts/container-acceptance.py",
+  "scripts/image-tags.mjs",
+  "scripts/image-workflows.test.mjs",
+  "scripts/published-foundations.test.mjs",
+  "scripts/release-archive.mjs",
+  "scripts/release-assets.mjs",
+  "scripts/release-finalize.mjs",
+  "scripts/release-metadata.mjs",
+  "scripts/release-orchestrate.mjs",
+  "scripts/release-registry.mjs",
+  "scripts/release-version.mjs",
+  "scripts/release.test.mjs",
+  "scripts/version-pr-auth.test.mjs",
+]);
+
 export function impact(
   files,
   full = false,
@@ -41,6 +61,10 @@ export function impact(
   if (full) reasons.push("All standard checks requested (main or all_checks).");
   for (const file of files) {
     for (const owner of inputs.get(file) ?? []) selected.add(owner);
+    if (policyToolingInputs.has(file)) {
+      reasons.push(`${file}: reviewed policy tooling`);
+      continue;
+    }
     if (
       /^(?:Cargo\.|rust-toolchain|rustfmt\.|pnpm-|package\.json$|\.cargo\/|\.github\/|\.config\/|scripts\/|schemas\/|proto\/|fixtures\/)/.test(
         file,

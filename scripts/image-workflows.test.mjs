@@ -23,6 +23,23 @@ test("local candidates stay loadable while registry images retain attestations",
   }
 });
 
+test("development scans are advisory while release scans remain blocking", () => {
+  const mainSteps = parseYaml(
+    readFileSync(".github/workflows/publish-main-image.yml", "utf8"),
+  ).jobs.architecture.steps;
+  const releaseSteps = parseYaml(
+    readFileSync(".github/workflows/publish-release.yml", "utf8"),
+  ).jobs.image.steps;
+  const scan = (steps) =>
+    steps.find((step) => step.uses?.startsWith("aquasecurity/trivy-action@"));
+  const mainScan = scan(mainSteps);
+  const releaseScan = scan(releaseSteps);
+  assert.equal(mainScan.with["exit-code"], "1");
+  assert.equal(mainScan["continue-on-error"], true);
+  assert.equal(releaseScan.with["exit-code"], "1");
+  assert.equal(releaseScan["continue-on-error"], undefined);
+});
+
 test("server container installs its runtime D-Bus library before dropping privileges", () => {
   const dockerfile = readFileSync("Dockerfile", "utf8");
   assert.match(dockerfile, /^FROM debian:12-slim@sha256:[a-f0-9]{64}$/m);

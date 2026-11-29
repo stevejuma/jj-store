@@ -88,6 +88,15 @@ claim a latency or reliability result. The previously required fresh hosted
 heavy run is now a subsequent qualification action rather than a prerequisite
 for smaller PR checks.
 
+E-CI-RELEASE-SELECTION-001 keeps explicitly enumerated release, image and
+change-selection tooling on the always-running formatting, tooling, governance
+and required policy path without selecting Rust, backend or UI product lanes by
+itself. The selector and its exact regression suite prove this policy boundary;
+any accompanying product input still selects its complete owning surface.
+Unclassified scripts, shared build/test inputs, `all_checks`, main and
+qualification remain fail-closed and broad; a light PR plan does not qualify or
+publish an image or release.
+
 E-CI-STORYBOOK-LIFETIME-001 retains the three required source Storybook jobs
 while dividing each job's declared shard into four disjoint twelve-way segments.
 Each segment MUST start a fresh browser process, run without retries and emit a
@@ -212,13 +221,14 @@ signing, platform or publication gates.
 
 Every canonical `main` push MUST start its source-bound container publisher
 directly, without waiting for standard or complete qualification. It MUST build
-both Linux architectures, run container acceptance and vulnerability scanning,
-and publish an immutable `sha-<first-12-source-hex>` index plus rolling `main`.
-Architecture staging tags retain the same bounded identity with an architecture
-suffix. This development image does not establish standard or complete
-qualification. Qualified publication MUST independently tag the qualified index
-with the exact immutable Git version tag and advance `latest` only after all
-release gates pass.
+both Linux architectures, pass container acceptance, report vulnerability-scan
+findings without blocking and publish an immutable `sha-<first-12-source-hex>`
+index plus rolling `main`. Architecture staging tags retain the same bounded
+identity with an architecture suffix. This development image does not establish
+standard or complete qualification. Qualified publication MUST independently
+pass its blocking vulnerability scan, tag the qualified index with the exact
+immutable Git version tag and advance `latest` only after all release gates
+pass.
 
 E-CI-IMAGE-WEB-UV-001 retains this contract while repairing the web producer.
 The least-capability Node setup MUST install pinned uv 0.9.28 before

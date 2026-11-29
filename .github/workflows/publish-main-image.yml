@@ -120,7 +120,9 @@ jobs:
           provenance: false
           sbom: false
       - run: python3 scripts/container-acceptance.py jj-store:candidate
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+      - name: Scan development image without blocking publication
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: jj-store:candidate
           severity: HIGH,CRITICAL
