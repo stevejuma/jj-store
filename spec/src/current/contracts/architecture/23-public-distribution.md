@@ -57,9 +57,9 @@ checksummed standalone server. Main-image web installs pinned uv 0.9.28,
 pkg-config and libdbus-1-dev before `web:build` for staged docs/locked MkDocs;
 release pins Python 3.12 for TOML. Every main push directly publishes bounded
 source/`main` images; qualified releases add Git/`latest` tags. Linux images pin
-Debian 12 with D-Bus and MUST leave registry state absent until explicit init.
-Acceptance MUST run every numeric-non-root/read-only server before scan/publish
-with qualified dependencies. Rust 1.99 and released Kingfisher libraries replace
+Debian 12 with D-Bus; registry state MUST remain an absent writable-volume child
+until explicit init. Acceptance MUST run every numeric-non-root/read-only server
+before scan/publish. Rust 1.99 and released Kingfisher libraries replace
 checkout-only dependencies. Privacy policy and compiled cache identities
 distinguish the released rule set. Source admission, immutable identities,
 manifest CAS and WAL receipts remain authoritative; distribution and derived
