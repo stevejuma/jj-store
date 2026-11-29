@@ -45,6 +45,11 @@ const graph = () =>
     ),
     root,
   );
+function assertLight(plan, message) {
+  for (const key of ["rust", "web", "backend"])
+    assert.equal(plan[key], false, message);
+  assert.equal(Object.values(plan.selection.domains).some(Boolean), false);
+}
 test("affected packages include reverse transitive normal build dev optional and target edges", () => {
   const names = [
     "core",
@@ -152,25 +157,14 @@ test("release and image tooling changes stay light", () => {
   ];
   for (const file of files) {
     const plan = impact([file], false, graph());
-    assert.equal(plan.rust, false, file);
-    assert.equal(plan.web, false, file);
-    assert.equal(plan.backend, false, file);
-    assert.deepEqual(plan.selection.domains, {
-      ui_source: false,
-      ui_browser: false,
-      help: false,
-      catalog: false,
-      contracts: false,
-    });
+    assertLight(plan, file);
   }
   const imageAcceptance = impact(
     ["scripts/container-acceptance.py", "scripts/image-workflows.test.mjs"],
     false,
     graph(),
   );
-  assert.equal(imageAcceptance.rust, false);
-  assert.equal(imageAcceptance.web, false);
-  assert.equal(imageAcceptance.backend, false);
+  assertLight(imageAcceptance);
   assert.ok(
     imageAcceptance.reasons.every((reason) =>
       reason.endsWith(": reviewed policy tooling"),
@@ -191,16 +185,7 @@ test("reviewed policy tooling changes stay light", () => {
     false,
     graph(),
   );
-  assert.equal(plan.rust, false);
-  assert.equal(plan.web, false);
-  assert.equal(plan.backend, false);
-  assert.deepEqual(plan.selection.domains, {
-    ui_source: false,
-    ui_browser: false,
-    help: false,
-    catalog: false,
-    contracts: false,
-  });
+  assertLight(plan);
   assert.ok(
     plan.reasons.every((reason) =>
       reason.endsWith(": reviewed policy tooling"),
