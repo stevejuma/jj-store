@@ -57,13 +57,13 @@ checksummed standalone server. Main-image web installs pinned uv 0.9.28,
 pkg-config and libdbus-1-dev before `web:build` for staged docs/locked MkDocs;
 release pins Python 3.12 for TOML. Main publishes bounded source/`main` tags;
 releases add Git/`latest`; RustFS/desktop/provider gates stay separate. Linux
-images pin Debian 12 with D-Bus for bundled credentials. Acceptance MUST run
-each numeric-non-root/read-only server before scan/publish and include only
-qualified payload/runtime dependencies. Rust 1.99 and released Kingfisher
-libraries replace checkout-only dependencies. Privacy policy and compiled cache
-identities distinguish the released rule set. Source admission, immutable
-identities, manifest CAS and WAL receipts remain authoritative; distribution and
-derived caches cannot publish repository state.
+images pin Debian 12 with D-Bus and MUST leave registry state absent until
+explicit init. Acceptance MUST run every numeric-non-root/read-only server
+before scan/publish with qualified dependencies. Rust 1.99 and released
+Kingfisher libraries replace checkout-only dependencies. Privacy policy and
+compiled cache identities distinguish the released rule set. Source admission,
+immutable identities, manifest CAS and WAL receipts remain authoritative;
+distribution and derived caches cannot publish repository state.
 
 E-CI-TARGETED-SHARDS-001 retains the affected-backend heavy cohort at two hash
 partitions after a four-partition hosted trial. Build archives remain distinct;
@@ -91,15 +91,15 @@ debug profile in one shared target root. This avoids a second optimized build
 and duplicate native compilation during qualification. Release archives still
 require the separately qualified optimized build and complete publication gates.
 
-Browser CI consumes the server/client, embedded runtime and browser/Help/catalog
-artifacts from the selected source revision and verified producer run/attempt.
-The embedded runtime builds and passes strict lint on an independent runner;
-storage and cold browser acceptance reuse it. An explicit CI-only prebuilt
-profile validates regular executable files and complete browser/Help manifests
-before replacing any disposable process. Ordinary development retains its build
-path. Cold acceptance uses a fresh isolated fixture, Lapis ACP built from the
-recorded Lapis AI source revision with Control V3 prepared-context admission,
-and the collision-safe `jj-store-jj` client. No fixture ACP, installed CLI or
+Browser CI consumes source-bound server/client, runtime and browser/Help/catalog
+artifacts from one producer attempt, retained by failed-only UI reruns. The
+embedded runtime builds and passes strict lint on an independent runner; storage
+and cold browser acceptance reuse it. An explicit CI-only prebuilt profile
+validates regular executable files and complete browser/Help manifests before
+replacing any disposable process. Ordinary development retains its build path.
+Cold acceptance uses a fresh isolated fixture, Lapis ACP built from the recorded
+Lapis AI source revision with Control V3 prepared-context admission, and the
+collision-safe `jj-store-jj` client. No fixture ACP, installed CLI or
 interactive state may be substituted. Missing resources fail; existing tests and
 acceptance assertions remain required. The complete qualification gate includes
 the runtime producer. Standard CI runs on pull requests, main pushes, explicit

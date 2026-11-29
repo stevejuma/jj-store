@@ -69,7 +69,11 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 60
     if: inputs.ui_browser || inputs.help
+    outputs:
+      attempt: ${{ steps.producer.outputs.attempt }}
     steps:
+      - id: producer
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ inputs.source }}
@@ -138,6 +142,7 @@ jobs:
     uses: ./.github/workflows/ci-heavy-ui.yml
     with:
       source: ${{ inputs.source }}
+      producer_attempt: ${{ needs.prepare.outputs.attempt }}
       input_profile: ui
       suite: browser
   help:
@@ -147,6 +152,7 @@ jobs:
     uses: ./.github/workflows/ci-heavy-ui.yml
     with:
       source: ${{ inputs.source }}
+      producer_attempt: ${{ needs.prepare.outputs.attempt }}
       input_profile: ui
       suite: help
   storybook:
@@ -162,7 +168,11 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     if: inputs.catalog
+    outputs:
+      attempt: ${{ steps.producer.outputs.attempt }}
     steps:
+      - id: producer
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ inputs.source }}
@@ -201,5 +211,6 @@ jobs:
     uses: ./.github/workflows/ci-heavy-ui.yml
     with:
       source: ${{ inputs.source }}
+      producer_attempt: ${{ needs.catalog.outputs.attempt }}
       input_profile: ui
       suite: catalog
