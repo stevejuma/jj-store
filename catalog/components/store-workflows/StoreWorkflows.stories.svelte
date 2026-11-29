@@ -3,6 +3,7 @@
   import { expect, userEvent, within, waitFor } from "storybook/test";
   import StoreWorkflows from "../../../web/src/lib/ui/store-workflows/StoreWorkflows.svelte";
   import WorkflowsFixture from "../../fixtures/WorkflowsFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const { Story } = defineMeta({
     title: "JJ Store/Workflows/Overview",
     component: StoreWorkflows,
@@ -244,7 +245,7 @@
     const yaml = dialog.getByRole("textbox", { name: "Workflow YAML" });
     await expect(yaml).toHaveTextContent("linux");
     await userEvent.click(yaml);
-    await userEvent.keyboard("{Control>}a{/Control}");
+    await selectAllText();
     await userEvent.type(yaml, "name: [[", { delay: 30, skipClick: true });
     const retainedYaml = yaml.textContent!;
     await userEvent.click(dialog.getByRole("tab", { name: "Form" }));

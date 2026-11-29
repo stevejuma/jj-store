@@ -9,6 +9,10 @@ JST-COMPAT-003 retains all complete release/platform/storage qualification
 gates; this source projection proof does not qualify npm publication or promote
 M30.
 
+E-DEPENDENCY-AUTOMATION-015 changes no product shortcut or persisted format. Its
+test-only select-all helper preserves identical Storybook assertions across
+macOS and Linux while the complete browser and release gates remain blocking.
+
 E-CRATE-READMES-001 adds maintained runtime-helper overviews with links to
 existing detailed guidance. JST-COMPAT-001/003 pins, separate dependency graphs
 and qualification gates remain unchanged; documentation is not runtime proof.

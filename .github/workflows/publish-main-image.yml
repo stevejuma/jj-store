@@ -150,7 +150,7 @@ jobs:
           path: image-*.digest
           retention-days: 3
           if-no-files-found: error
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Sign architecture digest
         env:
           IMAGE_DIGEST: ${{ steps.push.outputs.digest }}
@@ -206,6 +206,6 @@ jobs:
           test "${digest#sha256:}" != "$digest"
           docker buildx imagetools create --tag ghcr.io/stevejuma/jj-store:main "ghcr.io/stevejuma/jj-store@$digest"
           echo "IMAGE_DIGEST=$digest" >> "$GITHUB_ENV"
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Sign source image index
         run: cosign sign --yes "ghcr.io/stevejuma/jj-store@$IMAGE_DIGEST"

@@ -2,6 +2,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect, userEvent, within, waitFor } from "storybook/test";
   import ForgeFixture from "../../fixtures/ForgeFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const { Story } = defineMeta({
     title: "JJ Store/Forge/Pull requests",
     component: ForgeFixture,
@@ -27,7 +28,8 @@
       name: "Markdown editor",
     });
     await userEvent.click(description);
-    await userEvent.keyboard("{Control>}a{/Control}{Backspace}");
+    await selectAllText();
+    await userEvent.keyboard("{Backspace}");
     await userEvent.type(description, "Updated explanation");
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
     await waitFor(async () => {
@@ -92,7 +94,8 @@
       name: "Markdown editor",
     });
     await userEvent.click(description);
-    await userEvent.keyboard("{Control>}a{/Control}{Backspace}");
+    await selectAllText();
+    await userEvent.keyboard("{Backspace}");
     await userEvent.type(description, "Keep this draft");
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
     await waitFor(async () => {

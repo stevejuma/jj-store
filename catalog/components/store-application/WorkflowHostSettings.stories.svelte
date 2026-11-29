@@ -3,6 +3,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect, userEvent, within, waitFor } from "storybook/test";
   import Fixture from "../../fixtures/ServerSettingsFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   import {
     admission,
     selectPrincipal,
@@ -50,7 +51,7 @@
   };
   async function replaceJson(editor: HTMLElement, text: string) {
     await userEvent.click(editor);
-    await userEvent.keyboard("{Control>}a{/Control}");
+    await selectAllText();
     await userEvent.paste(text);
   }
 </script>

@@ -6,6 +6,7 @@
     longPreview,
   } from "../../fixtures/queued-message-checks.js";
   import Fixture from "../../fixtures/QueuedAgentMessagesFixture.svelte";
+  import { selectAllText } from "../../fixtures/story-keyboard.js";
   const { Story } = defineMeta({
     title: "JJ Store/Agents/Queued agent messages",
     component: Fixture,
@@ -39,7 +40,8 @@
     await userEvent.click(draft);
     await userEvent.keyboard("   ");
     expect(c.getByRole("button", { name: "Stop agent" })).toBeVisible();
-    await userEvent.keyboard("{Control>}a{/Control}{Backspace}First follow-up");
+    await selectAllText();
+    await userEvent.keyboard("{Backspace}First follow-up");
     const send = c.getByRole("button", { name: "Queue message" });
     expect(send).toHaveAttribute("data-variant", "default");
     expect(send.querySelector("svg")).toHaveClass("lucide-arrow-up");

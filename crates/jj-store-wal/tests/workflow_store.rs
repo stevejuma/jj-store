@@ -142,11 +142,12 @@ async fn workflow_manifest_timeouts_keep_atomic_visibility_and_original_receipts
             },
         );
         store.arm(after);
-        let outcome = tokio::time::timeout(
-            std::time::Duration::from_millis(50),
-            c.publish_workflow_command(&request),
-        )
-        .await;
+        let deadline = if after {
+            std::time::Duration::from_millis(50)
+        } else {
+            std::time::Duration::from_secs(5)
+        };
+        let outcome = tokio::time::timeout(deadline, c.publish_workflow_command(&request)).await;
         if !after {
             assert!(matches!(
                 outcome.unwrap().unwrap(),

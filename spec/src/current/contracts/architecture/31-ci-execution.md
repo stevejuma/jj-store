@@ -211,3 +211,7 @@ retain the same bounded identity with an architecture suffix. This development
 image does not establish complete qualification. Qualified publication MUST also
 tag its independently qualified index with the exact immutable Git version tag
 and advance `latest` only after all release gates pass.
+
+E-DEPENDENCY-AUTOMATION-015 updates the pinned cosign installer without changing
+this admission order, immutable tag scheme, per-architecture signing, source
+index signing, scanning or provenance requirements.
