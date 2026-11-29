@@ -88,6 +88,14 @@ claim a latency or reliability result. The previously required fresh hosted
 heavy run is now a subsequent qualification action rather than a prerequisite
 for smaller PR checks.
 
+E-CI-RELEASE-SELECTION-001 keeps explicitly enumerated release and image tooling
+on the always-running formatting, tooling, governance and required policy path
+without selecting Rust, backend or UI product lanes by itself. Any accompanying
+product input still selects its complete owning surface. Unclassified scripts,
+shared build/test inputs, `all_checks`, main and qualification remain
+fail-closed and broad; a light PR plan does not qualify or publish an image or
+release.
+
 E-CI-STORYBOOK-LIFETIME-001 retains the three required source Storybook jobs
 while dividing each job's declared shard into four disjoint twelve-way segments.
 Each segment MUST start a fresh browser process, run without retries and emit a

@@ -370,10 +370,10 @@ native objects and receipts remain unchanged. Focused cross-layer activation,
 HTTP/RPC, cold lifecycle and UI evidence do not promote live providers, Forgejo
 protocol or visual baseline gates.
 
-Public distribution maps `.github/`, Changesets, containers and workflow tests
-to architecture/23-public-distribution.md. Workflows keep explicit owners.
-E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001/002 retain runtime/init;
-E-CI-MAIN-IMAGE-PUSH-001 starts images; E-CI-RERUN-ARTIFACT-001 keeps reruns.
+Distribution ownership: architecture/23-public-distribution.md.
+E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001/002: runtime/init.
+E-CI-MAIN-IMAGE-PUSH-001/E-CI-RERUN-ARTIFACT-001/E-CI-RELEASE-SELECTION-001
+retain main images, reruns and light release-tool selection.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change

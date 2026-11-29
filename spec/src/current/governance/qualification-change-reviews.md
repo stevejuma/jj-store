@@ -22,6 +22,11 @@ Disposable candidate builds disable provenance and SBOM attestations because the
 local Docker exporter cannot load their manifest lists. Registry pushes retain
 max provenance, SBOMs, architecture signatures and signed multi-arch indexes.
 
+E-CI-RELEASE-SELECTION-001 narrows only the explicitly enumerated release/image
+tooling inputs under JST-ARCH-005. Always-running policy checks remain; mixed,
+unknown, main and qualification inputs fail closed to their broader surfaces. No
+publication authority, artifact content or release qualification is changed.
+
 The read-only native SSH trust-file profile retains E-VAULT-BACKUP-027 as a
 separate transport receipt. Loopback proof cannot promote M34.5 beyond Partial
 or substitute for host/provider and cold application acceptance.

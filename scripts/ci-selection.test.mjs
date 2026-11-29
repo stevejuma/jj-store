@@ -132,6 +132,58 @@ test("empty and documentation selections stay light while force runs all standar
     assert.equal(client.rust, false);
   }
 });
+test("release and image tooling changes stay light", () => {
+  const files = [
+    "scripts/changeset-check.mjs",
+    "scripts/container-acceptance.py",
+    "scripts/image-tags.mjs",
+    "scripts/image-workflows.test.mjs",
+    "scripts/published-foundations.test.mjs",
+    "scripts/release-archive.mjs",
+    "scripts/release-assets.mjs",
+    "scripts/release-finalize.mjs",
+    "scripts/release-metadata.mjs",
+    "scripts/release-orchestrate.mjs",
+    "scripts/release-registry.mjs",
+    "scripts/release-version.mjs",
+    "scripts/release.test.mjs",
+    "scripts/version-pr-auth.test.mjs",
+  ];
+  for (const file of files) {
+    const plan = impact([file], false, graph());
+    assert.equal(plan.rust, false, file);
+    assert.equal(plan.web, false, file);
+    assert.equal(plan.backend, false, file);
+    assert.deepEqual(plan.selection.domains, {
+      ui_source: false,
+      ui_browser: false,
+      help: false,
+      catalog: false,
+      contracts: false,
+    });
+  }
+  const imageAcceptance = impact(
+    ["scripts/container-acceptance.py", "scripts/image-workflows.test.mjs"],
+    false,
+    graph(),
+  );
+  assert.equal(imageAcceptance.rust, false);
+  assert.equal(imageAcceptance.web, false);
+  assert.equal(imageAcceptance.backend, false);
+  assert.ok(
+    imageAcceptance.reasons.every((reason) =>
+      reason.endsWith(": release or image tooling"),
+    ),
+  );
+  const mixed = impact(
+    ["scripts/release.test.mjs", "crates/leaf/src/lib.rs"],
+    false,
+    graph(),
+  );
+  assert.equal(mixed.rust, true);
+  assert.deepEqual(mixed.packages, ["consumer", "leaf"]);
+  assert.equal(mixed.backend, true);
+});
 test("real read-index and model impacts preserve the agreed standard cohort", () => {
   const g = workspaceGraph();
   const inputs = sourceEdges(g);

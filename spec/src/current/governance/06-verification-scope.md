@@ -44,6 +44,13 @@ PR pass records only its selected Rust, web, catalog, Storybook, application,
 Help and contract surfaces; it MUST NOT be described as a full-suite or release
 qualification pass.
 
+E-CI-RELEASE-SELECTION-001 classifies a bounded, reviewed inventory of release
+and image scripts as policy tooling rather than product input. Their pull
+requests retain formatting, tooling, governance and the aggregate gate while
+skipping Rust/backend/UI product lanes unless another changed path selects them.
+Unknown scripts and explicit full/main/qualification execution remain broad;
+this optimization is not container or release qualification evidence.
+
 E-CI-SETUP-001 changes setup capability admission without changing any selected
 test. The setup/workflow regressions and actionlint are the complete local
 surface; hosted timing remains required before claiming a latency improvement.
