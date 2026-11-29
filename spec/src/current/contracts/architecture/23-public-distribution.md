@@ -91,15 +91,15 @@ debug profile in one shared target root. This avoids a second optimized build
 and duplicate native compilation during qualification. Release archives still
 require the separately qualified optimized build and complete publication gates.
 
-Browser CI consumes the server/client, embedded runtime and browser/Help/catalog
-artifacts from the selected source revision and verified producer run/attempt.
-The embedded runtime builds and passes strict lint on an independent runner;
-storage and cold browser acceptance reuse it. An explicit CI-only prebuilt
-profile validates regular executable files and complete browser/Help manifests
-before replacing any disposable process. Ordinary development retains its build
-path. Cold acceptance uses a fresh isolated fixture, Lapis ACP built from the
-recorded Lapis AI source revision with Control V3 prepared-context admission,
-and the collision-safe `jj-store-jj` client. No fixture ACP, installed CLI or
+Browser CI consumes source-bound server/client, runtime and browser/Help/catalog
+artifacts from one producer attempt, retained by failed-only UI reruns. The
+embedded runtime builds and passes strict lint on an independent runner; storage
+and cold browser acceptance reuse it. An explicit CI-only prebuilt profile
+validates regular executable files and complete browser/Help manifests before
+replacing any disposable process. Ordinary development retains its build path.
+Cold acceptance uses a fresh isolated fixture, Lapis ACP built from the recorded
+Lapis AI source revision with Control V3 prepared-context admission, and the
+collision-safe `jj-store-jj` client. No fixture ACP, installed CLI or
 interactive state may be substituted. Missing resources fail; existing tests and
 acceptance assertions remain required. The complete qualification gate includes
 the runtime producer. Standard CI runs on pull requests, main pushes, explicit

@@ -26,6 +26,13 @@ receipts. All seven UI jobs remain mandatory exactly once. Ordinary shard
 reports and commands MUST prove complete disjoint execution before `required`
 passes. Missing, failed, canceled and incomplete evidence MUST fail.
 
+E-CI-RERUN-ARTIFACT-001 preserves that exact producer binding during a
+failed-only workflow rerun. Each UI producer MUST export the attempt that
+actually created its artifacts, and each dependent consumer MUST use that
+preserved attempt rather than relabeling the prior artifact with the consumer's
+new attempt. The producer remains same-run, successful and source-bound; a
+future or missing attempt MUST fail closed.
+
 Scheduled production MUST be canonical repository/main in `ci-heavy.yml`, with
 source matching the scheduled run SHA. Same-run consumers MAY proceed before the
 standard gate; external reuse MUST retain that gate. Complete qualification MUST

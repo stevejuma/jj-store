@@ -17,7 +17,10 @@ export function verifyUiSource(run, expected, env = process.env) {
     env.GITHUB_RUN_ID,
     "UI inputs must be from this run",
   );
-  assert.equal(expected.attempt, env.GITHUB_RUN_ATTEMPT, "UI attempt mismatch");
+  assert.ok(
+    Number(expected.attempt) <= Number(env.GITHUB_RUN_ATTEMPT),
+    "UI producer attempt cannot be newer than its consumer",
+  );
   assert.equal(String(run.id), expected.run);
   assert.equal(Number(run.run_attempt), Number(expected.attempt));
   assert.equal(run.repository.full_name, expected.repository);

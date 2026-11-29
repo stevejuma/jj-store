@@ -231,6 +231,41 @@ test("source Storybook admission does not admit missing artifact producers", () 
   );
 });
 
+test("failed-only UI reruns reuse each successful producer's original attempt", () => {
+  const prior = { ...expected, attempt: "1" };
+  assert.doesNotThrow(() =>
+    verifyUiProducer({ ...run, run_attempt: 1 }, jobs, prior, env),
+  );
+  assert.throws(() =>
+    verifyUiProducer(
+      { ...run, run_attempt: 3 },
+      jobs,
+      { ...expected, attempt: "3" },
+      env,
+    ),
+  );
+
+  const ui = parse(readFileSync(".github/workflows/ci-ui.yml", "utf8"));
+  for (const [producer, consumers] of [
+    ["prepare", ["tests", "help"]],
+    ["catalog", ["catalog-tests"]],
+  ]) {
+    assert.equal(
+      ui.jobs[producer].outputs.attempt,
+      "${{ steps.producer.outputs.attempt }}",
+    );
+    assert.equal(
+      ui.jobs[producer].steps.find((step) => step.id === "producer").run,
+      'echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"',
+    );
+    for (const consumer of consumers)
+      assert.equal(
+        ui.jobs[consumer].with.producer_attempt,
+        `\${{ needs.${producer}.outputs.attempt }}`,
+      );
+  }
+});
+
 test("UI partitions preserve every original lane once and source jobs use Node setup", () => {
   const ui = parse(readFileSync(".github/workflows/ci-heavy-ui.yml", "utf8"));
   const expression = ui.jobs.tests.strategy.matrix.include;
