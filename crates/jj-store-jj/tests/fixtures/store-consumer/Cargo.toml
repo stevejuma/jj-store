@@ -20,7 +20,7 @@ jj-store-core = { path = "../../../../jj-store-core", version = "0.1.0" }
 jj-store-git = { path = "../../../../jj-store-git", version = "0.1.0" }
 jj-store-model = { path = "../../../../jj-store-model", version = "0.1.0" }
 jj-agent = { path = "../../../../jj-agent", version = "0.1.0" }
-jj-work = { path = "../../../../jj-work", version = "0.1.0" }
+jj-work = { package = "jj-store-work", path = "../../../../jj-work", version = "0.1.0" }
 jj-review = { path = "../../../../jj-review", version = "0.1.0" }
 jj-collab = { path = "../../../../jj-collab", version = "0.1.0" }
 jj-store-jj = { path = "../../..", version = "0.1.0", default-features = false, features = ["companion"], optional = true }

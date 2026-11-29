@@ -289,13 +289,13 @@ test("accepts_owned_dependencies", () =>
 test("collaboration_targets_use_owned_work_types_without_reverse_or_runtime_edges", () => {
   assert.deepEqual(
     dependencyErrors([
-      { name: "jj-collab", dependencies: [{ name: "jj-work" }] },
+      { name: "jj-collab", dependencies: [{ name: "jj-store-work" }] },
     ]),
     [],
   );
   assert.equal(
     dependencyErrors([
-      { name: "jj-work", dependencies: [{ name: "jj-collab" }] },
+      { name: "jj-store-work", dependencies: [{ name: "jj-collab" }] },
       {
         name: "jj-collab",
         dependencies: [{ name: "jj-store-wal" }, { name: "jj-lib" }],

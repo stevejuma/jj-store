@@ -5393,7 +5393,7 @@ dependencies = [
  "jj-agent",
  "jj-review",
  "jj-store-model",
- "jj-work",
+ "jj-store-work",
  "pulldown-cmark",
  "schemars 1.2.3",
  "serde",
@@ -5655,7 +5655,7 @@ dependencies = [
  "jj-collab",
  "jj-review",
  "jj-store-model",
- "jj-work",
+ "jj-store-work",
  "serde",
  "serde_json",
  "sha2 0.11.2",
@@ -5677,7 +5677,7 @@ dependencies = [
  "jj-store-conversations",
  "jj-store-core",
  "jj-store-model",
- "jj-work",
+ "jj-store-work",
  "schemars 1.2.3",
  "serde",
  "serde_json",
@@ -5783,7 +5783,7 @@ dependencies = [
  "jj-store-model",
  "jj-store-object",
  "jj-store-wal",
- "jj-work",
+ "jj-store-work",
  "serde_json",
  "tempfile",
  "tokio",
@@ -6007,7 +6007,7 @@ dependencies = [
  "jj-store-core",
  "jj-store-model",
  "jj-store-object",
- "jj-work",
+ "jj-store-work",
  "jj-workflow",
  "schemars 1.2.3",
  "serde",
@@ -6032,7 +6032,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "jj-work"
+name = "jj-store-work"
 version = "0.2.0"
 dependencies = [
  "hex",

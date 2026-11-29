@@ -24,17 +24,17 @@ Crate-root and maintained-helper READMEs retain roles, actual usage and
 dependency context with detailed `docs` links; documentation and package
 containment do not expand platform or release qualification.
 
-JST-ARCH-005 governs the coordinated public source, Cargo, native archive and
-container distribution. Changesets owns the release version and notes through
-the private npm workspace package, which is never published. Its version PR
-synchronizes every Cargo package and internal registry dependency, the embedded
-RustFS workspace and release metadata. Version tags select immutable qualified
-source. Publication never replaces an existing package, tag or digest. crates.io
-receives the `jj-store` command and the crates that command links.
-`jj-history-service`, `jj-vault`, `tauri-plugin-jj-store`, and
-`jj-store-embedded-rustfs` stay `publish = false` and are consumed from git.
-Dependabot opens one grouped Cargo pull request for the root workspace and the
-embedded RustFS workspace.
+JST-ARCH-005 coordinates public source, Cargo, native archives and containers.
+Private npm/Changesets owns version and notes; its version PR synchronizes Cargo
+packages/dependencies, embedded RustFS and release metadata. Immutable tags
+select qualified source; no package, tag or digest is replaced. crates.io gets
+the `jj-store` command and linked crates. The work model publishes as
+`jj-store-work` while retaining Rust library `jj_work`; publication MUST reject
+names owned by another source repository. GitHub notes MUST link every crate
+archive, native bundle and standalone server. `jj-history-service`, `jj-vault`,
+`tauri-plugin-jj-store`, and `jj-store-embedded-rustfs` stay `publish = false`
+and are consumed from git. Dependabot groups root and embedded RustFS
+workspaces.
 
 Generated `changeset-release/main` PRs and trusted dependency PRs from the
 LapisMD dependency App, Dependabot or Renovate MAY skip specification and

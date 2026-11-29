@@ -28,7 +28,7 @@ jj-workflow = { path = "crates/jj-workflow", version = "0.2.0" }
 jj-store-conversations = { path = "crates/jj-store-conversations", version = "0.2.0" }
 jj-store-capture = { path = "crates/jj-store-capture", version = "0.2.0" }
 jj-collab = { path = "crates/jj-collab", version = "0.2.0" }
-jj-work = { path = "crates/jj-work", version = "0.2.0" }
+jj-work = { package = "jj-store-work", path = "crates/jj-work", version = "0.2.0" }
 jj-agent = { path = "crates/jj-agent", version = "0.2.0" }
 jj-review = { path = "crates/jj-review", version = "0.2.0" }
 jj-store-tantivy = { path = "crates/jj-store-tantivy", version = "0.2.0" }
