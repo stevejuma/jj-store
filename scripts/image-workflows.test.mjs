@@ -39,3 +39,20 @@ test("server container leaves the registry state directory for explicit initiali
     /^WORKDIR\s+\/var\/lib\/jj-store(?:\/|\s*$)/mu,
   );
 });
+
+test("container acceptance initializes an absent registry below the writable volume root", () => {
+  const acceptance = readFileSync("scripts/container-acceptance.py", "utf8");
+  assert.match(
+    acceptance,
+    /^registry_state = "\/var\/lib\/jj-store\/registry"$/mu,
+  );
+  assert.match(acceptance, /"registry", "init", "--state-dir", registry_state/);
+  assert.match(
+    acceptance,
+    /installation = "\{registry_state\}\/installation\.json"/,
+  );
+  assert.match(
+    acceptance,
+    /catalog = "\{registry_state\}\/repositories\.json"/,
+  );
+});

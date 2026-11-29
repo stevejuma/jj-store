@@ -21,6 +21,7 @@ name = "jj-store-image-" + uuid.uuid4().hex[:12]
 volume = name + "-state"
 storage = name + "-storage"
 storage_volume = name + "-objects"
+registry_state = "/var/lib/jj-store/registry"
 helper = "python:3.12-slim-bookworm"
 spec = importlib.util.spec_from_file_location("rustfs_contract", Path(__file__).with_name("rustfs-contract.py"))
 contract = importlib.util.module_from_spec(spec)
@@ -58,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix="jj-store-container-") as temp:
         docker("volume", "create", storage_volume)
         private_files({})
         mount = ["--mount", f"type=volume,src={volume},dst=/var/lib/jj-store"]
-        docker("run", "--rm", *mount, image, "registry", "init", "--state-dir", "/var/lib/jj-store")
+        docker("run", "--rm", *mount, image, "registry", "init", "--state-dir", registry_state)
         credential = "jst1_" + secrets.token_hex(16) + "_" + secrets.token_hex(32)
         os.environ["JJ_STORE_OPERATOR_TOKEN"] = credential
         docker("run", "--rm", *mount, "--env", "JJ_STORE_OPERATOR_TOKEN", image,
@@ -96,8 +97,8 @@ certificate = "/var/lib/jj-store/cert.pem"
 private_key = "/var/lib/jj-store/key.pem"
 [access]
 mode = "authenticated"
-installation = "/var/lib/jj-store/installation.json"
-catalog = "/var/lib/jj-store/repositories.json"
+installation = "{registry_state}/installation.json"
+catalog = "{registry_state}/repositories.json"
 [storage]
 mode = "external-s3"
 endpoint = "http://127.0.0.1:{storage_port}/"
