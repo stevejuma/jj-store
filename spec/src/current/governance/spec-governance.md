@@ -370,10 +370,10 @@ native objects and receipts remain unchanged. Focused cross-layer activation,
 HTTP/RPC, cold lifecycle and UI evidence do not promote live providers, Forgejo
 protocol or visual baseline gates.
 
-Public distribution maps `.github/`, Changesets and container files to
-architecture/23-public-distribution.md. Every tracked workflow has an explicit
-standard, qualification, experiment or publication owner; reusable and gated
-entries are not obsolete. Web image installs libdbus; M30 gates still bind.
+Public distribution maps `.github/`, Changesets, containers and workflow tests
+to architecture/23-public-distribution.md. Workflows keep explicit owners.
+E-CI-IMAGE-DBUS-RUNTIME-001 requires pinned runtime D-Bus and per-architecture
+execution; M30 publication gates still bind.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change
