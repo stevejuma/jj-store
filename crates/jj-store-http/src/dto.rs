@@ -381,8 +381,11 @@ mod tests {
             },
             last_verified_restore_point: None,
         }]);
-        let mut config = Config::default();
-        config.backups = statuses.clone();
+        assert!(!statuses.is_empty());
+        let config = Config {
+            backups: statuses.clone(),
+            ..Config::default()
+        };
         assert_eq!(Bootstrap::from(&config).backups[0].transfer.state, "idle");
 
         statuses.update("r2", |status| {

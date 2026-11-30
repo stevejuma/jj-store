@@ -10,6 +10,9 @@ driver, bounded transfer progress and the last verified repository/epoch/WAL
 position, complete head set and verification time. It reads live worker state on
 each bootstrap request and never contains an endpoint, bucket, object key or
 credential. Discovery metadata and backup status never confer repository access.
+The in-process backup-status capability exposes explicit emptiness alongside its
+bounded length and snapshot; all three observe the same current worker set, and
+an installation with no configured backup targets remains a valid empty set.
 
 Every `/v1` request supplies `X-JJ-Store-Protocol: 1`. The server validates the
 configured literal loopback authority, rejects forwarded-host trust, null or

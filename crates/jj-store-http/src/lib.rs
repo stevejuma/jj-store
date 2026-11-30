@@ -140,6 +140,13 @@ impl BackupStatuses {
             .unwrap_or_else(|poisoned| poisoned.into_inner())
             .len()
     }
+
+    pub fn is_empty(&self) -> bool {
+        self.0
+            .read()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .is_empty()
+    }
 }
 
 #[derive(Clone)]
