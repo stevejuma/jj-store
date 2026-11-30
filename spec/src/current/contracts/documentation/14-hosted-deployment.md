@@ -15,6 +15,15 @@ does not issue the long-lived S3 key pair, that backup status is target-level,
 and that the server must be stopped before restore acquires the installation
 lock. No example exposes a credential, publishes RustFS or makes R2 primary.
 
+For a legacy external-R2 primary, the guide requires a non-destructive cutover:
+stop and retain the pinned legacy image and volume, run the bounded offline
+`backup create` command against that unchanged configuration, initialize and
+restore into a separate empty RustFS-primary `/data` volume, register the same
+repository identity and name, and only then switch proxy routing. Examples pass
+primary and backup credentials through the environment, never command arguments.
+Rollback reattaches the untouched legacy volume and image rather than rewriting
+either volume in place.
+
 Documentation closure requires the complete offline Mermaid render, generated
 command references and strict link/anchor build. Passing documentation does not
 qualify either image architecture, live Coolify routing or an R2 recovery point.

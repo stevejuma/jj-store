@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Documented the hosted backup environment overlay, periodic schedule, offline restore and RustFS-primary lifecycle.",
-      "fingerprint": "7b866bfe24e9f5234dbe81b3c90254359e5782838d810c6eb4cded1821af196f"
+      "reason": "Documented offline verified backup creation for legacy external-S3 migration, including installation locking, configured target credentials and fresh RustFS restore.",
+      "fingerprint": "a30c1ee87c3ad435cb7309843a79166c8b86a75530678fc051bf3a5ba2256818"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Documented the backup restore command and regenerated its CLI reference without changing existing client commands.",
-      "fingerprint": "b2b74ec451b7f04a94160991253cf56b42de5859cb952c99fd48d8e3a05f0078"
+      "reason": "Documented the offline backup create command, bounded repository and target inputs, migration output fields and paired restore workflow.",
+      "fingerprint": "0020f02eb3baa1a5fd8e82499a58d7a2ff0a6224c6eb73eea73e38c03db1d7cd"
     }
   },
   {
@@ -127,7 +127,7 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the conventional is_empty companion and bootstrap regression for backup status; transport, authentication, browser and proxy behavior remain unchanged.",
+      "reason": "Reviewed the conventional backup-status companion and bootstrap regression plus the offline-only backup create path; it starts no listener and changes no HTTP route, payload, authentication, browser or proxy behavior.",
       "fingerprint": "719f086a057fdfc8d8babbdf2cdc0bde658dbe1ed7ab4143b3afdc767ca440c5"
     }
   },
