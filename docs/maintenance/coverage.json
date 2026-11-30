@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed full-head backup status in the bootstrap contract; existing transport and security behavior remains unchanged.",
-      "fingerprint": "9d60c47204696262389ef5ac592151dcbd62e578153e1e5ffc4a2a8dc7f12e92"
+      "reason": "Reviewed the conventional is_empty companion and bootstrap regression for backup status; transport, authentication, browser and proxy behavior remain unchanged.",
+      "fingerprint": "719f086a057fdfc8d8babbdf2cdc0bde658dbe1ed7ab4143b3afdc767ca440c5"
     }
   },
   {
