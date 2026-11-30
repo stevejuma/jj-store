@@ -1,6 +1,7 @@
 //! Rebuildable projections consume only selected history and cannot publish it.
 #![forbid(unsafe_code)]
 mod artifacts;
+pub mod backup;
 mod context;
 mod progress;
 mod runner;

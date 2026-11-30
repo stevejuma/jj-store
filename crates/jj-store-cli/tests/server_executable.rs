@@ -1,6 +1,6 @@
 //! Cold server-process and command checks. The regular suite does not assume
 //! RustFS is running; deployment acceptance is an explicit external fixture.
-use jj_store_model::PrincipalId;
+use jj_store_model::{PrincipalId, RepositoryId};
 use jj_store_service::auth::{BearerToken, Permission, Scope, TokenPolicy};
 use std::{
     fs,
@@ -35,7 +35,14 @@ fn command() -> Command {
         .env_remove("JJ_STORE_TOKEN")
         .env_remove("JJ_STORE_S3_ACCESS_KEY")
         .env_remove("JJ_STORE_S3_SECRET_KEY")
-        .env_remove("JJ_STORE_S3_SESSION_TOKEN");
+        .env_remove("JJ_STORE_S3_SESSION_TOKEN")
+        .env_remove("JJ_STORE_BACKUP_ENDPOINT")
+        .env_remove("JJ_STORE_BACKUP_BUCKET")
+        .env_remove("JJ_STORE_BACKUP_REGION")
+        .env_remove("JJ_STORE_BACKUP_ACCESS_KEY")
+        .env_remove("JJ_STORE_BACKUP_SECRET_KEY")
+        .env_remove("JJ_STORE_BACKUP_SESSION_TOKEN")
+        .env_remove("JJ_STORE_BACKUP_INTERVAL_SECONDS");
     cmd
 }
 fn success(output: Output) -> String {
@@ -808,6 +815,132 @@ fn hosted_init_command_creates_the_container_profile_without_exposing_credential
         config.access,
         jj_store_server::config::Access::Authenticated { .. }
     ));
+}
+
+#[cfg(unix)]
+fn hosted_backup_fixture(root: &tempfile::TempDir) -> (PathBuf, PathBuf, Vec<u8>) {
+    use std::os::unix::fs::PermissionsExt as _;
+
+    let state = root.path().join("hosted-backup");
+    let web = root.path().join("web");
+    let runtime = root.path().join("stopped-rustfs");
+    fs::create_dir(&web).unwrap();
+    fs::write(&runtime, "#!/bin/sh\nexit 1\n").unwrap();
+    fs::set_permissions(&runtime, fs::Permissions::from_mode(0o700)).unwrap();
+    let token = BearerToken::generate().unwrap();
+    success(
+        command()
+            .env("JJ_STORE_OPERATOR_TOKEN", token.expose().as_str())
+            .args([
+                "init",
+                "--hosted",
+                "--state-dir",
+                state.to_str().unwrap(),
+                "--rustfs-executable",
+                runtime.to_str().unwrap(),
+                "--public-url",
+                "https://jj.ju.ma/",
+                "--web-root",
+                web.to_str().unwrap(),
+                "--format=json",
+            ])
+            .output()
+            .unwrap(),
+    );
+    let config = state.join("server.toml");
+    let original = fs::read(&config).unwrap();
+    (state, web, original)
+}
+
+#[cfg(unix)]
+fn add_backup_environment(command: &mut Command) {
+    command
+        .env(
+            "JJ_STORE_BACKUP_ENDPOINT",
+            "https://account.r2.cloudflarestorage.com/",
+        )
+        .env("JJ_STORE_BACKUP_BUCKET", "jj-store-backup")
+        .env("JJ_STORE_BACKUP_REGION", "auto")
+        .env("JJ_STORE_BACKUP_ACCESS_KEY", "test-access-key")
+        .env("JJ_STORE_BACKUP_SECRET_KEY", "test-secret-key")
+        .env("JJ_STORE_BACKUP_INTERVAL_SECONDS", "60");
+}
+
+#[cfg(unix)]
+#[test]
+fn hosted_backup_overlay_rejects_partial_configuration_and_never_persists() {
+    let root = tempfile::tempdir().unwrap();
+    let (state, web, original) = hosted_backup_fixture(&root);
+    let partial = command()
+        .env(
+            "JJ_STORE_BACKUP_ENDPOINT",
+            "https://account.r2.cloudflarestorage.com/",
+        )
+        .args([
+            "serve-hosted",
+            "--state-dir",
+            state.to_str().unwrap(),
+            "--web-root",
+            web.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!partial.status.success());
+    assert!(
+        String::from_utf8_lossy(&partial.stderr)
+            .contains("hosted backup requires endpoint, bucket, access key and secret key")
+    );
+    assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
+
+    let mut complete = command();
+    add_backup_environment(&mut complete);
+    let complete = complete
+        .args([
+            "serve-hosted",
+            "--state-dir",
+            state.to_str().unwrap(),
+            "--web-root",
+            web.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!complete.status.success());
+    let error = String::from_utf8_lossy(&complete.stderr);
+    assert!(!error.contains("hosted backup requires"));
+    assert!(!error.contains("test-secret-key"));
+    assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
+}
+
+#[cfg(unix)]
+#[test]
+fn offline_backup_restore_is_excluded_by_the_installation_lock() {
+    let root = tempfile::tempdir().unwrap();
+    let (state, _, original) = hosted_backup_fixture(&root);
+    let _lock = jj_store_server::policy::exclusive_lock(&state.join("server.lock")).unwrap();
+    let mut restore = command();
+    add_backup_environment(&mut restore);
+    let repository = RepositoryId::new([71; 16]).to_string();
+    let output = restore
+        .args([
+            "backup",
+            "restore",
+            "--config",
+            state.join("server.toml").to_str().unwrap(),
+            "--target",
+            "r2",
+            "--repo-id",
+            &repository,
+        ])
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    let error = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        error.contains("lock") || error.contains("Resource temporarily unavailable"),
+        "unexpected error: {error}"
+    );
+    assert!(!error.contains("test-secret-key"));
+    assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
 }
 
 #[test]

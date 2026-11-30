@@ -183,6 +183,7 @@ impl Config {
                 endpoint,
                 bucket,
                 region,
+                interval_seconds,
                 insecure_loopback,
                 credentials,
             } = backup;
@@ -191,6 +192,9 @@ impl Config {
             }
             validate_credentials(credentials)?;
             validate_s3(self, endpoint, bucket, region, *insecure_loopback)?;
+            if !(1..=7 * 24 * 60 * 60).contains(interval_seconds) {
+                return Err(Error::Config("backup interval"));
+            }
         }
         let names: std::collections::BTreeSet<_> = self.backup.iter().map(Backup::name).collect();
         if names.len() != self.backup.len() || self.backup.len() > 16 {

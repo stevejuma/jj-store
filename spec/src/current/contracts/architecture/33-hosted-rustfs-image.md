@@ -14,3 +14,9 @@ read-only-root, persistent-volume restart acceptance.
 
 An external verified backup remains a separate recovery authority and cannot
 replace the local RustFS primary or its volume lifecycle.
+
+The image accepts one optional all-or-nothing `JJ_STORE_BACKUP_*` environment
+family and applies it only to the loaded process configuration. The mounted
+`server.toml` stays unchanged, the browser never receives S3 configuration, and
+an offline restore uses the same installation lock that excludes a running
+server. Image publication remains independent from real-provider qualification.

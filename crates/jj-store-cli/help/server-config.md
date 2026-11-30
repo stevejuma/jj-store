@@ -21,7 +21,27 @@ restart. Manual-token authenticated repository discovery is implemented. The
 hosted initializer requires `JJ_STORE_OPERATOR_TOKEN` once and stores only its
 verifier. `serve-hosted` reads `JJ_STORE_PUBLIC_URL`, initializes an empty
 `/data/jj-store` installation, then reuses it across later starts. External S3
-provider qualification, backup targets and restore remain separate work.
+primary-storage qualification remains separate work. A hosted process can add
+one verified backup target named `r2` from `JJ_STORE_BACKUP_ENDPOINT`,
+`JJ_STORE_BACKUP_BUCKET`, `JJ_STORE_BACKUP_REGION`,
+`JJ_STORE_BACKUP_ACCESS_KEY`, `JJ_STORE_BACKUP_SECRET_KEY`, optional
+`JJ_STORE_BACKUP_SESSION_TOKEN` and `JJ_STORE_BACKUP_INTERVAL_SECONDS`. The
+required endpoint, bucket, access key and secret key are all-or-nothing. This
+overlay is memory-only and never rewrites `server.toml`.
+
+Stop the service before restoring the latest verified point:
+
+```sh
+jj-store backup restore \
+  --config /absolute/private/server.toml \
+  --target r2 \
+  --repo-id REPOSITORY_ID
+```
+
+Restore requires embedded RustFS and the exclusive installation lock. It reads
+no bucket listing, verifies the pointer/certificate/inventory and recorded
+object versions, writes the certified manifest last, then performs complete
+native recovery before returning success.
 
 Shared listeners use either application TLS certificate/private-key paths or
 explicit authenticated reverse-proxy mode. In proxy mode the public URL remains

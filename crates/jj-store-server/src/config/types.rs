@@ -132,6 +132,10 @@ pub enum Storage {
     },
 }
 
+fn default_backup_interval_seconds() -> u64 {
+    3600
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "source", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum CredentialReference {
@@ -154,6 +158,8 @@ pub enum Backup {
         endpoint: String,
         bucket: String,
         region: String,
+        #[serde(default = "default_backup_interval_seconds")]
+        interval_seconds: u64,
         #[serde(default)]
         insecure_loopback: bool,
         credentials: CredentialReference,

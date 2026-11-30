@@ -95,22 +95,12 @@ pub(super) async fn prepare(
             }
         }
     };
-    let backups = config
-        .backup
-        .iter()
-        .map(|target| BackupStatus {
-            target: target.name().to_owned(),
-            driver: "wal-copy".into(),
-            transfer: BackupTransfer {
-                state: "idle".into(),
-                completed_objects: 0,
-                total_objects: None,
-                completed_bytes: 0,
-                total_bytes: None,
-            },
-            last_verified_restore_point: None,
-        })
-        .collect();
+    let (backup, backups) = super::backup::prepare(
+        config,
+        host.clone(),
+        registry.clone(),
+        identity.principal(b"verified-backup"),
+    )?;
     let local_workspaces = match (&config.access, verifier.clone().filter(|_| host.is_some())) {
         (
             Access::LocalTrusted {
@@ -573,6 +563,7 @@ pub(super) async fn prepare(
         capture,
         agents,
         remote_agents,
+        backup,
         storage,
         _state_lock: state_lock,
     })

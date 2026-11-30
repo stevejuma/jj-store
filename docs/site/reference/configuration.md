@@ -240,9 +240,26 @@ saved/effective configuration.
 
 UI settings may expose saved and effective values separately. Follow the field's
 Apply/reload indication. Read-only inventory does not enable storage relocation,
-access-mode transitions, backup execution or launch reconfiguration. Retained
-`[[backup]]` schema is not a qualified backup/restore workflow. Use the
-[capability reference](capabilities.md) before configuring a deployment profile.
+access-mode transitions or launch reconfiguration. `[[backup]]` entries are
+server-owned verified-copy workers: they do not change primary storage and they
+do not make online restore or backup deletion available through the browser. Use
+the [capability reference](capabilities.md) before configuring a deployment
+profile.
+
+Each `wal-copy` target names an HTTPS S3 endpoint, bucket, region, interval and
+environment credential references. The worker runs once immediately, then at the
+configured interval, and copies every installation-registered repository
+serially into immutable namespaces. Live target status is exposed through
+bootstrap without endpoint, bucket, object-key or credential material.
+
+The hosted container may instead receive the fixed `JJ_STORE_BACKUP_*` family.
+That creates one in-memory target named `r2` and does not modify `server.toml`.
+A partial family or an interval outside 1–604800 seconds fails before listening.
+Stop the server and run
+`jj-store backup restore --config PATH --target NAME --repo-id ID` for offline
+recovery into embedded RustFS. The installation lock excludes the running
+server; the command verifies the selected immutable point, restores its manifest
+last and performs full native recovery before success.
 
 The private retained Stacks reword executor now joins journal, publication and
 unchanged-tree pointer proofs. Witness-bearing request catalogs use version 3,

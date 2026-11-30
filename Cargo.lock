@@ -5595,6 +5595,7 @@ name = "jj-store-adapters"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "hex",
  "jj-store-model",
  "jj-store-object",
  "jj-store-wal",
@@ -6019,6 +6020,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "jj-store-work"
+version = "0.2.0"
+dependencies = [
+ "hex",
+ "jj-store-model",
+ "schemars 1.2.3",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "jj-vault"
 version = "0.2.0"
 dependencies = [
@@ -6030,17 +6042,6 @@ dependencies = [
  "tantivy",
  "tempfile",
  "tokio",
-]
-
-[[package]]
-name = "jj-store-work"
-version = "0.2.0"
-dependencies = [
- "hex",
- "jj-store-model",
- "schemars 1.2.3",
- "serde",
- "thiserror 2.0.21",
 ]
 
 [[package]]

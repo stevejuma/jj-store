@@ -4,19 +4,26 @@ Environment variables belong to the process that reads them. They are not
 portable repository metadata, and changing a shell's environment does not alter
 an already-running service.
 
-| Variable                         | Consumer and purpose                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `JJ_STORE_TOKEN`                 | Custom CLI bearer credential override; takes precedence over the selected OS credential account |
-| `JJ_STORE_OPERATOR_TOKEN`        | Separate repository-creation operator credential                                                |
-| `JJ_STORE_PUBLIC_URL`            | HTTPS public origin used only when `serve-hosted` initializes or verifies its container profile |
-| `JJ_STORE_PAGER`                 | Custom text pager command; empty or `cat` disables it                                           |
-| `JJ_STORE_SEARCH_TOKEN_…`        | Names referenced by authenticated search entries; values are per-repository read credentials    |
-| `JJ_STORE_REPLICATION_TOKEN_…`   | Names referenced by replication entries; values authorize the configured upstream repository    |
-| `JJ_STORE_GIT_CREDENTIAL_HELPER` | Approved Git helper choice: `none`, `osxkeychain`, `manager`, `libsecret`                       |
-| `GIT_ASKPASS`, `GIT_SSH`         | Explicit absolute approved Git helper executable paths                                          |
-| `GIT_SSL_CAINFO`                 | Explicit absolute CA file for applicable Git transport                                          |
-| `CODEX_HOME`, `HOME`             | Default Codex capture root resolution when roots are omitted                                    |
-| `CURSOR_DATA_DIR`, `HOME`        | Default Cursor CLI transcript root; Desktop uses `HOME/.cursor/projects`                        |
+| Variable                           | Consumer and purpose                                                                            |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `JJ_STORE_TOKEN`                   | Custom CLI bearer credential override; takes precedence over the selected OS credential account |
+| `JJ_STORE_OPERATOR_TOKEN`          | Separate repository-creation operator credential                                                |
+| `JJ_STORE_PUBLIC_URL`              | HTTPS public origin used only when `serve-hosted` initializes or verifies its container profile |
+| `JJ_STORE_BACKUP_ENDPOINT`         | Hosted-only private S3 endpoint for the in-memory verified-backup overlay                       |
+| `JJ_STORE_BACKUP_BUCKET`           | Hosted-only private bucket for immutable verified restore points                                |
+| `JJ_STORE_BACKUP_REGION`           | Hosted backup S3 region; defaults to `auto` for Cloudflare R2                                   |
+| `JJ_STORE_BACKUP_ACCESS_KEY`       | Hosted backup access-key value; retained only in process memory                                 |
+| `JJ_STORE_BACKUP_SECRET_KEY`       | Hosted backup secret-key value; retained only in process memory                                 |
+| `JJ_STORE_BACKUP_SESSION_TOKEN`    | Optional hosted backup temporary credential                                                     |
+| `JJ_STORE_BACKUP_INTERVAL_SECONDS` | Immediate-then-periodic interval; defaults to 3600 and is bounded to 1–604800                   |
+| `JJ_STORE_PAGER`                   | Custom text pager command; empty or `cat` disables it                                           |
+| `JJ_STORE_SEARCH_TOKEN_…`          | Names referenced by authenticated search entries; values are per-repository read credentials    |
+| `JJ_STORE_REPLICATION_TOKEN_…`     | Names referenced by replication entries; values authorize the configured upstream repository    |
+| `JJ_STORE_GIT_CREDENTIAL_HELPER`   | Approved Git helper choice: `none`, `osxkeychain`, `manager`, `libsecret`                       |
+| `GIT_ASKPASS`, `GIT_SSH`           | Explicit absolute approved Git helper executable paths                                          |
+| `GIT_SSL_CAINFO`                   | Explicit absolute CA file for applicable Git transport                                          |
+| `CODEX_HOME`, `HOME`               | Default Codex capture root resolution when roots are omitted                                    |
+| `CURSOR_DATA_DIR`, `HOME`          | Default Cursor CLI transcript root; Desktop uses `HOME/.cursor/projects`                        |
 
 ## Secret handling
 
@@ -32,6 +39,12 @@ The external-storage schema additionally accepts environment references for
 access key, secret key and optional session token. Those belong to server-side
 storage, not native repository clients. External-provider qualification remains
 separate from managed local storage.
+
+The hosted backup family is all-or-nothing for endpoint, bucket, access key and
+secret key. `serve-hosted` rejects a partial family before listening. It adds a
+target named `r2` only to the loaded in-memory configuration and never persists
+the overlay to `server.toml`. Browser bootstrap status excludes endpoint,
+bucket, object-key and credential material.
 
 ## Development-only variables
 

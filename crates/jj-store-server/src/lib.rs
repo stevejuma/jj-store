@@ -5,6 +5,7 @@ mod browser_sessions;
 extern crate self as jj_store_server;
 pub mod agent_administration;
 pub mod agent_execution;
+pub mod backup;
 pub mod capture_admission;
 pub mod capture_authority;
 pub mod capture_config;
