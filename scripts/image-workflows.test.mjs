@@ -40,6 +40,22 @@ test("development scans are advisory while release scans remain blocking", () =>
   assert.equal(releaseScan["continue-on-error"], undefined);
 });
 
+test("main image installs protoc before the embedded runtime build", () => {
+  const steps = parseYaml(
+    readFileSync(".github/workflows/publish-main-image.yml", "utf8"),
+  ).jobs.architecture.steps;
+  const install = steps.findIndex(
+    (step) =>
+      step.uses?.startsWith("taiki-e/install-action@") &&
+      step.with?.tool === "protoc@3.36.2",
+  );
+  const report = steps.findIndex((step) => step.run === "protoc --version");
+  const build = steps.findIndex((step) =>
+    step.run?.includes("runtime/embedded-rustfs/Cargo.toml"),
+  );
+  assert.ok(install >= 0 && install < report && report < build);
+});
+
 test("server container installs its runtime D-Bus library before dropping privileges", () => {
   const dockerfile = readFileSync("Dockerfile", "utf8");
   assert.match(dockerfile, /^FROM debian:12-slim@sha256:[a-f0-9]{64}$/m);

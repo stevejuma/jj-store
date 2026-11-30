@@ -236,6 +236,12 @@ The least-capability Node setup MUST install pinned uv 0.9.28 before
 missing documentation tool MUST fail before architecture image publication; a
 source-only success cannot admit a partial manifest or signature.
 
+E-CI-MAIN-IMAGE-PROTOC-001 retains this contract while repairing the
+architecture producer. Each Linux lane MUST install and report pinned protoc
+3.36.2 before compiling embedded RustFS because its Pulsar dependency generates
+protocol bindings at build time. A missing compiler must block that architecture
+before candidate acceptance, registry push, signing or index publication.
+
 E-DEPENDENCY-AUTOMATION-015 updates the pinned cosign installer without changing
 this admission order, immutable tag scheme, per-architecture signing, source
 index signing, scanning or provenance requirements.

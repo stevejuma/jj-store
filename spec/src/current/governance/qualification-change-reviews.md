@@ -17,6 +17,12 @@ to every qualified native archive lane. The cross-platform installer is pinned,
 reported before compilation and covered by parsed workflow regression. Source
 admission, full qualification, package/image authority and M30 gates remain.
 
+E-CI-MAIN-IMAGE-PROTOC-001 applies the same pinned compiler prerequisite to both
+development-image architecture lanes after a real two-architecture failure. The
+parsed workflow regression preserves ordering; source admission, container
+acceptance, scanning, registry identity, signatures and M30 gates remain
+unchanged.
+
 E-CI-IMAGE-CANDIDATE-ATTESTATION-001 retains JST-ARCH-005 container provenance.
 Disposable candidate builds disable provenance and SBOM attestations because the
 local Docker exporter cannot load their manifest lists. Registry pushes retain
