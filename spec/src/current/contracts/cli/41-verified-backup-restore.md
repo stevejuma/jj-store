@@ -18,10 +18,19 @@ lock, so a running server excludes restore. The command selects only a
 configured target and resolves its credential reference from process memory. It
 accepts no arbitrary object key, bucket, destination path or manifest bytes.
 
+`jj-store backup create --config PATH --target NAME --repo-id ID` is the
+matching offline capture operation for a configured native primary, including
+the legacy external-S3 profile. It acquires the installation lock, binds one
+read-only repository session, creates and reads back one immutable verified
+restore point, and never starts a listener or mutates source authority. The
+explicit repository and preconfigured target keep migration bounded;
+filesystem-only storage is rejected.
+
 The command restores `latest-verified`, verifies the complete native closure
 through the service boundary, shuts embedded RustFS down cleanly and reports
 repository, epoch, WAL position, complete head count, object count and byte
-count. JSON output additionally includes the complete heads, manifest digest and
-immutable certificate key. It never starts the HTTP listener. Explicit
-historical-certificate selection, online restore and backup deletion remain
-deferred.
+count. The create command reports the same fields plus whether its point
+advanced `latest-verified`. JSON output additionally includes the complete
+heads, manifest digest and immutable certificate key. Neither command starts the
+HTTP listener. Explicit historical-certificate selection, online restore and
+backup deletion remain deferred.

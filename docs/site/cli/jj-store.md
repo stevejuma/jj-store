@@ -1455,7 +1455,7 @@ Usage: jj-store serve-hosted [OPTIONS]
 
 ## jj-store backup
 
-Restore one repository from a verified backup while the service is offline
+Create or restore one verified repository point while the service is offline
 
 ```text
 Usage: jj-store backup [OPTIONS] <COMMAND>
@@ -1463,6 +1463,24 @@ Usage: jj-store backup [OPTIONS] <COMMAND>
 
 | Argument or option | Meaning | Default / values |
 | --- | --- | --- |
+| `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
+| `--no-pager <NO_PAGER>` | Write output directly instead of invoking the configured pager. Inherited by subcommands. | Default: false; Values: true, false |
+| `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |
+| `-h, --help` | Print help |  |
+
+## jj-store backup create
+
+Create one verified restore point from the configured native primary
+
+```text
+Usage: jj-store backup create [OPTIONS] --config <CONFIG> --repo-id <REPO_ID>
+```
+
+| Argument or option | Meaning | Default / values |
+| --- | --- | --- |
+| `--config <CONFIG>` | Path to the strict server TOML configuration for this operation. Required. |  |
+| `--target <TARGET>` | Configured verified backup target name | Default: r2 |
+| `--repo-id <REPO_ID>` | Repository identity to capture Required. |  |
 | `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
 | `--no-pager <NO_PAGER>` | Write output directly instead of invoking the configured pager. Inherited by subcommands. | Default: false; Values: true, false |
 | `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |

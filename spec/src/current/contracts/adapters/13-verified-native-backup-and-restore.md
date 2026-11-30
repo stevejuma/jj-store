@@ -43,6 +43,13 @@ backoff. Transfer failure marks live status degraded but does not stop native
 reads or publication. Shutdown cancels and joins backup workers before embedded
 RustFS is stopped.
 
+An offline administrative capture MAY run the same checked transfer for one
+explicit repository and configured target without starting the HTTP listener. It
+acquires the installation lock, opens the configured native primary through the
+ordinary service boundary, verifies the immutable destination point and leaves
+the source manifest and objects unchanged. This one-shot path supports a
+deliberate primary-store migration without making backup I/O part of serving.
+
 Hosted configuration MAY add one R2-compatible `wal-copy` target from process
 environment variables without rewriting `server.toml`. Access key, secret key
 and optional session token remain process memory only. RustFS stays the primary

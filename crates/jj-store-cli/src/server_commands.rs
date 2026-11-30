@@ -78,7 +78,7 @@ pub enum ServerCommand {
         #[arg(long, default_value = "/usr/share/jj-store/web")]
         web_root: PathBuf,
     },
-    /// Restore one repository from a verified backup while the service is offline
+    /// Create or restore one verified repository point while the service is offline
     Backup {
         #[command(subcommand)]
         command: BackupCommand,
@@ -158,6 +158,17 @@ pub enum RepositoryCommand {
 
 #[derive(Debug, Subcommand)]
 pub enum BackupCommand {
+    /// Create one verified restore point from the configured native primary
+    Create {
+        #[arg(long)]
+        config: PathBuf,
+        /// Configured verified backup target name
+        #[arg(long, default_value = "r2")]
+        target: String,
+        /// Repository identity to capture
+        #[arg(long)]
+        repo_id: RepositoryId,
+    },
     /// Restore the latest verified point into the configured embedded RustFS store
     Restore {
         #[arg(long)]
@@ -483,6 +494,32 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
                 Default::default(),
             )
             .await
+        }
+        ServerCommand::Backup {
+            command:
+                BackupCommand::Create {
+                    config,
+                    target,
+                    repo_id,
+                },
+        } => {
+            let mut config = Config::load(&config)?;
+            if config.backup.is_empty() {
+                apply_hosted_backup_environment(&mut config)?;
+            }
+            let report = jj_store_server::backup::create(&config, &target, repo_id).await?;
+            let text = format!(
+                "Created verified restore point for repository {} on target {}\nEpoch: {}\nPosition: {}\nHeads: {}\nLatest advanced: {}\nObjects: {}\nBytes: {}\n",
+                report.repository,
+                report.target,
+                report.epoch,
+                report.position,
+                report.heads.len(),
+                report.latest_advanced,
+                report.objects,
+                report.bytes
+            );
+            emit(ui, format, no_pager, serde_json::to_value(report)?, &text)
         }
         ServerCommand::Backup {
             command:

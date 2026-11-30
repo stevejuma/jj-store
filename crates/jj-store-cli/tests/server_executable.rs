@@ -943,6 +943,38 @@ fn offline_backup_restore_is_excluded_by_the_installation_lock() {
     assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
 }
 
+#[cfg(unix)]
+#[test]
+fn offline_backup_create_is_excluded_by_the_installation_lock() {
+    let root = tempfile::tempdir().unwrap();
+    let (state, _, original) = hosted_backup_fixture(&root);
+    let _lock = jj_store_server::policy::exclusive_lock(&state.join("server.lock")).unwrap();
+    let mut create = command();
+    add_backup_environment(&mut create);
+    let repository = RepositoryId::new([72; 16]).to_string();
+    let output = create
+        .args([
+            "backup",
+            "create",
+            "--config",
+            state.join("server.toml").to_str().unwrap(),
+            "--target",
+            "r2",
+            "--repo-id",
+            &repository,
+        ])
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    let error = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        error.contains("lock") || error.contains("Resource temporarily unavailable"),
+        "unexpected error: {error}"
+    );
+    assert!(!error.contains("test-secret-key"));
+    assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
+}
+
 #[test]
 fn token_generate_prints_one_valid_manual_credential() {
     let generated: serde_json::Value = serde_json::from_str(&success(
