@@ -24,7 +24,9 @@
   );
   const activity = $derived(
     manager.connectionError
-      ? { state: "unknown", label: "Unknown", streaming: false }
+      ? session || pending
+        ? { state: "unknown", label: "Unknown", streaming: false }
+        : undefined
       : sessionActivity(session, pending, manager.outcome),
   );
   const stop = $derived(session && manager.stops.requests[session.id]);
