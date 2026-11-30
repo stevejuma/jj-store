@@ -93,7 +93,7 @@ impl From<&Config> for Bootstrap {
             storage: StorageState {
                 ready: config.storage_ready,
             },
-            backups: config.backups.clone(),
+            backups: config.backups.snapshot(),
         }
     }
 }
@@ -361,4 +361,38 @@ pub(crate) struct ErrorBody {
     pub heads: Option<Box<reads::HeadSnapshot>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub search_status: Option<Box<jj_store_tantivy::paging::Status>>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bootstrap_snapshots_the_current_backup_worker_status() {
+        let statuses = crate::BackupStatuses::new(vec![BackupStatus {
+            target: "r2".into(),
+            driver: "wal-copy".into(),
+            transfer: crate::BackupTransfer {
+                state: "idle".into(),
+                completed_objects: 0,
+                total_objects: None,
+                completed_bytes: 0,
+                total_bytes: None,
+            },
+            last_verified_restore_point: None,
+        }]);
+        let mut config = Config::default();
+        config.backups = statuses.clone();
+        assert_eq!(Bootstrap::from(&config).backups[0].transfer.state, "idle");
+
+        statuses.update("r2", |status| {
+            status.transfer.state = "verified".into();
+            status.transfer.completed_objects = 17;
+            status.transfer.total_objects = Some(17);
+        });
+        let current = Bootstrap::from(&config);
+        assert_eq!(current.backups[0].transfer.state, "verified");
+        assert_eq!(current.backups[0].transfer.completed_objects, 17);
+        assert_eq!(current.backups[0].transfer.total_objects, Some(17));
+    }
 }

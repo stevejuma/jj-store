@@ -7,7 +7,8 @@ use crate::{
     storage::AuthoritativeStorage,
 };
 use jj_store_http::{
-    Access as HttpAccess, BackupStatus, BackupTransfer, Config as HttpConfig, HttpApi,
+    Access as HttpAccess, BackupStatus, BackupStatuses, BackupTransfer, Config as HttpConfig,
+    HttpApi,
 };
 use jj_store_model::RepositoryId;
 use jj_store_rpc::server::{Limits, NativeRpc};
@@ -23,6 +24,7 @@ use std::{
 use tonic::{service::Routes, transport::Server};
 
 mod authority;
+mod backup;
 mod capture;
 mod preparation;
 mod reload;
@@ -49,6 +51,7 @@ pub struct PreparedServer {
     capture: capture::PreparedCapture,
     agents: Option<crate::agent_execution::Supervisor>,
     remote_agents: Option<Arc<dyn jj_store_service::remote_agents::RemoteAgents>>,
+    backup: Option<backup::Prepared>,
     storage: Option<AuthoritativeStorage>,
     _state_lock: Option<File>,
 }

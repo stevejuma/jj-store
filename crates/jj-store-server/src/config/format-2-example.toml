@@ -32,6 +32,21 @@ access_key = "JJ_STORE_S3_ACCESS_KEY"
 secret_key = "JJ_STORE_S3_SECRET_KEY"
 session_token = "JJ_STORE_S3_SESSION_TOKEN"
 
+# Verified backup targets copy complete native closures without becoming primary
+# storage. Credentials are environment-variable names, never literal values.
+# [[backup]]
+# driver = "wal-copy"
+# name = "r2"
+# endpoint = "https://ACCOUNT_ID.r2.cloudflarestorage.com/"
+# bucket = "jj-store-backup"
+# region = "auto"
+# interval_seconds = 3600
+# [backup.credentials]
+# source = "environment"
+# access_key = "JJ_STORE_BACKUP_ACCESS_KEY"
+# secret_key = "JJ_STORE_BACKUP_SECRET_KEY"
+# session_token = "JJ_STORE_BACKUP_SESSION_TOKEN"
+
 [limits]
 concurrent_requests = 8
 request_seconds = 30

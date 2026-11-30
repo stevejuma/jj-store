@@ -1453,6 +1453,39 @@ Usage: jj-store serve-hosted [OPTIONS]
 | `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |
 | `-h, --help` | Print help |  |
 
+## jj-store backup
+
+Restore one repository from a verified backup while the service is offline
+
+```text
+Usage: jj-store backup [OPTIONS] <COMMAND>
+```
+
+| Argument or option | Meaning | Default / values |
+| --- | --- | --- |
+| `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
+| `--no-pager <NO_PAGER>` | Write output directly instead of invoking the configured pager. Inherited by subcommands. | Default: false; Values: true, false |
+| `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |
+| `-h, --help` | Print help |  |
+
+## jj-store backup restore
+
+Restore the latest verified point into the configured embedded RustFS store
+
+```text
+Usage: jj-store backup restore [OPTIONS] --config <CONFIG> --repo-id <REPO_ID>
+```
+
+| Argument or option | Meaning | Default / values |
+| --- | --- | --- |
+| `--config <CONFIG>` | Path to the strict server TOML configuration for this operation. Required. |  |
+| `--target <TARGET>` | Configured verified backup target name | Default: r2 |
+| `--repo-id <REPO_ID>` | Repository identity to restore Required. |  |
+| `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
+| `--no-pager <NO_PAGER>` | Write output directly instead of invoking the configured pager. Inherited by subcommands. | Default: false; Values: true, false |
+| `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |
+| `-h, --help` | Print help |  |
+
 ## jj-store token
 
 Administer repository-scoped tokens through the authenticated native API.
@@ -2055,7 +2088,27 @@ restart. Manual-token authenticated repository discovery is implemented. The
 hosted initializer requires `JJ_STORE_OPERATOR_TOKEN` once and stores only its
 verifier. `serve-hosted` reads `JJ_STORE_PUBLIC_URL`, initializes an empty
 `/data/jj-store` installation, then reuses it across later starts. External S3
-provider qualification, backup targets and restore remain separate work.
+primary-storage qualification remains separate work. A hosted process can add
+one verified backup target named `r2` from `JJ_STORE_BACKUP_ENDPOINT`,
+`JJ_STORE_BACKUP_BUCKET`, `JJ_STORE_BACKUP_REGION`,
+`JJ_STORE_BACKUP_ACCESS_KEY`, `JJ_STORE_BACKUP_SECRET_KEY`, optional
+`JJ_STORE_BACKUP_SESSION_TOKEN` and `JJ_STORE_BACKUP_INTERVAL_SECONDS`. The
+required endpoint, bucket, access key and secret key are all-or-nothing. This
+overlay is memory-only and never rewrites `server.toml`.
+
+Stop the service before restoring the latest verified point:
+
+```sh
+jj-store backup restore \
+  --config /absolute/private/server.toml \
+  --target r2 \
+  --repo-id REPOSITORY_ID
+```
+
+Restore requires embedded RustFS and the exclusive installation lock. It reads
+no bucket listing, verifies the pointer/certificate/inventory and recorded
+object versions, writes the certified manifest last, then performs complete
+native recovery before returning success.
 
 Shared listeners use either application TLS certificate/private-key paths or
 explicit authenticated reverse-proxy mode. In proxy mode the public URL remains

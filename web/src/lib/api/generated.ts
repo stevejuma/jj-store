@@ -3820,6 +3820,7 @@ export interface components {
       /** Format: uint64 */
       position: number;
       operation: components["schemas"]["OperationId"];
+      heads: components["schemas"]["OperationId"][];
       /** Format: int64 */
       verified_at_millis: number;
     };

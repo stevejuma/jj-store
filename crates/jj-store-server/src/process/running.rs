@@ -20,6 +20,7 @@ impl PreparedServer {
             }
         };
         let mut capture = Some(self.capture.start());
+        let backup = self.backup.map(|backup| backup.start());
         let search = if let Some(search) = self.search {
             Some(search.start().await)
         } else {
@@ -105,6 +106,11 @@ impl PreparedServer {
             Ok(())
         };
         self.http.shutdown().await;
+        let backup = if let Some(backup) = backup {
+            backup.shutdown().await
+        } else {
+            Ok(())
+        };
         let storage = if let Some(storage) = self.storage {
             storage.shutdown().await
         } else {
@@ -115,6 +121,7 @@ impl PreparedServer {
             .and(capture_stopped)
             .and(replication)
             .and(stopped)
+            .and(backup)
             .and(storage)
     }
 }

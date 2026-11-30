@@ -37,8 +37,7 @@
 - [Installation agent configuration](36-installation-agent-configuration.md)
 - [Conversation metadata administration](37-conversation-metadata.md)
 - [Remote execution configuration](38-remote-agent-configuration.md)
-- [Development build storage](39-development-build-storage.md)
-
 - [Custom data index lifecycle](39-custom-data-indexes.md)
-
+- [Development build storage](39-development-build-storage.md)
 - [Public installation commands](40-public-installation.md)
+- [Verified backup configuration and offline restore](41-verified-backup-restore.md)

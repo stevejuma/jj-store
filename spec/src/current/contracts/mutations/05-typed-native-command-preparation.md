@@ -8,6 +8,12 @@ return. It checks the complete expected epoch/position/head snapshot before and
 after execution. It is internal execution infrastructure consumed by the durable
 preview/apply/status service below; a prepared report grants no authorization.
 
+Verified backup adds a separate read-authorized `NativeSession` capture and
+restore-verification boundary. It rechecks Read permission around native copy or
+recovery and returns no prepared mutation, publication intent or alternate head.
+Restore publication is limited to manifest-last installation while the ordinary
+serving process is excluded by its installation lock.
+
 New preserves ordered explicit parents and uses native tree merging. An optional
 existing logical workspace can move to the new commit with native edit behavior;
 no physical working copy is created. Describe retains change identity and uses

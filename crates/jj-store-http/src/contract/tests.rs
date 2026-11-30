@@ -583,6 +583,17 @@ fn bootstrap_contract_separates_access_storage_catalog_and_backup_state() {
             .unwrap()
             .contains(&json!("last_verified_restore_point"))
     );
+    let restore_point = &doc["components"]["schemas"]["VerifiedRestorePoint"];
+    assert!(
+        restore_point["required"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("heads"))
+    );
+    assert_eq!(
+        restore_point["properties"]["heads"]["items"]["$ref"],
+        "#/components/schemas/OperationId"
+    );
 }
 
 #[test]

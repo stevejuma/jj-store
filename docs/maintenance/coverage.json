@@ -70,8 +70,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed status-only observation after metadata-only operations. Ordinary observation, command preparation and checkout retain strict operation equality, bounded scans and repeat witnesses; public transport and conversion contracts remain unchanged.",
-      "fingerprint": "551b60e450302a5ff18a503d23c28911f67cc994a0cfb11dc1c492714ed24fba"
+      "reason": "Documented verified backup orchestration and service-authoritative offline restore behavior.",
+      "fingerprint": "f5dce889d3bc8d04c4ae69eb24599aa7e6a97f4fb76f1698648d64d6189dc8b7"
     }
   },
   {
@@ -79,8 +79,8 @@
     "sources": ["crates/jj-store-adapters/src", "crates/jj-store-tantivy/src"],
     "pages": ["docs/site/technical/reads.md", "docs/site/guides/search.md"],
     "review": {
-      "reason": "Reviewed Tantivy 0.27 segment file listing. Existing index components are still copied when the staged files exist, and the search pages do not depend on SegmentMeta list_files.",
-      "fingerprint": "d39d764e6f67db4e785dcb2cc550c87e13627aee94459b45af320ca49371ac62"
+      "reason": "Reviewed verified backups as authority-only native closures; rebuildable Tantivy indexes remain excluded and the search guides remain accurate.",
+      "fingerprint": "bb941597d72e0f378c0b1478918fe852411fe6de198b409a26f6ed09474219ed"
     }
   },
   {
@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed hosted installation, persistent embedded RustFS state, public-origin initialization, and reverse-proxy TLS ownership across the configuration, environment, installation, lifecycle, and hosted deployment pages.",
-      "fingerprint": "488b73be7038fa90564bf0b9e7968d3ee0e675ba4b853cc6fcbb80c53a15a1bc"
+      "reason": "Documented the hosted backup environment overlay, periodic schedule, offline restore and RustFS-primary lifecycle.",
+      "fingerprint": "7b866bfe24e9f5234dbe81b3c90254359e5782838d810c6eb4cded1821af196f"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed current main CLI release surfaces together with standalone --version, hosted init and serve-hosted; generated CLI pages are current and existing client commands retain their contracts.",
-      "fingerprint": "a98b8f69d393b3e19cfcb5f22f89d27ba67778243c748f0cf9f4eeb2b99c273a"
+      "reason": "Documented the backup restore command and regenerated its CLI reference without changing existing client commands.",
+      "fingerprint": "b2b74ec451b7f04a94160991253cf56b42de5859cb952c99fd48d8e3a05f0078"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed preserved Host/Origin admission and forwarding-header non-authority behind reverse proxies.",
-      "fingerprint": "4fd6d250b333af643ce8308783eba4bf078478ec95c6eeecd8020a6769f3c51d"
+      "reason": "Reviewed full-head backup status in the bootstrap contract; existing transport and security behavior remains unchanged.",
+      "fingerprint": "9d60c47204696262389ef5ac592151dcbd62e578153e1e5ffc4a2a8dc7f12e92"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted browser-session lifecycle extraction after rebasing onto current main; the existing application documentation remains accurate.",
-      "fingerprint": "443ad62a9439bae1c2d8c94736b156a48cb10c75a71c687848d4192f3d7c7480"
+      "reason": "Reviewed the generated full-head backup status client types; existing browsing, editing, settings and conversion behavior remains accurate.",
+      "fingerprint": "f269c372f659842ee8c0c86433e574bfd6813f22f614b9023be709afd27aff0a"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated hosted CLI and configuration references after adding the container entry points while preserving existing client commands.",
-      "fingerprint": "cc48dfb0e0c838aabff5b9b1687b0414041c5cc7c3df954621ae84081206fb35"
+      "reason": "Regenerated OpenAPI and CLI references for full-head backup status and the offline verified restore command.",
+      "fingerprint": "5f32f564d8df0909c0a7db3cab61507b4d1a65d51d4560bebaae2cb2e966cfc0"
     }
   },
   {

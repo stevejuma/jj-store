@@ -18,6 +18,17 @@ pub async fn serve(
     serve_with_workflows(ui, path, format, local, options, None).await
 }
 
+pub async fn serve_config(
+    ui: &Ui,
+    path: &std::path::Path,
+    config: Config,
+    format: Format,
+    local: bool,
+    options: DesktopOptions,
+) -> AuthorityResult<()> {
+    serve_config_with_workflows(ui, path, config, format, local, options, None).await
+}
+
 pub async fn serve_with_workflows(
     ui: &Ui,
     path: &std::path::Path,
@@ -26,10 +37,22 @@ pub async fn serve_with_workflows(
     options: DesktopOptions,
     workflow_host: Option<std::path::PathBuf>,
 ) -> AuthorityResult<()> {
+    let config = Config::load(path)?;
+    serve_config_with_workflows(ui, path, config, format, local, options, workflow_host).await
+}
+
+async fn serve_config_with_workflows(
+    ui: &Ui,
+    path: &std::path::Path,
+    mut config: Config,
+    format: Format,
+    local: bool,
+    options: DesktopOptions,
+    workflow_host: Option<std::path::PathBuf>,
+) -> AuthorityResult<()> {
     if let Some(path) = &workflow_host {
         crate::workflow_host::Config::load(path)?;
     }
-    let mut config = Config::load(path)?;
     options.apply(&mut config)?;
     #[cfg(unix)]
     let owner = if options.desktop_supervised {

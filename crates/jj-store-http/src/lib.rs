@@ -103,8 +103,43 @@ pub struct VerifiedRestorePoint {
     pub repository: m::RepositoryId,
     pub epoch: m::EpochId,
     pub position: u64,
+    /// Compatibility summary only; `heads` is the complete authority.
     pub operation: m::OperationId,
+    pub heads: std::collections::BTreeSet<m::OperationId>,
     pub verified_at_millis: i64,
+}
+
+#[derive(Clone, Default)]
+pub struct BackupStatuses(std::sync::Arc<std::sync::RwLock<Vec<BackupStatus>>>);
+
+impl BackupStatuses {
+    pub fn new(statuses: Vec<BackupStatus>) -> Self {
+        Self(std::sync::Arc::new(std::sync::RwLock::new(statuses)))
+    }
+
+    pub fn snapshot(&self) -> Vec<BackupStatus> {
+        self.0
+            .read()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
+    }
+
+    pub fn update(&self, target: &str, update: impl FnOnce(&mut BackupStatus)) {
+        let mut statuses = self
+            .0
+            .write()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if let Some(status) = statuses.iter_mut().find(|status| status.target == target) {
+            update(status);
+        }
+    }
+
+    pub fn len(&self) -> usize {
+        self.0
+            .read()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .len()
+    }
 }
 
 #[derive(Clone)]
@@ -136,7 +171,7 @@ pub struct Config {
     pub local_folder_picker: Option<Arc<dyn jj_store_service::local_management::FolderPicker>>,
     pub storage_ready: bool,
     pub native_authority: bool,
-    pub backups: Vec<BackupStatus>,
+    pub backups: BackupStatuses,
     pub browser_sessions: Option<Arc<dyn BrowserSessions>>,
     pub concurrency: usize,
     pub event_concurrency: usize,
@@ -180,7 +215,7 @@ impl Default for Config {
             repository_deletion: None,
             storage_ready: true,
             native_authority: true,
-            backups: Vec::new(),
+            backups: BackupStatuses::default(),
             browser_sessions: None,
             concurrency: 8,
             event_concurrency: 16,

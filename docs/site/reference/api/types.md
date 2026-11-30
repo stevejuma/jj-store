@@ -855,6 +855,13 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
     "operation": {
       "$ref": "#/components/schemas/OperationId"
     },
+    "heads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/OperationId"
+      },
+      "uniqueItems": true
+    },
     "verified_at_millis": {
       "type": "integer",
       "format": "int64"
@@ -865,6 +872,7 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
     "epoch",
     "position",
     "operation",
+    "heads",
     "verified_at_millis"
   ]
 }

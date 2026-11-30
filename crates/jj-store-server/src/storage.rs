@@ -128,7 +128,7 @@ fn read_managed_state<T: serde::de::DeserializeOwned>(
     })
 }
 
-fn resolve_credentials(reference: &CredentialReference) -> Result<s3::Credentials> {
+pub(crate) fn resolve_credentials(reference: &CredentialReference) -> Result<s3::Credentials> {
     let CredentialReference::Environment {
         access_key,
         secret_key,

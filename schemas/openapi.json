@@ -84591,6 +84591,11 @@
           "epoch": { "$ref": "#/components/schemas/EpochId" },
           "position": { "type": "integer", "format": "uint64", "minimum": 0 },
           "operation": { "$ref": "#/components/schemas/OperationId" },
+          "heads": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/OperationId" },
+            "uniqueItems": true
+          },
           "verified_at_millis": { "type": "integer", "format": "int64" }
         },
         "required": [
@@ -84598,6 +84603,7 @@
           "epoch",
           "position",
           "operation",
+          "heads",
           "verified_at_millis"
         ]
       },

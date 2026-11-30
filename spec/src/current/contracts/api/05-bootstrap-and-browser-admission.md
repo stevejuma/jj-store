@@ -5,9 +5,11 @@ capabilities and authoritative-storage readiness. Repository discovery is a
 separate bounded `GET /v1/repositories` request. LocalTrusted returns the
 identity-bound installation catalog; authenticated mode accepts one Bearer
 credential, narrows by its public token ID and reauthorizes every candidate
-against current repository authority. Reserved backup fields remain unavailable
-while backup and restore are deferred. Neither response contains an internal
-credential, and discovery metadata never confers repository access.
+against current repository authority. Backup status reports only target name,
+driver, bounded transfer progress and the last verified repository/epoch/WAL
+position, complete head set and verification time. It reads live worker state on
+each bootstrap request and never contains an endpoint, bucket, object key or
+credential. Discovery metadata and backup status never confer repository access.
 
 Every `/v1` request supplies `X-JJ-Store-Protocol: 1`. The server validates the
 configured literal loopback authority, rejects forwarded-host trust, null or

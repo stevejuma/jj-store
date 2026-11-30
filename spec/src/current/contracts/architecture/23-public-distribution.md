@@ -389,12 +389,11 @@ public package command and still requires every release/CI test plus package
 check. Affected backend closures add evidence-bound targeted checks without
 qualifying the complete heavy cohort, public artifacts or shadow UI skips.
 
-E-CONVERSATIONS-NPM-003 verifies the focused source repair for deprecated
-desktop owner-pipe registration and generated contract ordering. Safe owned I/O
-and normally regenerated artifacts preserve the existing contracts. M30 retains
-the pending protected source merge, fresh complete heavy/client qualification,
-immutable artifact/provenance and actual npm/registry/GitHub release gates.
-Source acceptance and earlier failed runs do not qualify a public package.
+E-CONVERSATIONS-NPM-003 verifies the focused conversation source repair while
+retaining its M30 artifact and release gates. The verified-backup changeset
+separately declares a minor private-application release for the new server/CLI
+contract; protected CI, real R2/RustFS recovery, qualified image publication and
+production acceptance remain mandatory before that release is called complete.
 
 [Docker validation governance](../../governance/09-catalog-validation.md)
 retains exact toolchain prerequisites, comparison pins and quarantine limits.

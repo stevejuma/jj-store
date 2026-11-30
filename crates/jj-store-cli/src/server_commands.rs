@@ -78,6 +78,11 @@ pub enum ServerCommand {
         #[arg(long, default_value = "/usr/share/jj-store/web")]
         web_root: PathBuf,
     },
+    /// Restore one repository from a verified backup while the service is offline
+    Backup {
+        #[command(subcommand)]
+        command: BackupCommand,
+    },
     /// List, grant, revoke and recover repository token requests
     #[command(long_about=include_str!("../help/tokens.md"))]
     Token(crate::token_commands::TokenArgs),
@@ -148,6 +153,21 @@ pub enum RepositoryCommand {
         repo_id: RepositoryId,
         #[arg(long)]
         name: Option<String>,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+pub enum BackupCommand {
+    /// Restore the latest verified point into the configured embedded RustFS store
+    Restore {
+        #[arg(long)]
+        config: PathBuf,
+        /// Configured verified backup target name
+        #[arg(long, default_value = "r2")]
+        target: String,
+        /// Repository identity to restore
+        #[arg(long)]
+        repo_id: RepositoryId,
     },
 }
 #[derive(Debug, Subcommand)]
@@ -445,14 +465,49 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
             rustfs_executable,
             web_root,
         } => {
-            let config = ensure_hosted_installation(
+            let config_path = ensure_hosted_installation(
                 &state_dir,
                 public_url,
                 bind,
                 rustfs_executable,
                 web_root,
             )?;
-            serve(ui, &config, format, false).await
+            let mut config = Config::load(&config_path)?;
+            apply_hosted_backup_environment(&mut config)?;
+            crate::server_process::serve_config(
+                ui,
+                &config_path,
+                config,
+                format,
+                false,
+                Default::default(),
+            )
+            .await
+        }
+        ServerCommand::Backup {
+            command:
+                BackupCommand::Restore {
+                    config,
+                    target,
+                    repo_id,
+                },
+        } => {
+            let mut config = Config::load(&config)?;
+            if config.backup.is_empty() {
+                apply_hosted_backup_environment(&mut config)?;
+            }
+            let report = jj_store_server::backup::restore_latest(&config, &target, repo_id).await?;
+            let text = format!(
+                "Restored repository {} from target {}\nEpoch: {}\nPosition: {}\nHeads: {}\nObjects: {}\nBytes: {}\n",
+                report.repository,
+                report.target,
+                report.epoch,
+                report.position,
+                report.heads.len(),
+                report.objects,
+                report.bytes
+            );
+            emit(ui, format, no_pager, serde_json::to_value(report)?, &text)
         }
         ServerCommand::Run {
             config,
@@ -767,6 +822,54 @@ fn ensure_hosted_installation(
         &operator,
     )?;
     Ok(config_path)
+}
+
+fn apply_hosted_backup_environment(config: &mut Config) -> AuthorityResult<()> {
+    use jj_store_server::config::{Backup, CredentialReference};
+    let endpoint = std::env::var("JJ_STORE_BACKUP_ENDPOINT").ok();
+    let bucket = std::env::var("JJ_STORE_BACKUP_BUCKET").ok();
+    let access =
+        std::env::var_os("JJ_STORE_BACKUP_ACCESS_KEY").is_some_and(|value| !value.is_empty());
+    let secret =
+        std::env::var_os("JJ_STORE_BACKUP_SECRET_KEY").is_some_and(|value| !value.is_empty());
+    let configured = [endpoint.is_some(), bucket.is_some(), access, secret];
+    if configured.iter().all(|configured| !configured) {
+        return Ok(());
+    }
+    if configured.iter().any(|configured| !configured) {
+        return Err("hosted backup requires endpoint, bucket, access key and secret key".into());
+    }
+    if !config.backup.is_empty() {
+        return Err("hosted backup environment cannot replace configured backup targets".into());
+    }
+    let interval_seconds = match std::env::var("JJ_STORE_BACKUP_INTERVAL_SECONDS") {
+        Ok(value) => value
+            .parse::<u64>()
+            .ok()
+            .filter(|seconds| (1..=7 * 24 * 60 * 60).contains(seconds))
+            .ok_or("JJ_STORE_BACKUP_INTERVAL_SECONDS is outside the supported range")?,
+        Err(std::env::VarError::NotPresent) => 3600,
+        Err(std::env::VarError::NotUnicode(_)) => {
+            return Err("JJ_STORE_BACKUP_INTERVAL_SECONDS must be valid UTF-8".into());
+        }
+    };
+    config.backup.push(Backup::WalCopy {
+        name: "r2".into(),
+        endpoint: endpoint.unwrap(),
+        bucket: bucket.unwrap(),
+        region: std::env::var("JJ_STORE_BACKUP_REGION").unwrap_or_else(|_| "auto".into()),
+        interval_seconds,
+        insecure_loopback: false,
+        credentials: CredentialReference::Environment {
+            access_key: "JJ_STORE_BACKUP_ACCESS_KEY".into(),
+            secret_key: "JJ_STORE_BACKUP_SECRET_KEY".into(),
+            session_token: std::env::var_os("JJ_STORE_BACKUP_SESSION_TOKEN")
+                .is_some_and(|value| !value.is_empty())
+                .then(|| "JJ_STORE_BACKUP_SESSION_TOKEN".into()),
+        },
+    });
+    config.validate()?;
+    Ok(())
 }
 
 fn embedded_runtime(explicit: Option<PathBuf>) -> AuthorityResult<PathBuf> {

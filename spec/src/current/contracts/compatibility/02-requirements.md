@@ -18,6 +18,13 @@ their independent gates. Explicit LocalTrusted search uses the same native
 authority and embedded storage without a bearer credential. Windows remains
 unsupported for LocalTrusted because its required Unix peer boundary is absent.
 
+The first verified-backup implementation keeps those gates independent. Its
+generic S3/R2 worker and offline restore do not advance JST-COMPAT-005 until a
+real private bucket, fresh embedded-RustFS destination and supported image
+architectures pass the recorded provider and recovery acceptance. The Coolify
+environment overlay changes neither the paired RustFS pin nor primary volume
+ownership.
+
 Local agent capture pins MongoDB Kingfisher v2.7.0 at source revision
 `63dccba231b6b01990c84319d25f92f49428a431` under Apache-2.0. The scanner uses no
 default features or Base64 decoding, and Cargo selects Kingfisher's matching
