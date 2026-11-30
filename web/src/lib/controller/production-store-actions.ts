@@ -33,6 +33,7 @@ export function createProductionStoreActions(options: {
     token: string | null,
   ) => Promise<void>;
   disconnect: () => void;
+  signOut?: () => void | Promise<void>;
   destroy: () => void;
   refresh: () => Promise<void>;
   selectOperation: (id: string) => Promise<void>;
@@ -293,6 +294,6 @@ export function createProductionStoreActions(options: {
     checkReviewAction: options.reader.checkAction,
     selectRef: (value) => options.reader.selectRef(value),
     signIn() {},
-    signOut: options.disconnect,
+    signOut: options.signOut ?? options.disconnect,
   };
 }

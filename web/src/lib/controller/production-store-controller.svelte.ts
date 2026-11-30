@@ -25,12 +25,12 @@ import { productionControllerSurface } from "./production-store-view.js";
 import { createProductionReadServices } from "./production-read-services.js";
 import {
   createProductionSelections,
-  authorizationReady,
   createProductionConnectionScope,
   authorizedRepositoryReader,
 } from "./production-store-lifecycle.svelte.js";
 import { createProductionStoreActions } from "./production-store-actions.js";
 import { createProductionCommandServices } from "./production-command-services.js";
+import { createBrowserSessions } from "./production-browser-sessions.js";
 
 export function createProductionStoreController(
   options: Contracts.ProductionStoreControllerOptions = {},
@@ -38,6 +38,7 @@ export function createProductionStoreController(
   const history = createStoreRouteHistory(options.browser);
   const data = createProductionStoreState();
   const sessionState = createProductionSessionState();
+  const browser = createBrowserSessions(data, options.fetcher, options.active);
   let session = 0;
   const connection = createProductionConnectionScope(
     data,
@@ -186,6 +187,7 @@ export function createProductionStoreController(
     discovery: (abort) => (discovery = abort),
     token: sessionState.setToken,
     fetcher: options.fetcher,
+    browserSessions: browser.supported,
     events: connectionEvents(freshness, options.active),
   });
   const { refresh, selectOperation } = createProductionRefresh({
@@ -225,6 +227,7 @@ export function createProductionStoreController(
     connect: ({ repository, token }) => connect(repository, token),
     connectRepository,
     disconnect: () => disconnect(),
+    signOut: () => browser.signOut(disconnect),
     destroy: () => {
       threadWorkspaces.destroy();
       connection.destroy(disconnect, history);
@@ -250,13 +253,12 @@ export function createProductionStoreController(
       restore: restoreRoute,
       fetcher: options.fetcher,
       signal: lifecycle.signal,
+      browserSessions: browser.supported,
       connectionActive: options.active,
       projects,
       threads,
       sources,
-      active: () =>
-        (options.active?.() ?? true) &&
-        authorizationReady(data, sessionState.token),
+      active: () => browser.activityReady(sessionState.token),
       refresh: (changes) => refresh(true, changes),
     },
     freshness,

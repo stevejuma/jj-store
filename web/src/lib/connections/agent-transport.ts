@@ -1,4 +1,8 @@
 import { ApiError } from "../api/client.js";
+import {
+  bearerCredential,
+  isBrowserSessionCredential,
+} from "../api/credentials.js";
 /** Execution alone has an authenticated API. Device management keeps its own transport. */
 export function authenticatedAgentFetch(
   fetcher: typeof fetch = fetch,
@@ -17,10 +21,15 @@ export function authenticatedAgentFetch(
     const credential = token();
     if (!credential) throw new ApiError("agent_execution_denied");
     const headers = new Headers(init?.headers);
-    headers.set("authorization", `Bearer ${credential}`);
+    const bearer = bearerCredential(credential);
+    if (bearer) headers.set("authorization", `Bearer ${bearer}`);
+    else headers.delete("authorization");
     return fetcher(input.replace("/v1/local/agents", "/v1/agents"), {
       ...init,
       headers,
+      credentials: isBrowserSessionCredential(credential)
+        ? "same-origin"
+        : init?.credentials,
     });
   };
 }

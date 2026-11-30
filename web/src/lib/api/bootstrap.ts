@@ -7,7 +7,7 @@ export async function bootstrap(
   signal?: AbortSignal,
 ): Promise<Bootstrap> {
   const response = await fetcher("/v1/bootstrap", {
-    credentials: "omit",
+    credentials: "same-origin",
     redirect: "error",
     cache: "no-store",
     signal: AbortSignal.any([

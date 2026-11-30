@@ -1,10 +1,9 @@
 # Configuration
 
 The server consumes strict **format 2 TOML**. `jj-store init --local` generates
-an installation-specific configuration and private identity files. Prefer that
-output to manually constructing installation state. `config example` instead
-shows the retained authenticated/external-provider schema; it is not the normal
-LocalTrusted bootstrap path.
+a LocalTrusted installation; `jj-store init --hosted` generates an authenticated
+reverse-proxy installation. Both create private identity and embedded RustFS
+state. Prefer their output to manually constructing installation state.
 
 ```sh
 jj-store config check --config /absolute/private/server.toml
@@ -16,6 +15,12 @@ runtime ownership, storage and credentials separately. Unknown keys and older
 formats are rejected. Relative paths resolve against the configuration file, not
 the shell's current directory. Secret values are never accepted in TOML; use the
 supported environment or OS-credential references.
+
+The published container defaults to `jj-store serve-hosted`. On an empty
+`/data/jj-store` it reads `JJ_STORE_PUBLIC_URL` and `JJ_STORE_OPERATOR_TOKEN`,
+writes only the operator verifier, and creates the same hosted configuration.
+Later starts reuse the persistent volume and no longer need the plaintext token
+for startup.
 
 ## Configuration locations in the app
 
@@ -30,8 +35,10 @@ move its persisted data or introduce a new configuration format.
 **Add server** above Help saves a device-local connection outside repositories.
 Selecting a server scopes its repositories, projects, agents and directory to
 that installation. Appearance remains device-owned. Public selection and
-destinations resume after restart; sign in again because credentials are
-memory-only. Unknown connections require explicit recovery.
+destinations resume after restart. A direct same-origin authenticated server
+restores its encrypted first-party browser session; proxied connections retain
+their separate memory-only bearer session and require sign-in again. Unknown
+connections require explicit recovery.
 
 The gateway's activity WebSocket uses the registered remote origin and retained
 installation identity. It never forwards the local browser's Origin or local
@@ -55,6 +62,7 @@ platform gates.
 | `bind`                               | Listener socket address; LocalTrusted requires literal loopback                            |
 | `public_url`                         | Advertised browser/API origin; must match the admitted listener context                    |
 | `insecure_loopback`                  | Explicitly permit plain HTTP for literal loopback                                          |
+| `reverse_proxy`                      | Authenticated HTTP listener behind an external TLS terminator; defaults to false           |
 | `custom_data_index_persistence`      | Persist disposable custom-data indexes; defaults to true and requires restart when changed |
 | `state_dir`                          | Private installation state outside checkouts                                               |
 | `operator_policy`                    | Private repository-creation policy path                                                    |
@@ -70,12 +78,23 @@ disables disk persistence. Missing or damaged index files rebuild from the same
 authorized source. Native repository formats and model capacity limits are
 unchanged.
 
+`reverse_proxy = true` is the only non-loopback plaintext server mode. It
+requires authenticated access, `insecure_loopback = false`, no `[tls]` block and
+an HTTPS `public_url`. The proxy must preserve the public `Host` and browser
+`Origin`, pass WebSocket upgrades and keep the application port private.
+jj-store ignores `Forwarded` and `X-Forwarded-*`; those headers never replace
+the configured public authority. Coolify/Traefik can therefore own certificate
+issuance and renewal while the image listens on ordinary HTTP.
+
 ## Access and storage
 
 `[access]` uses `mode = "local-trusted"` or `"authenticated"`. LocalTrusted
 names installation/catalog files, `rpc_socket` and `permission`. Authenticated
 access names installation/catalog files and uses repository-scoped credentials
-at request time. Changing a mode is not a supported implicit state migration.
+at request time. Browser login exchanges one validated credential for an opaque
+seven-day session under `state_dir/browser-sessions`; its key and encrypted
+records are owner-only private installation state, not repository objects.
+Changing a mode is not a supported implicit state migration.
 
 `[storage]` uses `mode = "embedded-rustfs"`, `"filesystem"`, or the retained
 `"external-s3"` schema. Managed RustFS names its runtime executable, persistent
@@ -113,6 +132,39 @@ permission = "admin"
 
 [storage]
 mode = "filesystem"
+```
+
+The following authenticated reverse-proxy example is also parser-tested. It is
+appropriate for a private container network where the proxy owns HTTPS and the
+application owns embedded RustFS on loopback.
+
+<!-- config-example:reverse-proxy -->
+
+```toml
+format = 2
+bind = "0.0.0.0:8080"
+public_url = "https://jj.ju.ma/"
+insecure_loopback = false
+reverse_proxy = true
+state_dir = "/DOCS_STATE"
+operator_policy = "/DOCS_STATE/operators.json"
+web_root = "/DOCS_WEB"
+
+[access]
+mode = "authenticated"
+installation = "/DOCS_STATE/installation.json"
+catalog = "/DOCS_STATE/repositories.json"
+
+[storage]
+mode = "embedded-rustfs"
+runtime_executable = "/usr/local/bin/jj-store-rustfs"
+volume = "/DOCS_STATE/rustfs/data"
+installation = "/DOCS_STATE/rustfs/installation.json"
+credentials = "/DOCS_STATE/rustfs/credentials.json"
+ownership = "/DOCS_STATE/rustfs/ownership.json"
+address = "127.0.0.1:9000"
+bucket = "jj-store"
+region = "us-east-1"
 ```
 
 ## Request limits and protection

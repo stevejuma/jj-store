@@ -1,4 +1,5 @@
 import { ApiError, decode, type Model } from "./client.js";
+import { bearerCredential, credentialMode } from "./credentials.js";
 export type ApplicationEvent = Model<"ApplicationFreshnessEvent">;
 export type FreshnessChange = Extract<
   ApplicationEvent,
@@ -137,11 +138,12 @@ export async function applicationEvents(
       "x-jj-store-protocol": "1",
       accept: "text/event-stream",
     };
-    if (token !== null) headers.authorization = `Bearer ${token}`;
+    const bearer = bearerCredential(token);
+    if (bearer !== null) headers.authorization = `Bearer ${bearer}`;
     if (after) headers["last-event-id"] = after;
     const response = await fetcher("/v1/events", {
       headers,
-      credentials: "omit",
+      credentials: credentialMode(token),
       redirect: "error",
       cache: "no-store",
       signal: combined,

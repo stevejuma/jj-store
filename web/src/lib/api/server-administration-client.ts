@@ -1,4 +1,5 @@
 import { ApiError, decode, pretty, responseBytes } from "./client.js";
+import { bearerCredential, credentialMode } from "./credentials.js";
 /** Operator and onboarding transport stays bound to its original connection. */
 export class ServerAdministrationClient {
   readonly lifetime = new AbortController();
@@ -10,6 +11,7 @@ export class ServerAdministrationClient {
   ) {}
   async request<T>(path: string, body?: unknown): Promise<T> {
     const credential = this.token();
+    const bearer = bearerCredential(credential);
     if (
       this.lifetime.signal.aborted ||
       !this.available() ||
@@ -19,12 +21,12 @@ export class ServerAdministrationClient {
     const response = await this.fetcher(`/v1/${path}`, {
       method: body === undefined ? "GET" : "POST",
       headers: {
-        ...(credential ? { authorization: `Bearer ${credential}` } : {}),
+        ...(bearer ? { authorization: `Bearer ${bearer}` } : {}),
         "x-jj-store-protocol": "1",
         ...(body === undefined ? {} : { "content-type": "application/json" }),
       },
       body: body === undefined ? undefined : pretty(body),
-      credentials: "omit",
+      credentials: credentialMode(credential),
       redirect: "error",
       cache: "no-store",
       signal: AbortSignal.any([

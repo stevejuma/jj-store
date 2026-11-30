@@ -63,9 +63,10 @@
           local installation. The catalog is discovery metadata; repository
           authority is verified when opened.
         {:else if repositories.length > 0}Repositories currently authorized by
-          the token held in this browser session.
-        {:else}Enter one manual token to discover every repository it currently
-          authorizes. The credential stays in this browser session only.
+          this secure browser session.
+        {:else}Enter one access token to start a secure browser session and
+          discover every repository it currently authorizes. The token is
+          exchanged once and is not stored by this page.
         {/if}
       </Card.Description>
     </Card.Header>

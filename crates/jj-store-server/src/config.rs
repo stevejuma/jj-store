@@ -274,7 +274,19 @@ impl Config {
                 "format, resource budgets or protection rules",
             ));
         }
-        if self.tls.is_none() && !(self.insecure_loopback && self.bind.ip().is_loopback()) {
+        if self.reverse_proxy
+            && (self.tls.is_some()
+                || self.insecure_loopback
+                || !matches!(self.access, Access::Authenticated { .. }))
+        {
+            return Err(Error::Config(
+                "reverse proxy requires authenticated HTTP behind external TLS",
+            ));
+        }
+        if self.tls.is_none()
+            && !self.reverse_proxy
+            && !(self.insecure_loopback && self.bind.ip().is_loopback())
+        {
             return Err(Error::Config(
                 "TLS required except explicitly enabled loopback",
             ));
@@ -356,8 +368,9 @@ fn validate_public_url(config: &Config) -> Result<()> {
         || url.query().is_some()
         || url.fragment().is_some()
         || url.path() != "/"
-        || (config.tls.is_some() && url.scheme() != "https")
+        || ((config.tls.is_some() || config.reverse_proxy) && url.scheme() != "https")
         || (config.tls.is_none()
+            && !config.reverse_proxy
             && !(url.scheme() == "http" && loopback && config.insecure_loopback))
     {
         return Err(Error::Config("public URL transport or authority"));

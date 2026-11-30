@@ -24,6 +24,8 @@ pub struct Config {
     pub public_url: String,
     #[serde(default)]
     pub insecure_loopback: bool,
+    #[serde(default)]
+    pub reverse_proxy: bool,
     pub state_dir: PathBuf,
     pub operator_policy: PathBuf,
     pub tls: Option<Tls>,

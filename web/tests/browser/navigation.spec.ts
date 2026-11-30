@@ -61,15 +61,10 @@ test("hash route restores snapshot and file through controls reload and browser 
   ).toBeVisible();
 
   await page.reload();
-  await expect(page.getByLabel("Access token", { exact: true })).toHaveValue(
-    "",
-  );
-  expect(new URL(page.url()).hash).toBe(deepHash);
-  await page.getByLabel("Access token", { exact: true }).fill(token);
-  await page.getByRole("button", { name: "Continue" }).click();
   await expect(
     page.getByRole("region", { name: "Source preview for bin" }),
   ).toContainText("window.sourceExecuted=true");
+  await expect(page.getByLabel("Access token", { exact: true })).toHaveCount(0);
   expect(new URL(page.url()).hash).toBe(deepHash);
 });
 

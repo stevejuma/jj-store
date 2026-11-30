@@ -277,6 +277,7 @@ export async function api(
 ) {
   const requests: string[] = [];
   let edited = false;
+  let browserSession = false;
   let editCommand: any = null;
   let agentSettings = {
     revision: 0,
@@ -308,6 +309,31 @@ export async function api(
     }
     await route.fulfill({ json: agentSettings });
   });
+  await page.route("**/v1/session", async (route) => {
+    const request = route.request();
+    const headers = request.headers();
+    expect(headers["x-jj-store-protocol"]).toBe("1");
+    expect(headers["authorization"]).toBeUndefined();
+    if (request.method() === "POST") {
+      expect(request.postDataJSON()).toEqual({ token });
+      browserSession = true;
+    } else expect(request.method()).toBe("GET");
+    await route.fulfill({
+      status: browserSession ? 200 : 401,
+      json: browserSession
+        ? { version: 1, authenticated: true }
+        : { version: 1, code: "session_required" },
+    });
+  });
+  await page.route("**/v1/session/logout", async (route) => {
+    const request = route.request();
+    const headers = request.headers();
+    expect(request.method()).toBe("POST");
+    expect(headers["x-jj-store-protocol"]).toBe("1");
+    expect(headers["authorization"]).toBeUndefined();
+    browserSession = false;
+    await route.fulfill({ json: { version: 1, authenticated: false } });
+  });
   await page.route("**/v1/bootstrap", async (route) => {
     const request = route.request();
     expect(request.headers()["x-jj-store-protocol"]).toBe("1");
@@ -328,7 +354,7 @@ export async function api(
     expect(headers["x-jj-store-protocol"]).toBe("1");
     if (options.access === "local_trusted")
       expect(headers["authorization"]).toBeUndefined();
-    else expect(headers["authorization"]).toBe(`Bearer ${token}`);
+    else expect(headers["authorization"]).toBeUndefined();
     await route.fulfill({
       json: {
         version: 1,
@@ -348,7 +374,7 @@ export async function api(
     expect(request.headers()["x-jj-store-protocol"]).toBe("1");
     if (options.access === "local_trusted")
       expect(request.headers()["authorization"]).toBeUndefined();
-    else expect(request.headers()["authorization"]).toBe(`Bearer ${token}`);
+    else expect(request.headers()["authorization"]).toBeUndefined();
     if (path === "events") {
       const ready = sample("events");
       if (edited) {

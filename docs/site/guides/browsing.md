@@ -13,6 +13,16 @@ notification and retry behavior.
 The browser tab displays the app's blue-jay and gear logo. Its favicon is
 bundled locally and loads without contacting another website.
 
+## Sign in to a hosted server
+
+Enter a repository bearer credential once in the hosted sign-in view. A direct
+same-origin server exchanges it for an opaque Secure, HttpOnly browser session;
+the application does not save the bearer token. Reload restores the authorized
+repository directory through that session. Use **Sign out** in the profile menu
+to revoke it. An expired or revoked session returns to sign-in instead of
+leaving repository pages loading. Connections added through another local
+installation retain their separate connection-session behavior.
+
 ## Navigate application views
 
 Search expands inside its navigation row while the other header controls stay in

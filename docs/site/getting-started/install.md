@@ -14,6 +14,10 @@ Desktop packaging has additional qualification limits; see
 [capabilities](../reference/capabilities.md). Do not assume a development app
 bundle is a qualified distributable release for every platform.
 
+The published Linux image contains the paired server, browser/Help bundle and
+embedded RustFS helper for amd64 and arm64. Use the
+[Coolify hosted guide](hosted.md) for the first-party reverse-proxy profile.
+
 ## Build explicit development executables
 
 From the source checkout, install the pinned Rust toolchain and pnpm version

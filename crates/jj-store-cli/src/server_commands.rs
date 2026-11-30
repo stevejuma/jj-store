@@ -11,7 +11,7 @@ use jj_store_jj::operation_stores::AuthorityResult;
 use jj_store_model::{PrincipalId, RepositoryId, TokenId};
 use jj_store_server::{config::Config, policy::PolicyFile, process};
 use serde_json::json;
-use std::{io::Write as _, path::PathBuf};
+use std::{io::Write as _, net::SocketAddr, path::PathBuf};
 
 #[derive(Debug, Parser)]
 #[command(version=env!("CARGO_PKG_VERSION"),name="jj-store",disable_help_subcommand=true,about="Serve persistent local native JJ repositories",long_about=include_str!("../help/server.md"))]
@@ -35,15 +35,48 @@ pub enum ServerCommand {
     Stack(crate::stack_commands::StackArgs),
     /// Create a new private local installation with managed RustFS storage
     Init {
-        #[arg(long, required = true)]
+        /// Create the LocalTrusted device profile
+        #[arg(long, conflicts_with = "hosted")]
         local: bool,
+        /// Create an authenticated installation for external HTTPS termination
+        #[arg(long, conflicts_with = "local")]
+        hosted: bool,
+        /// New private installation directory
         #[arg(long)]
         state_dir: PathBuf,
+        /// Exact paired embedded RustFS executable
         #[arg(long)]
         rustfs_executable: Option<PathBuf>,
         /// Native embedded storage (default), or existing Git-backed JJ folders only
         #[arg(long, value_parser = ["native", "filesystem"], default_value = "native")]
         storage: String,
+        /// Public HTTPS origin for an authenticated hosted installation
+        #[arg(long, requires = "hosted")]
+        public_url: Option<String>,
+        /// Private application listener behind the reverse proxy
+        #[arg(long, default_value = "0.0.0.0:8080")]
+        bind: SocketAddr,
+        /// Built browser bundle served by a hosted installation
+        #[arg(long, requires = "hosted")]
+        web_root: Option<PathBuf>,
+    },
+    /// Initialize when empty, then serve the first-party hosted container profile
+    ServeHosted {
+        /// Persistent private installation directory
+        #[arg(long, default_value = "/data/jj-store")]
+        state_dir: PathBuf,
+        /// Defaults to JJ_STORE_PUBLIC_URL and is required for first initialization
+        #[arg(long)]
+        public_url: Option<String>,
+        /// Private application listener behind the reverse proxy
+        #[arg(long, default_value = "0.0.0.0:8080")]
+        bind: SocketAddr,
+        /// Exact paired embedded RustFS executable; defaults to the sibling binary
+        #[arg(long)]
+        rustfs_executable: Option<PathBuf>,
+        /// Built browser and Help bundle
+        #[arg(long, default_value = "/usr/share/jj-store/web")]
+        web_root: PathBuf,
     },
     /// List, grant, revoke and recover repository token requests
     #[command(long_about=include_str!("../help/tokens.md"))]
@@ -215,6 +248,10 @@ pub fn main() -> u8 {
     let cli = match parsed {
         Ok(cli) => cli,
         Err(error) => {
+            if error.kind() == clap::error::ErrorKind::DisplayVersion {
+                let _ = error.print();
+                return 0;
+            }
             if error.kind() == clap::error::ErrorKind::DisplayHelp {
                 let probe: Vec<_> = args
                     .iter()
@@ -339,12 +376,45 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
         ServerCommand::Stack(args) => crate::stack_commands::run(ui, format, no_pager, args).await,
         ServerCommand::Init {
             local,
+            hosted,
             state_dir,
             rustfs_executable,
             storage,
+            public_url,
+            bind,
+            web_root,
         } => {
-            if !local {
-                return Err("only explicit --local initialization is supported".into());
+            if local == hosted {
+                return Err("select exactly one of --local or --hosted".into());
+            }
+            if hosted {
+                if storage != "native" {
+                    return Err("hosted installations require embedded RustFS storage".into());
+                }
+                let token = credentials::operator_environment()?
+                    .ok_or("JJ_STORE_OPERATOR_TOKEN is required for first hosted initialization")?;
+                let initialized = jj_store_server::installation::initialize_hosted(
+                    &state_dir,
+                    &embedded_runtime(rustfs_executable)?,
+                    public_url
+                        .as_deref()
+                        .ok_or("--public-url is required with --hosted")?,
+                    bind,
+                    web_root,
+                    &token,
+                )?;
+                let text = format!(
+                    "Hosted installation created at {}\nConfiguration: {}\nStorage: embedded RustFS\nTLS: external reverse proxy\n",
+                    initialized.state_dir.display(),
+                    initialized.config.display()
+                );
+                return emit(
+                    ui,
+                    format,
+                    no_pager,
+                    serde_json::to_value(initialized)?,
+                    &text,
+                );
             }
             let initialized = if storage == "filesystem" {
                 if rustfs_executable.is_some() {
@@ -367,6 +437,22 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
                 serde_json::to_value(initialized)?,
                 &text,
             )
+        }
+        ServerCommand::ServeHosted {
+            state_dir,
+            public_url,
+            bind,
+            rustfs_executable,
+            web_root,
+        } => {
+            let config = ensure_hosted_installation(
+                &state_dir,
+                public_url,
+                bind,
+                rustfs_executable,
+                web_root,
+            )?;
+            serve(ui, &config, format, false).await
         }
         ServerCommand::Run {
             config,
@@ -622,6 +708,65 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
             }
         }
     }
+}
+
+fn ensure_hosted_installation(
+    state_dir: &std::path::Path,
+    public_url: Option<String>,
+    bind: SocketAddr,
+    rustfs_executable: Option<PathBuf>,
+    web_root: PathBuf,
+) -> AuthorityResult<PathBuf> {
+    let configured_public_url = match public_url {
+        Some(value) => Some(value),
+        None => match std::env::var("JJ_STORE_PUBLIC_URL") {
+            Ok(value) => Some(value),
+            Err(std::env::VarError::NotPresent) => None,
+            Err(std::env::VarError::NotUnicode(_)) => {
+                return Err("JJ_STORE_PUBLIC_URL must be valid UTF-8".into());
+            }
+        },
+    };
+    let config_path = state_dir.join(jj_store_server::installation::CONFIG_FILE);
+    if config_path.is_file() {
+        let config = Config::load(&config_path)?;
+        if !config.reverse_proxy
+            || config.tls.is_some()
+            || !matches!(
+                &config.access,
+                jj_store_server::config::Access::Authenticated { .. }
+            )
+            || !matches!(
+                &config.storage,
+                jj_store_server::config::Storage::EmbeddedRustfs { .. }
+            )
+            || config.bind != bind
+            || config.web_root.as_ref() != Some(&web_root)
+            || configured_public_url
+                .as_ref()
+                .is_some_and(|expected| expected != &config.public_url)
+        {
+            return Err("existing state does not match the hosted container profile".into());
+        }
+        return Ok(config_path);
+    }
+    if state_dir.exists() {
+        return Err("hosted state exists without a complete server configuration".into());
+    }
+    let public_url = configured_public_url
+        .filter(|value| !value.is_empty())
+        .ok_or("JJ_STORE_PUBLIC_URL or --public-url is required for first hosted initialization")?;
+    let operator = credentials::operator_environment()?
+        .ok_or("JJ_STORE_OPERATOR_TOKEN is required for first hosted initialization")?;
+    jj_store_server::installation::initialize_hosted(
+        state_dir,
+        &embedded_runtime(rustfs_executable)?,
+        &public_url,
+        bind,
+        Some(web_root),
+        &operator,
+    )?;
+    Ok(config_path)
 }
 
 fn embedded_runtime(explicit: Option<PathBuf>) -> AuthorityResult<PathBuf> {

@@ -18,8 +18,14 @@ native client operations use the custom `jj store` command family.
 An optional `web_root` configuration field serves a prebuilt browser bundle from
 the same origin. It is resolved relative to the configuration file. See
 [Repository browser](../guides/browsing.md) for build and acceptance instructions.
-Startup rejects missing, oversized or unsafe listed assets. Authenticated shared
-serving and external object storage are deferred beyond the local release.
+Startup rejects missing, oversized or unsafe listed assets.
+
+The first-party container runs `jj-store serve-hosted`. On an empty persistent
+volume it uses `JJ_STORE_PUBLIC_URL` and `JJ_STORE_OPERATOR_TOKEN` to atomically
+create an authenticated reverse-proxy profile with installation-owned embedded
+RustFS. Later starts reuse the generated configuration without requiring the
+plaintext operator token. The container listens on HTTP port 8080; the external
+proxy owns HTTPS, preserves Host/Origin and forwards WebSocket upgrades.
 
 Local stack workspaces also run directly through `jj-store stack`, without a
 server or registration. Start with
@@ -1409,15 +1415,39 @@ Usage: jj-store stack redo [OPTIONS]
 Create a new private local installation with managed RustFS storage
 
 ```text
-Usage: jj-store init [OPTIONS] --local --state-dir <STATE_DIR>
+Usage: jj-store init [OPTIONS] --state-dir <STATE_DIR>
 ```
 
 | Argument or option | Meaning | Default / values |
 | --- | --- | --- |
-| `--local <LOCAL>` | Initialize the supported private LocalTrusted installation and managed embedded storage configuration. Required. | Default: false; Values: true, false |
-| `--state-dir <STATE_DIR>` | Private installation or local service state directory. Production control state must remain outside checkouts. Required. |  |
-| `--rustfs-executable <RUSTFS_EXECUTABLE>` | Explicit path to the paired embedded RustFS runtime executable. |  |
+| `--local <LOCAL>` | Create the LocalTrusted device profile | Default: false; Values: true, false |
+| `--hosted <HOSTED>` | Create an authenticated installation for external HTTPS termination | Default: false; Values: true, false |
+| `--state-dir <STATE_DIR>` | New private installation directory Required. |  |
+| `--rustfs-executable <RUSTFS_EXECUTABLE>` | Exact paired embedded RustFS executable |  |
 | `--storage <STORAGE>` | Native embedded storage (default), or existing Git-backed JJ folders only | Default: native; Values: native, filesystem |
+| `--public-url <PUBLIC_URL>` | Public HTTPS origin for an authenticated hosted installation |  |
+| `--bind <BIND>` | Private application listener behind the reverse proxy | Default: 0.0.0.0:8080 |
+| `--web-root <WEB_ROOT>` | Built browser bundle served by a hosted installation |  |
+| `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
+| `--no-pager <NO_PAGER>` | Write output directly instead of invoking the configured pager. Inherited by subcommands. | Default: false; Values: true, false |
+| `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |
+| `-h, --help` | Print help |  |
+
+## jj-store serve-hosted
+
+Initialize when empty, then serve the first-party hosted container profile
+
+```text
+Usage: jj-store serve-hosted [OPTIONS]
+```
+
+| Argument or option | Meaning | Default / values |
+| --- | --- | --- |
+| `--state-dir <STATE_DIR>` | Persistent private installation directory | Default: /data/jj-store |
+| `--public-url <PUBLIC_URL>` | Defaults to JJ_STORE_PUBLIC_URL and is required for first initialization |  |
+| `--bind <BIND>` | Private application listener behind the reverse proxy | Default: 0.0.0.0:8080 |
+| `--rustfs-executable <RUSTFS_EXECUTABLE>` | Exact paired embedded RustFS executable; defaults to the sibling binary |  |
+| `--web-root <WEB_ROOT>` | Built browser and Help bundle | Default: /usr/share/jj-store/web |
 | `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
 | `--no-pager <NO_PAGER>` | Write output directly instead of invoking the configured pager. Inherited by subcommands. | Default: false; Values: true, false |
 | `--color <COLOR>` | Control terminal color rendering independently of the output data format. Inherited by subcommands. | Default: auto; Values: auto, always, never |
@@ -2004,16 +2034,13 @@ Usage: jj-store run [OPTIONS] --config <CONFIG>
 
 ### Server configuration
 
-Use `init --local --state-dir PATH` to generate the supported strict format-2
-configuration, and `config check --config PATH/server.toml` to validate it.
-Older formats are rejected; this unreleased application has no compatibility or
-migration command. Paths are relative to the configuration file. Keep state
-outside Git/JJ checkouts. Unknown keys and invalid budgets fail.
-`config example` documents authenticated access with external S3 authority.
-Initialize its private installation identity and empty repository catalog with
-`jj-store registry init --state-dir PATH`, then reference those two files from
-`[access]`. External-provider release qualification remains deferred; this is
-not the LocalTrusted application setup path.
+Use `init --local --state-dir PATH` for LocalTrusted or
+`init --hosted --state-dir PATH --public-url https://HOST/` for authenticated
+reverse-proxy serving. Both generate strict format-2 configuration and private
+embedded RustFS state. `config check --config PATH/server.toml` validates
+without starting storage. Older formats are rejected; paths are relative to the
+configuration file. Keep state outside Git/JJ checkouts. Unknown keys and
+invalid budgets fail.
 
 Format 2 tags `[access]` and `[storage]`, and accepts repeated `[[backup]]`
 targets. Run `init --local --state-dir PATH` for the supported application
@@ -2024,15 +2051,20 @@ persistent volume, and backups disabled.
 Format 2 names environment or OS-credential references explicitly. Secret values
 are never accepted in TOML. A new managed installation creates its bucket once,
 publishes and verifies the installation sentinel, then requires both on every
-restart. Manual-token authenticated repository discovery is implemented. Shared
-deployment release qualification, external S3 provider qualification, backup
-targets and restore remain future work.
+restart. Manual-token authenticated repository discovery is implemented. The
+hosted initializer requires `JJ_STORE_OPERATOR_TOKEN` once and stores only its
+verifier. `serve-hosted` reads `JJ_STORE_PUBLIC_URL`, initializes an empty
+`/data/jj-store` installation, then reuses it across later starts. External S3
+provider qualification, backup targets and restore remain separate work.
 
-Shared listeners require TLS certificate and private-key paths. Plain HTTP is
-allowed only for an explicitly enabled literal loopback listener and endpoint.
-The default request limits are eight concurrent requests, 30 seconds and 32 MiB
-per native blob. Configure one serving instance per storage namespace; the local
-state lock does not provide distributed fencing.
+Shared listeners use either application TLS certificate/private-key paths or
+explicit authenticated reverse-proxy mode. In proxy mode the public URL remains
+HTTPS while the private application listener uses HTTP and ignores forwarding
+headers as authority. Plain HTTP otherwise remains restricted to explicitly
+enabled literal loopback. The default request limits are eight concurrent
+requests, 30 seconds and 32 MiB per native blob. Configure one serving instance
+per storage namespace; the local state lock does not provide distributed
+fencing.
 
 ### Authenticated remote agents
 

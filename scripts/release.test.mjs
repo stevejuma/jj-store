@@ -86,6 +86,23 @@ test("main images use bounded source and architecture tags", () => {
   assert.throws(() => sourceImageTag("0123456"), /invalid/);
   assert.throws(() => sourceArchitectureTag(source, "ppc64"), /unsupported/);
 });
+test("container images retain the paired embedded RustFS runtime", () => {
+  const dockerfile = readFileSync("Dockerfile", "utf8");
+  assert.match(
+    dockerfile,
+    /COPY --from=qualified-payload \/payload\/jj-store-rustfs \/usr\/local\/bin\/jj-store-rustfs/,
+  );
+  assert.match(dockerfile, /EXPOSE 8080/);
+  assert.match(dockerfile, /CMD \["serve-hosted"\]/);
+  for (const path of [
+    ".github/workflows/publish-main-image.yml",
+    ".github/workflows/publish-release.yml",
+  ])
+    assert.match(
+      readFileSync(path, "utf8"),
+      /cp .*jj-store-rustfs \.release\/image\/jj-store-rustfs/,
+    );
+});
 test("all public package versions have an acyclic coordinated graph", () => {
   const data = metadata();
   const graph = JSON.parse(

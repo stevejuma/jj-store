@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed capture-control and import journal guard release with inherited descriptors. Lifecycle guidance now states completed-operation lock release and exact unknown-outcome retry; TOML fields, environment names, reload, authority and credential rules remain unchanged.",
-      "fingerprint": "f0de42f796817d855e5035d460eac1a048898e2a28bb0dc0326fcb565098d28e"
+      "reason": "Reviewed hosted installation, persistent embedded RustFS state, public-origin initialization, and reverse-proxy TLS ownership across the configuration, environment, installation, lifecycle, and hosted deployment pages.",
+      "fingerprint": "488b73be7038fa90564bf0b9e7968d3ee0e675ba4b853cc6fcbb80c53a15a1bc"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Git cache accounting tolerates lockfiles and directories renamed during a fetch. Commands, limits and operator recovery guidance are unchanged.",
-      "fingerprint": "36c947f969930b32f3672ced600e1bd12094d17a9e773a0f94312e578fd196e8"
+      "reason": "Reviewed current main CLI release surfaces together with standalone --version, hosted init and serve-hosted; generated CLI pages are current and existing client commands retain their contracts.",
+      "fingerprint": "a98b8f69d393b3e19cfcb5f22f89d27ba67778243c748f0cf9f4eeb2b99c273a"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed hmac 0.13 KeyInit imports for HTTP cursor signatures. Admission, wire format, and route contracts are unchanged, so the transport and security pages stay accurate.",
-      "fingerprint": "6d581d7f2bf41d62afc7c35b48d99374cb55a287bddc96baa8f45faa810c5f06"
+      "reason": "Reviewed preserved Host/Origin admission and forwarding-header non-authority behind reverse proxies.",
+      "fingerprint": "4fd6d250b333af643ce8308783eba4bf078478ec95c6eeecd8020a6769f3c51d"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Story locator now matches the existing visible MiB unit; application behavior and documentation are unchanged.",
-      "fingerprint": "f604f20f06423e8fcb993a3fea75e8afd653407a6aaaf0ddd2b466ad7f3d0a2f"
+      "reason": "Reviewed the hosted browser-session lifecycle extraction after rebasing onto current main; the existing application documentation remains accurate.",
+      "fingerprint": "443ad62a9439bae1c2d8c94736b156a48cb10c75a71c687848d4192f3d7c7480"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated the locked OpenAPI artifact after property ordering changed. Parsed documents are structurally identical across all 204 paths; authorization, wire DTOs and the transport reference remain unchanged.",
-      "fingerprint": "78d2eabb59dd3a0c931579fd9beb88a263bcf85f3a3c53cbf986f212939440fd"
+      "reason": "Regenerated hosted CLI and configuration references after adding the container entry points while preserving existing client commands.",
+      "fingerprint": "cc48dfb0e0c838aabff5b9b1687b0414041c5cc7c3df954621ae84081206fb35"
     }
   },
   {

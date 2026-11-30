@@ -8,6 +8,7 @@ an already-running service.
 | -------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `JJ_STORE_TOKEN`                 | Custom CLI bearer credential override; takes precedence over the selected OS credential account |
 | `JJ_STORE_OPERATOR_TOKEN`        | Separate repository-creation operator credential                                                |
+| `JJ_STORE_PUBLIC_URL`            | HTTPS public origin used only when `serve-hosted` initializes or verifies its container profile |
 | `JJ_STORE_PAGER`                 | Custom text pager command; empty or `cat` disables it                                           |
 | `JJ_STORE_SEARCH_TOKEN_…`        | Names referenced by authenticated search entries; values are per-repository read credentials    |
 | `JJ_STORE_REPLICATION_TOKEN_…`   | Names referenced by replication entries; values authorize the configured upstream repository    |
@@ -22,8 +23,10 @@ an already-running service.
 Inject credentials from the appropriate private secret facility into the process
 that needs them. Put the variable's name in configuration, not its value. Do not
 place secrets in command arguments, repository files, URLs, copied logs or
-browser storage. Browser tokens remain in memory. Logging out does not remove an
-inherited environment override from your shell.
+browser storage. A same-origin authenticated browser holds the manual bearer
+credential only long enough to exchange it for a Secure, HttpOnly session and
+persists only a non-credential sentinel. Logging out revokes that server-side
+session; it does not remove an inherited environment override from your shell.
 
 The external-storage schema additionally accepts environment references for
 access key, secret key and optional session token. Those belong to server-side

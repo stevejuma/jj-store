@@ -1,5 +1,6 @@
 //! Foreground server composition, with no command parser or upstream JJ imports.
 #![forbid(unsafe_code)]
+mod browser_sessions;
 #[cfg(all(test, unix))]
 extern crate self as jj_store_server;
 pub mod agent_administration;

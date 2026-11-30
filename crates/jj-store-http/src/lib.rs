@@ -6,6 +6,8 @@ mod agent_execution;
 mod application_events;
 pub mod assets;
 mod body;
+mod browser_session;
+pub use browser_session::Sessions as BrowserSessions;
 mod capture_management;
 mod collab;
 mod collaboration;
@@ -135,6 +137,7 @@ pub struct Config {
     pub storage_ready: bool,
     pub native_authority: bool,
     pub backups: Vec<BackupStatus>,
+    pub browser_sessions: Option<Arc<dyn BrowserSessions>>,
     pub concurrency: usize,
     pub event_concurrency: usize,
     pub event_lifetime: Duration,
@@ -178,6 +181,7 @@ impl Default for Config {
             storage_ready: true,
             native_authority: true,
             backups: Vec::new(),
+            browser_sessions: None,
             concurrency: 8,
             event_concurrency: 16,
             event_lifetime: Duration::from_secs(300),
@@ -476,6 +480,7 @@ impl HttpApi {
             "/v1",
             routes::router()
                 .merge(application_events::router())
+                .merge(browser_session::router())
                 .merge(local_browser::router())
                 .merge(capture_management::router())
                 .merge(agent_execution::router())
@@ -530,9 +535,12 @@ async fn admit(
             )
         });
     for (name, value) in request.headers_mut().iter_mut() {
-        if name == header::AUTHORIZATION {
+        if name == header::AUTHORIZATION || name == header::COOKIE {
             value.set_sensitive(true);
         }
+    }
+    if let Err(error) = browser_session::authenticate(&state, &mut request, websocket).await {
+        return installation_response(&state, error.into_response());
     }
     let checked = {
         let check = || -> Result<()> {

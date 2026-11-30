@@ -5912,6 +5912,7 @@ dependencies = [
  "percent-encoding",
  "pulldown-cmark",
  "reqwest 0.12.28",
+ "ring",
  "rustix",
  "security-framework 3.7.0",
  "serde",

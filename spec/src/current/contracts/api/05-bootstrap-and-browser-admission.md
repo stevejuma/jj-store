@@ -15,9 +15,14 @@ cross-origin browser requests, cross-site Fetch Metadata and method overrides,
 and accepts only endpoint-specific JSON or binary request media types. SSE uses
 the same authority, origin, protocol and access checks. LocalTrusted rejects a
 Bearer header and binds the installation HTTP principal. Authenticated discovery
-and repository requests require the same manual bearer credential; browser
-credentials remain memory-only. OpenAPI declares deployment-dependent access
-rather than promising an unauthenticated public listener.
+and repository requests accept either the same manual bearer credential or the
+opaque browser session derived from it. `POST /v1/session` proves discovery,
+rotates an existing session and sets only a Secure, HttpOnly, SameSite=Strict
+cookie; `GET /v1/session` restores authenticated browser state after reload and
+`POST /v1/session/logout` revokes and expires it. Browser storage retains only a
+non-credential sentinel, WebSocket hello frames omit the token, and simultaneous
+Bearer and cookie authentication fails closed. OpenAPI declares both schemes
+without promising an unauthenticated public listener.
 
 Review thread summaries include optional root-pinned presentation with creation
 actor/time, last accepted event time and a nullable current-comment excerpt.

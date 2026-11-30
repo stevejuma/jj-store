@@ -352,10 +352,12 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
         "/v1/agents/events",
         "/v1/agents/feedback",
         "/v1/agents/stream",
+        "/v1/session",
+        "/v1/session/logout",
     ] {
         assert!(paths.contains_key(path), "missing integrated route: {path}");
     }
-    assert_eq!(paths.len(), 204);
+    assert_eq!(paths.len(), 206);
     assert_eq!(
         paths
             .keys()
@@ -368,7 +370,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             .keys()
             .filter(|name| !name.starts_with("/v1/local/"))
             .count(),
-        114
+        116
     );
     let mut ids = std::collections::BTreeSet::new();
     for (name, path) in paths {
@@ -377,6 +379,19 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             if name == "/v1/bootstrap" {
                 assert_eq!(operation["parameters"], json!([]));
                 assert_eq!(operation["security"], json!([{}]));
+            } else if name == "/v1/session" {
+                assert_eq!(operation["parameters"], json!([]));
+                assert_eq!(
+                    operation["security"],
+                    if method == "post" {
+                        json!([{}, {"browserSession":[]}])
+                    } else {
+                        json!([{"browserSession":[]}])
+                    }
+                );
+            } else if name == "/v1/session/logout" {
+                assert_eq!(operation["parameters"], json!([]));
+                assert_eq!(operation["security"], json!([{"browserSession":[]}]))
             } else if name == "/v1/events/ws" {
                 assert_eq!(method, "get");
                 assert_eq!(operation["security"], json!([{}]));
@@ -455,6 +470,15 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             }
         }
     }
+    assert_eq!(
+        doc["components"]["securitySchemes"]["browserSession"],
+        json!({
+            "type": "apiKey",
+            "in": "cookie",
+            "name": "__Host-jj-store-session",
+            "description": "Opaque Secure, HttpOnly, SameSite=Strict first-party session. Server-side state resolves to repository credentials and expires after seven days."
+        })
+    );
     let activity = &paths["/v1/agents/stream"]["get"];
     assert_eq!(activity["parameters"][1]["name"], "after");
     assert_eq!(activity["parameters"][1]["schema"]["type"], "integer");

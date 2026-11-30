@@ -40,3 +40,4 @@ Read the owning topic and requirement before implementation.
 - [Planned thread file storage boundary](30-thread-files-plan.md)
 - [CI execution and scheduled validation](31-ci-execution.md)
 - [Version PR authentication](32-version-pr-authentication.md)
+- [Hosted RustFS image](33-hosted-rustfs-image.md)

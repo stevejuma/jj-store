@@ -160,18 +160,16 @@ test("failed Help shows the response error in an app toast and recovers through 
   );
   await page.goto("/");
   await page.getByRole("button", { name: "Help", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText(
-    "Documentation service unavailable",
-  );
   const toast = page
     .getByRole("region", { name: "Notifications" })
-    .getByRole("alert");
+    .getByRole("alert")
+    .filter({ hasText: "Help could not be loaded" });
+  await expect(toast).toContainText("Documentation service unavailable");
   await expect(toast).toBeVisible();
   await expect(toast.getByRole("button", { name: "Retry" })).toBeVisible();
   await expect(page.locator('dialog > [role="alert"]')).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
   await page.unroute("**/help/**");
-  await page.getByRole("button", { name: "Retry" }).click();
+  await toast.getByRole("button", { name: "Retry" }).click();
   await expect(
     page.frameLocator("iframe").locator(".md-content h1"),
   ).toContainText("jj-store");
@@ -330,7 +328,8 @@ test("Help page loads keep chrome available and report failed navigation through
   release();
   const toast = page
     .getByRole("region", { name: "Notifications" })
-    .getByRole("alert");
+    .getByRole("alert")
+    .filter({ hasText: "Help could not be loaded" });
   await expect(toast).toContainText("Page temporarily unavailable");
   await expect(help.locator(".md-content h1")).toContainText("jj-store");
   await page.unroute("**/help/guides/browsing/");

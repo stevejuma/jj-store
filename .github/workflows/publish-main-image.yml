@@ -88,7 +88,9 @@ jobs:
           build-tools: "false"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
-          workspaces: . -> target
+          workspaces: |
+            . -> target
+            runtime/embedded-rustfs -> target
           key: main-image-${{ matrix.arch }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -96,10 +98,15 @@ jobs:
           path: web/dist
       - run:
           pnpm dev:cargo -- build -p jj-store --bin jj-store --release --locked
+      - run:
+          pnpm dev:cargo -- build --manifest-path
+          runtime/embedded-rustfs/Cargo.toml --release --locked
       - name: Prepare source-bound payload
         run: |
-          mkdir -p .release/image/licenses
+          mkdir -p .release/image/licenses .release/image/data
+          touch .release/image/data/.keep
           cp target/release/jj-store .release/image/jj-store
+          cp runtime/embedded-rustfs/target/release/jj-store-rustfs .release/image/jj-store-rustfs
           cp -R web/dist .release/image/web
           cp -R docs/licenses/. .release/image/licenses/
           cp LICENSE.md .release/image/LICENSE.md

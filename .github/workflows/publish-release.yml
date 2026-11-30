@@ -159,9 +159,11 @@ jobs:
       - name: Prepare exact qualified payload
         run: |
           (cd dist && sha256sum --check ./*.sha256)
-          mkdir -p .release/extracted .release/image
+          mkdir -p .release/extracted .release/image/data
+          touch .release/image/data/.keep
           tar -xzf dist/*.tar.gz -C .release/extracted
           cp .release/extracted/*/bin/jj-store .release/image/jj-store
+          cp .release/extracted/*/bin/jj-store-rustfs .release/image/jj-store-rustfs
           cp -R .release/extracted/*/web .release/image/web
           cp -R .release/extracted/*/licenses .release/image/licenses
           cp LICENSE.md .release/image/LICENSE.md
