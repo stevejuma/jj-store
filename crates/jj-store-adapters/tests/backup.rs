@@ -285,7 +285,7 @@ async fn verified_backup_preserves_all_heads_and_restores_manifest_last() {
 
 #[tokio::test]
 async fn restore_rejects_changed_object_version_before_manifest_publication() {
-    let (source, nodes, snapshot) = fixture().await;
+    let (source, nodes, _) = fixture().await;
     let backup: Arc<dyn ObjectStore> = Arc::new(MemoryStore::default());
     let (target, outcome) = publish(&source, nodes, backup.clone()).await;
     let certificate = backup

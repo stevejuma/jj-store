@@ -64,3 +64,10 @@ the complete recovery closure is verified, current read authorization is
 rechecked and the recovered epoch, position, manifest digest and complete head
 set must equal the certificate. A singular operation in compatibility status is
 informational only; the full `heads` field is authoritative.
+
+## Qualification
+
+Protected warnings-as-errors builds MUST compile the backup and restore
+regressions before deployment. A failed hosted build keeps M8a.5 and M8a.6 in
+progress; real R2 transfer, offline embedded-RustFS restore and production
+acceptance remain separate required gates.
