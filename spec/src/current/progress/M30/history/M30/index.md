@@ -122,6 +122,10 @@ not a completion gate selection.
 [E-SHARED-MANAGED-NOTE-001](../../../../../history/2026/11/18/E-SHARED-MANAGED-NOTE-001/index.md)
 | 2026-11-18 | pass | Original outcome |
 
+|
+[E-CI-MAIN-IMAGE-PROTOC-001](../../../../../history/2026/11/30/E-CI-MAIN-IMAGE-PROTOC-001/index.md)
+| 2026-11-30 | pass | Original outcome |
+
 <!-- generated-navigation -->
 
 ## Pages

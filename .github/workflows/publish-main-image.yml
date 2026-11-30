@@ -86,6 +86,12 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           build-tools: "false"
+      - name: Install embedded runtime protocol compiler
+        uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8
+        with:
+          tool: protoc@3.36.2
+      - name: Report embedded runtime protocol compiler
+        run: protoc --version
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
           workspaces: |
