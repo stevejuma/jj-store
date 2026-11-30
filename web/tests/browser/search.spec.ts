@@ -7,7 +7,6 @@ import {
   repo,
   sample,
   graph,
-  token,
 } from "./native-browser-fixture.js";
 
 test("command search opens native results and routes through stable identities", async ({
@@ -29,7 +28,7 @@ test("command search opens native results and routes through stable identities",
   );
   await page.route(new RegExp(`/v1/repos/${repo}/search(?:\\?|$)`), (r) => {
     const url = new URL(r.request().url());
-    expect(r.request().headers().authorization).toBe(`Bearer ${token}`);
+    expect(r.request().headers().authorization).toBeUndefined();
     expect(url.searchParams.get("at_op")).toBe(operation);
     expect(url.searchParams.get("mode")).toBe("visible_commits");
     requests.push("search");
