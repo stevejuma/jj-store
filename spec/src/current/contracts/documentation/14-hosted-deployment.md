@@ -8,6 +8,14 @@ operator token from repository sign-in and keep certificate issuance,
 forwarded-header authority, independently verified remote backup and offline
 restore outside the image's primary-storage contract.
 
+The hosted guide describes token login as bootstrap/recovery and passkey login
+as an additive browser option after authenticated registration in Personal →
+Security. Passkeys use the exact HTTPS `public_url`, are private instance state
+outside repository/R2 backup authority and issue the same opaque browser
+session. Non-HTTPS public origins retain token login but do not advertise
+passkeys; Coolify remains responsible for public TLS while the image accepts
+private HTTP from its proxy.
+
 Hosted operator guidance MAY use one explicitly granted operator Admin bearer
 for repository creation, identity, agent and runtime-configuration management.
 It MUST still grant repository Admin separately and describe that neither server

@@ -1,8 +1,8 @@
 # M27 remote server connections and authenticated agents
 
-| ID  | Status      | Depends | Requirements                       | Gate                                                                      | Next                                                                     | Evidence                                                                                                                                                                                                                                                      |
-| --- | ----------- | ------- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M27 | In progress | M24,M26 | JST-SEC-009,JST-API-011,JST-UI-022 | Isolated connections, delegated execution and cold Linux/macOS acceptance | Qualify Linux real-storage, desktop delivery and other provider profiles | E-REMOTE-AGENTS-001,E-REMOTE-AGENTS-002,E-REMOTE-INTEGRATION-001,E-REMOTE-LAND-001,E-SERVER-CONTROLS-001,E-SERVER-CONTROLS-002,E-REMOTE-ADMIN-001,E-APP-RELOAD-001,E-WORKFLOW-SETTINGS-001,E-RUNNER-ENVIRONMENT-001,E-APPLICATION-MENU-001,E-SERVER-ADMIN-001 |
+| ID  | Status      | Depends | Requirements                       | Gate                                                                      | Next                                                                     | Evidence                                                                                                                                                                                                                                                                         |
+| --- | ----------- | ------- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M27 | In progress | M24,M26 | JST-SEC-009,JST-API-011,JST-UI-022 | Isolated connections, delegated execution and cold Linux/macOS acceptance | Qualify Linux real-storage, desktop delivery and other provider profiles | E-REMOTE-AGENTS-001,E-REMOTE-AGENTS-002,E-REMOTE-INTEGRATION-001,E-REMOTE-LAND-001,E-SERVER-CONTROLS-001,E-SERVER-CONTROLS-002,E-REMOTE-ADMIN-001,E-APP-RELOAD-001,E-WORKFLOW-SETTINGS-001,E-RUNNER-ENVIRONMENT-001,E-APPLICATION-MENU-001,E-SERVER-ADMIN-001,E-PASSKEY-AUTH-001 |
 
 Implementation was rebased onto the current default workspace, preserving its
 directory/avatar normalization and grouped Settings work. Integration and
@@ -79,6 +79,13 @@ operator-scoped Admin grant aggregates the existing remote server capabilities
 while repository Admin remains independently granted and LocalTrusted host
 authority stays unavailable remotely. Hosted qualification and deployment are
 recorded in that evidence; platform/provider/visual gates remain unchanged.
+
+E-PASSKEY-AUTH-001 reviews M27 with status unchanged. Authenticated first-party
+browsers can register, use and revoke passkeys while token login remains the
+bootstrap/recovery route. Passkeys resolve an encrypted server-side token
+binding and re-run current authorization before issuing the existing session
+cookie. This browser-authentication slice does not qualify M27's remaining
+platform, provider, real-storage, desktop-delivery or visual gates.
 <!-- generated-navigation -->
 
 ## Pages

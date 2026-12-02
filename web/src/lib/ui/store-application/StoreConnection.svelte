@@ -8,6 +8,7 @@
   import * as Field from "@lapismd/design-core/shadcn/field";
   import { Input } from "@lapismd/design-core/shadcn/input";
   import { Spinner } from "@lapismd/design-core/shadcn/spinner";
+  import KeyRoundIcon from "@lucide/svelte/icons/key-round";
   import type {
     StoreConnection,
     StoreControllerStatus,
@@ -19,12 +20,14 @@
     repositories = [],
     storageReady = false,
     onConnect,
+    onPasskey,
   }: {
     status: StoreControllerStatus;
     accessMode?: "bootstrapping" | "authenticated" | "local_trusted";
     repositories?: readonly { id: string; name: string }[];
     storageReady?: boolean;
     onConnect: (connection: StoreConnection) => Promise<void>;
+    onPasskey?: () => Promise<void>;
   } = $props();
   let token = $state("");
   const pending = $derived(
@@ -102,6 +105,18 @@
           >
         </Alert.Root>
       {:else}
+        {#if onPasskey}<Button
+            class="store-connection__passkey"
+            variant="outline"
+            disabled={pending}
+            onclick={() => void onPasskey?.()}
+          >
+            <KeyRoundIcon data-icon="inline-start" aria-hidden="true" />
+            Sign in with a passkey
+          </Button>
+          <div class="store-connection__separator" role="separator">
+            <span>or use a recovery token</span>
+          </div>{/if}
         <form onsubmit={submit}>
           <Field.Group>
             <Field.Field>
@@ -172,5 +187,24 @@
     gap: 0.5rem;
     min-height: 5rem;
     color: var(--muted-foreground);
+  }
+  :global(.store-connection__passkey) {
+    width: 100%;
+    margin-block-start: 1rem;
+  }
+  .store-connection__separator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-start: 1rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+  .store-connection__separator::before,
+  .store-connection__separator::after {
+    height: 1px;
+    content: "";
+    background: var(--border);
+    flex: 1;
   }
 </style>

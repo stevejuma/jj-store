@@ -155,7 +155,7 @@
       navigation = c.getByRole("navigation", { name: "Settings navigation" }),
       nav = within(navigation);
     const personal = within(nav.getByRole("region", { name: "Personal" }));
-    for (const name of ["Profile", "Appearance", "Custom emoji"])
+    for (const name of ["Profile", "Security", "Appearance", "Custom emoji"])
       await expect(personal.getByRole("button", { name })).toBeVisible();
     const app = within(nav.getByRole("region", { name: "App" }));
     for (const name of ["Local service", "Agents", "Compute"])

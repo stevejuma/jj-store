@@ -2,6 +2,7 @@ import type { StoreRoute } from "./store-route-types.js";
 
 export const globalSettingsTabs = {
   profile: ["details"],
+  security: ["passkeys"],
   "custom-emoji": ["library"],
   appearance: ["theme", "preferences"],
   integrations: ["accounts"],

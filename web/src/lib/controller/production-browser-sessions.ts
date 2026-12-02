@@ -3,6 +3,13 @@ import {
   restoreBrowserSession,
   revokeBrowserSession,
 } from "../api/browser-session.js";
+import {
+  authenticateWithPasskey,
+  passkeyClientSupported,
+} from "../api/passkeys.js";
+import { ApiError } from "../api/client.js";
+import { storeErrorMessage } from "./store-error.js";
+import { createPasskeyManagement } from "./passkey-management.js";
 
 import type { ProductionStoreState } from "./production-store-state.svelte.js";
 
@@ -36,6 +43,22 @@ export function createBrowserSessions(
   )?.connectionEvents;
   return {
     supported,
+    management: supported ? createPasskeyManagement(fetcher) : undefined,
+    passkeyClientSupported,
+    async signIn(
+      connect: (repository: string, token: string | null) => Promise<void>,
+      disconnect: (message?: string, denied?: boolean) => void,
+    ) {
+      data.status.connection = "connecting";
+      data.status.error = "";
+      try {
+        await authenticateWithPasskey(fetcher);
+        await connect("", browserSessionCredential);
+      } catch (cause) {
+        disconnect(storeErrorMessage(cause), cause instanceof ApiError);
+        data.status.connection = "failed";
+      }
+    },
     async signOut(disconnect: () => void) {
       if (data.accessMode === "authenticated" && supported)
         await revokeBrowserSession(fetcher).catch(() => {});

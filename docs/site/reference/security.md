@@ -47,6 +47,16 @@ reads resolve the cookie server-side, and sign-out revokes it through
 `POST /v1/session/logout`. Supplying both cookie and Authorization credentials
 is denied. Bearer CLI and API clients remain independent.
 
+On the exact HTTPS public origin, an admitted browser session can register and
+name passkeys under **Settings → Security**. The server stores only the WebAuthn
+public credential plus an encrypted binding to the original bearer token in
+owner-only installation state. Authentication challenges are bounded,
+memory-only, single-use and expire after five minutes. Successful passkey proof
+re-runs current repository discovery before the normal session cookie is
+created, so token expiry, revocation and permission changes remain
+authoritative. Token login remains the bootstrap and recovery path. Plain remote
+HTTP does not enable passkeys; `http://localhost` is the development exception.
+
 ## Authorization during long-lived work
 
 Authorization precedes object, history, staging, search, preview and publication

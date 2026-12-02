@@ -25,10 +25,22 @@ export function storeErrorMessage(cause: unknown): string {
             "The folder now contains a different repository. Reconnect the original repository in Service settings.",
           unsupported_local_capability:
             "This feature is not supported for local JJ repositories.",
+          passkeys_unavailable:
+            "Passkeys are not configured for this server. Use an access token instead.",
+          passkey_not_found:
+            "No passkey is registered for this server. Use an access token to sign in and add one in Security settings.",
+          invalid_passkey:
+            "That passkey could not be verified. Try again or use an access token.",
+          passkey_cancelled: "Passkey authentication was cancelled.",
+          passkeys_unsupported:
+            "This browser or connection cannot use passkeys. Use an access token instead.",
+          passkey_conflict: "That passkey is already registered.",
         } as Record<string, string>
       )[cause.code] ?? cause.message
     );
   if (cause instanceof DOMException && cause.name === "AbortError") return "";
+  if (cause instanceof DOMException && cause.name === "NotAllowedError")
+    return "Passkey authentication was cancelled or timed out.";
   return "The repository request could not be completed.";
 }
 

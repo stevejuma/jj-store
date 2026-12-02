@@ -286,8 +286,12 @@ export function createProductionStoreController(
       referenceSearch,
       ...local,
       freshness,
+      passkeys: browser.management,
       actions: {
         ...actions,
+        signInWithPasskey: browser.passkeyClientSupported()
+          ? () => browser.signIn(connect, disconnect)
+          : undefined,
         openThreads,
         openRoute,
         setConnectionActive: connectionActivity(

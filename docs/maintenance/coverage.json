@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Documented offline verified backup creation for legacy external-S3 migration, including installation locking, configured target credentials and fresh RustFS restore.",
-      "fingerprint": "a30c1ee87c3ad435cb7309843a79166c8b86a75530678fc051bf3a5ba2256818"
+      "reason": "Documented private passkey custody, authenticated localhost development, and HTTPS reverse-proxy enablement.",
+      "fingerprint": "dd12ec55d9fd290611f7326f7c52ffd9e47014385788f9d5e9021f821f3de431"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the conventional backup-status companion and bootstrap regression plus the offline-only backup create path; it starts no listener and changes no HTTP route, payload, authentication, browser or proxy behavior.",
-      "fingerprint": "719f086a057fdfc8d8babbdf2cdc0bde658dbe1ed7ab4143b3afdc767ca440c5"
+      "reason": "Documented WebAuthn routes, bounded ceremonies, encrypted token reauthorization, and existing browser-session behavior.",
+      "fingerprint": "900a941344a6943c236f4f377c3b400676051117ab63814d96bb5ca2025fc6fa"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the generated full-head backup status client types; existing browsing, editing, settings and conversion behavior remains accurate.",
-      "fingerprint": "f269c372f659842ee8c0c86433e574bfd6813f22f614b9023be709afd27aff0a"
+      "reason": "Documented passkey login and Personal Security management with token recovery and revocation behavior.",
+      "fingerprint": "38c3006379c47f7a8a8bdb9f00f203edf1b35fe6326bf56948d8c0f2844de710"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Updated security, configuration, CLI, and milestone contracts for bounded operator Admin authority.",
-      "fingerprint": "715f5644cf86694d43ebee7a31c0c31e27b48dd2064a7e39efe09a87023cbf80"
+      "reason": "Regenerated OpenAPI and HTTP references for the six passkey authentication and management routes.",
+      "fingerprint": "90fe1be05e7e751cb98f409ce7f4a27495b36f72faa936b8c35b42d5d9bc0f9c"
     }
   },
   {

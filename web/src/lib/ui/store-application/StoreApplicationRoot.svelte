@@ -55,6 +55,7 @@
         repositories={workspace.controller.state.repositories}
         storageReady={workspace.controller.state.storageReady}
         onConnect={workspace.controller.actions.connect}
+        onPasskey={workspace.controller.actions.signInWithPasskey}
       />
     {/if}
   </div>

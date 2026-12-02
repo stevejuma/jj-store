@@ -230,6 +230,7 @@ export function productionControllerSurface(
     directory?: StoreController["directory"];
     integrations?: StoreController["integrations"];
     freshness?: StoreController["freshness"];
+    passkeys?: StoreController["passkeys"];
   },
   pause?: StoreController["actions"]["setRefreshPaused"],
 ): StoreController {
@@ -251,6 +252,7 @@ export function productionControllerSurface(
     directory: options.directory,
     integrations: options.integrations,
     freshness: options.freshness,
+    passkeys: options.passkeys,
     get threads() {
       return options.threads.available() ? options.threads.threads : undefined;
     },

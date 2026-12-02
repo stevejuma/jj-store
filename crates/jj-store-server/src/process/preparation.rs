@@ -506,10 +506,11 @@ pub(super) async fn prepare(
             backups,
             browser_sessions: matches!(http_access, HttpAccess::Authenticated)
                 .then(|| {
-                    crate::browser_sessions::BrowserSessions::open(state.join("browser-sessions"))
-                        .map(|sessions| {
-                            Arc::new(sessions) as Arc<dyn jj_store_http::BrowserSessions>
-                        })
+                    crate::browser_sessions::BrowserSessions::open(
+                        state.join("browser-sessions"),
+                        &config.public_url,
+                    )
+                    .map(|sessions| Arc::new(sessions) as Arc<dyn jj_store_http::BrowserSessions>)
                 })
                 .transpose()?,
             concurrency: config.limits.concurrent_requests.min(64),

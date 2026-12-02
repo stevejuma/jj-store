@@ -8,6 +8,7 @@
   import ServerIcon from "@lucide/svelte/icons/server";
   import CpuIcon from "@lucide/svelte/icons/cpu";
   import PlugIcon from "@lucide/svelte/icons/plug";
+  import ShieldCheckIcon from "@lucide/svelte/icons/shield-check";
   import type { StoreSettingsSection } from "./model.js";
   import "./StoreSettingsNavigation.css";
 
@@ -30,6 +31,7 @@
       label: "Personal",
       items: [
         { id: "profile", label: "Profile", icon: UserIcon },
+        { id: "security", label: "Security", icon: ShieldCheckIcon },
         { id: "appearance", label: "Appearance", icon: PaletteIcon },
         { id: "custom-emoji", label: "Custom emoji", icon: SmileIcon },
       ],
