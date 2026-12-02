@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reconfirmed the HTTP reference after adding passkey routes to the integrated contract inventory; route behavior and documentation remain unchanged. Regenerated the LocalTrusted history operations and bootstrap capability in the OpenAPI and HTTP manual references.",
-      "fingerprint": "37f088d0ce708939f86e2f45b4a0f060cef377ca3a116ac6af89129120298f3f"
+      "reason": "Verified that the integrated inventory explicitly requires all five LocalTrusted history paths alongside the passkey routes. The existing OpenAPI and HTTP manual still describe the same routes and bootstrap capability.",
+      "fingerprint": "509675d40082827e6b6ab0b0e384793ceda8fae56187cadab4f17e3207a1f2b7"
     }
   },
   {
