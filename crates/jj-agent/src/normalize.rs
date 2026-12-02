@@ -14,6 +14,12 @@ pub struct NormalizerProfileV1 {
     pub schema_version: u32,
 }
 impl NormalizerProfileV1 {
+    pub const HISTORY_SNAPSHOT_VERSION: &str = "jj-history-snapshot-1";
+
+    pub fn history_snapshot(integration: IntegrationId) -> Self {
+        Self::new(integration, Self::HISTORY_SNAPSHOT_VERSION)
+    }
+
     pub fn acp_controller_v2() -> Self {
         Self::new(IntegrationId::OwnedController, "jj-acp-control-2")
     }
@@ -63,7 +69,13 @@ impl NormalizerProfileV1 {
     }
     pub(crate) fn supported(&self) -> bool {
         self.schema_version == 1
-            && matches!(
+            && (matches!(
+                (self.integration, self.product_version.as_str()),
+                (
+                    IntegrationId::Codex | IntegrationId::Cursor | IntegrationId::OpenCode,
+                    Self::HISTORY_SNAPSHOT_VERSION
+                )
+            ) || matches!(
                 (self.integration, self.product_version.as_str()),
                 (IntegrationId::Codex, "0.156.1")
                     | (IntegrationId::Codex, "0.159.2")
@@ -72,7 +84,7 @@ impl NormalizerProfileV1 {
                     | (IntegrationId::OpenCode, "1.18.30")
                     | (IntegrationId::OwnedController, "jj-acp-control-2")
                     | (IntegrationId::OwnedController, "jj-native-capture-1")
-            )
+            ))
     }
 }
 

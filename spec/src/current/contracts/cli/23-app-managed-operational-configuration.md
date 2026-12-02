@@ -29,3 +29,10 @@ Managed runner environment settings omit per-repository wiring. Default paired
 JJ and private recovery paths belong to the CLI process; installation workspace
 links resolve recorded source identities. Legacy settings remain readable and
 explicit admission/reload boundaries are preserved.
+
+Passkey registration adds no CLI flag, environment variable or editable server
+configuration. Authenticated browser APIs manage private installation records;
+configuration reload neither creates nor removes them. Listener admission stays
+launch-owned: shared HTTP remains ineligible for WebAuthn, authenticated literal
+localhost development remains loopback-only, and a hosted deployment relies on
+its configured reverse-proxy HTTPS origin.

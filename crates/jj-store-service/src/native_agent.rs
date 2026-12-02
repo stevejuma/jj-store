@@ -73,6 +73,28 @@ impl NativeSession {
         Ok(native)
     }
 
+    /// Inspect only the exact retained native intent against the selected manifest.
+    pub async fn agent_capture_committed(&self, request: &AgentDeltaRequest) -> wal::Result<bool> {
+        let principal = self.principal(Permission::Write).await?;
+        if principal.id() != request.principal {
+            return Err(wal::Error::Denied);
+        }
+        let selected = self.coordinator.read().await?;
+        let Some(receipt) = self
+            .coordinator
+            .receipt_at(&selected, request.principal, request.request_id)
+            .await?
+        else {
+            return Ok(false);
+        };
+        if receipt.intent != request.intent_digest(self.repository)?
+            || receipt.publication_id != request.publication_id
+        {
+            return Err(wal::Error::IntentConflict);
+        }
+        Ok(true)
+    }
+
     pub async fn publish_agent_delta(
         &self,
         request: &AgentDeltaRequest,

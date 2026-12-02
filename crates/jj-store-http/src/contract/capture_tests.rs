@@ -157,3 +157,34 @@ fn snapshot_source_coverage_is_optional_closed_and_has_no_admission_identity() {
         assert!(progress["properties"].get(name).is_none());
     }
 }
+
+#[test]
+fn local_history_contract_uses_opaque_actor_free_selectors() {
+    let document = openapi();
+    let paths = &document["paths"];
+    for (path, method) in [
+        ("settings", "get"),
+        ("settings", "post"),
+        ("sources", "get"),
+        ("preview", "get"),
+        ("preview", "post"),
+        ("preview/cancel", "post"),
+        ("imports", "get"),
+        ("imports", "post"),
+    ] {
+        assert_eq!(
+            paths[format!("/v1/local/capture/history/{path}")][method]["security"],
+            json!([{}])
+        );
+    }
+    for endpoint in ["preview", "imports"] {
+        let properties = &paths[format!("/v1/local/capture/history/{endpoint}")]["post"]["requestBody"]
+            ["content"]["application/json"]["schema"]["properties"];
+        for private in ["actor", "path", "native_session", "repository", "entries"] {
+            assert!(
+                properties.get(private).is_none(),
+                "{endpoint} exposed {private}"
+            );
+        }
+    }
+}

@@ -64,6 +64,7 @@ export interface CaptureManagementState {
 }
 export interface CaptureManagement {
   readonly supported: boolean;
+  readonly history?: import("./history-import.svelte.js").HistoryImport;
   readonly state: CaptureManagementState;
   configure(patch: Partial<CaptureDraft>): void;
   cancelConfiguration(): void;

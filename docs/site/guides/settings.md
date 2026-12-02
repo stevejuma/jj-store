@@ -37,8 +37,13 @@ retains drafts and exact pending intents across tabs, blocks connection changes
 while unsettled, and pauses hidden reads. See
 [agent sessions](agent-execution.md).
 
-Open **Settings** from the profile menu for Profile, Custom emoji, Appearance,
-Local service, Integrations, Agents and Compute. Local service includes
+Open **Settings** from the profile menu for Profile, Custom emoji, Security,
+Appearance, Local service, Integrations, Agents and Compute. **Security →
+Passkeys** lists authenticators bound to the current token and can add or remove
+one without exposing that token to browser storage. Registration requires a
+secure same-origin connection and an existing browser session. Keep the token
+available for bootstrap and recovery; removing a passkey does not revoke other
+passkeys, the token or the current session. Local service includes
 installation-wide Protection and Storage configuration, workflow hosts, folder
 registration and Add folder. **Local service → Workflows** configures
 execution-principal admission and an optional local event/action host. Save
@@ -66,7 +71,8 @@ installation and access configuration.
 On an authenticated first-party server, **Sign out** in that same profile menu
 revokes the opaque browser session and clears protected repository state. The
 underlying bearer credential is not stored in browser settings and is not
-returned by session status. LocalTrusted installations have no bearer sign-out.
+returned by session status. It does not revoke registered passkeys or their
+bound token. LocalTrusted installations have no bearer sign-out.
 
 Global Settings links record the section and tab, for example
 `#/settings?section=agents&tab=runtimes`. Reload restores that page, and a root

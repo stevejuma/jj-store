@@ -14,6 +14,7 @@ import type { ReviewDetail } from "./repository-read-types.js";
 import type { Model } from "../api/client.js";
 export type StoreControllerActions = {
   connect(connection: StoreConnection): Promise<void>;
+  signInWithPasskey?(): Promise<void>;
   disconnect(): void;
   destroy(): void;
   refresh(): Promise<void>;

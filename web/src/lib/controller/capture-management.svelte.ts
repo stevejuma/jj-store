@@ -22,12 +22,15 @@ import {
 
 import { createCaptureObservations } from "./capture-observations.js";
 import { createCaptureRefresh } from "./capture-refresh.js";
+import { createHistoryImport } from "./history-import.svelte.js";
+import type { HistoryImportPort } from "./history-import.js";
 import { captureError, captureRefusals } from "./capture-errors.js";
 
 /** Owned by the installation, never reset by repository or settings navigation. */
 export function createCaptureManagement(options: {
   transport: CaptureTransport;
   available: () => boolean;
+  history?: { available: () => boolean; port: HistoryImportPort };
   requestId?: () => string;
   freshness?: import("./application-freshness.js").ApplicationFreshness;
 }): CaptureManagement {
@@ -35,6 +38,7 @@ export function createCaptureManagement(options: {
   let alive = true;
   const available = () => alive && options.available();
   const transport = options.transport;
+  const history = options.history && createHistoryImport(options.history.port);
   const cursors = new Set<string>();
   const configuration = createCaptureSettings({ state, transport, available });
   const configurationObservations = captureConfigurationObserver(
@@ -271,6 +275,9 @@ export function createCaptureManagement(options: {
     get supported() {
       return available();
     },
+    get history() {
+      return available() && options.history?.available() ? history : undefined;
+    },
     state,
     configure: configuration.configure,
     cancelConfiguration: configuration.cancelConfiguration,
@@ -284,6 +291,7 @@ export function createCaptureManagement(options: {
     inspectImport,
     retry: sendPending,
     destroy() {
+      history?.close();
       configurationObservations.close?.();
       automatic.setActive(false);
       alive = false;

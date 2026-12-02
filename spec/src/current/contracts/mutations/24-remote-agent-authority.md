@@ -5,6 +5,10 @@ repository mutation authority. Fresh `manage-agents` permission guards
 conditional replacement of private `remote_agents` configuration; effective
 execution definitions change only on restart. Identity enrollment still requires
 `manage-identities`. Neither role grants repository or agent execution access.
+An explicitly granted operator `admin` permission satisfies `manage-agents`,
+`manage-identities`, `manage-configuration` and `create-repository` checks for
+the same authenticated server. It remains independent of repository Admin and
+never substitutes for LocalTrusted filesystem, device or process authority.
 
 Explicit repository Write onboarding delegates to native token administration:
 current repository Admin, an enrolled matching principal/token, an exact

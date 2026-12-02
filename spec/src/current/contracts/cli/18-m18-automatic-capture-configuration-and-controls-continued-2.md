@@ -124,3 +124,8 @@ version 2 and schema-2 transcript append tails. Legacy local descriptors and
 forward transcript pages have no compatibility or migration path. Native capture
 requires an already selected current Agent root; a missing root fails closed.
 Durable spool retries and receipts keep their existing exact-intent guarantees.
+
+LocalTrusted server composition also hosts independent history import while the
+live capture worker is disabled. Its consent belongs to the local history
+settings endpoint. Existing `jj agent capture import` commands continue to
+target retained live capture workers and their original receipts.

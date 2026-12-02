@@ -365,6 +365,7 @@ fn validate_public_url(config: &Config) -> Result<()> {
     let loopback = match url.host() {
         Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
         Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+        Some(url::Host::Domain("localhost")) => true,
         _ => false,
     };
     if !url.username().is_empty()

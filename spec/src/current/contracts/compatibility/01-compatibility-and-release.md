@@ -1,5 +1,15 @@
 # Compatibility and release
 
+E-PASSKEY-AUTH-001 adds six WebAuthn HTTP routes without replacing token login,
+the existing session cookie or browser-session record version 1. Private passkey
+record version 1 contains WebAuthn public credential state plus an encrypted
+bearer binding; it is installation state rather than a repository, RustFS, WAL,
+manifest, receipt or verified-backup format. Older clients retain token
+bootstrap/recovery, and non-secure non-localhost origins retain token login with
+passkeys unavailable. Generated OpenAPI/TypeScript and actual route tests
+qualify the additive wire boundary; hardware authenticator and published image
+acceptance remain separate deployment gates.
+
 E-CONVERSATIONS-NPM-004 confirms the unchanged compatibility boundary for the
 regenerated OpenAPI and TypeScript projections. Parsed schema contents remain
 identical across all 204 paths, with actual HTTP/SSE response validation

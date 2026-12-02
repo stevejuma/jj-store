@@ -8,6 +8,8 @@ mod sources;
 pub use sources::*;
 mod imports;
 pub use imports::*;
+mod history;
+pub use history::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -193,6 +195,10 @@ pub enum Error {
 
 #[async_trait::async_trait]
 pub trait CaptureManager: Send + Sync {
+    fn history(&self) -> Option<&dyn CaptureHistory> {
+        None
+    }
+
     fn freshness(&self) -> Option<tokio::sync::broadcast::Receiver<crate::freshness::Change>> {
         None
     }

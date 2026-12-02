@@ -39,6 +39,14 @@ inactive history import shows accepted boundary publication independently from
 live-tail coverage. Users may inspect a previous import request ID without
 selecting a different source, including when its receipt is unavailable.
 
+The independent local history capability adds a browser under Capture Imports
+with a separate opt-in, harness and repository navigation, session selection,
+and paged read-only transcript preview. Show the verified repository before
+confirmation. Incomplete, changed or unavailable previews cannot be imported.
+Request inspection preserves the exact unconfirmed request, and a confirmed
+snapshot links to its repository session. Closing or changing selection fences
+preview work without canceling accepted publication.
+
 Global Settings opens from the profile menu and contains Profile, Custom emoji,
 Appearance, Integrations, Local service, Agents and Compute. Integrations owns
 GitHub account setup and repository access, using native OS credential custody.

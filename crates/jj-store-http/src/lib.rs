@@ -7,7 +7,9 @@ mod application_events;
 pub mod assets;
 mod body;
 mod browser_session;
-pub use browser_session::Sessions as BrowserSessions;
+pub use browser_session::{
+    PasskeyChallenge, PasskeyError, PasskeySummary, Sessions as BrowserSessions,
+};
 mod capture_management;
 mod collab;
 mod collaboration;

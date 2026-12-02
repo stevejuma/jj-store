@@ -6,6 +6,7 @@ use jj_store_service::administration::RepositoryHost;
 use jj_store_service::capture_management::*;
 use std::path::Path;
 pub(super) struct CaptureOwner {
+    history: Option<crate::history_import::HistoryOwner>,
     pub manager: Arc<tokio::sync::RwLock<Manager>>,
     runtime: tokio::sync::Mutex<Option<capture::RunningCapture>>,
     retention: std::sync::Mutex<Option<crate::storage::CaptureStorageLifetime>>,
@@ -29,6 +30,12 @@ impl CaptureOwner {
         config: &Config,
     ) -> Arc<Self> {
         let owner = Arc::new(Self {
+            history: crate::history_import::HistoryOwner::new(
+                &config.state_dir,
+                host.clone(),
+                admission.clone(),
+                identity.installation.clone(),
+            ),
             manager: Arc::new(tokio::sync::RwLock::new(manager)),
             runtime: Default::default(),
             retention: std::sync::Mutex::new(Some(storage.capture_lifetime())),
@@ -137,6 +144,9 @@ impl CaptureOwner {
         Ok((runtime, manager))
     }
     pub async fn shutdown(&self) -> crate::Result<()> {
+        if let Some(history) = &self.history {
+            history.cancel_previews().await;
+        }
         if let Some(task) = self
             .bridge
             .lock()
@@ -160,6 +170,12 @@ impl CaptureOwner {
 }
 #[async_trait::async_trait]
 impl CaptureManager for CaptureOwner {
+    fn history(&self) -> Option<&dyn CaptureHistory> {
+        self.history
+            .as_ref()
+            .map(|history| history as &dyn CaptureHistory)
+    }
+
     fn freshness(
         &self,
     ) -> Option<tokio::sync::broadcast::Receiver<jj_store_service::freshness::Change>> {

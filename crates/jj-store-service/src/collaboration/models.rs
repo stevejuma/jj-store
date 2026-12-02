@@ -277,7 +277,9 @@ pub(crate) fn summary(
 ) -> AgentSessionSummary {
     AgentSessionSummary {
         session_id: session.session_id,
-        conversation_title: None,
+        conversation_title: timing
+            .imported_snapshot
+            .then(|| "Imported snapshot".to_owned()),
         discovery_text: None,
         snapshot_id: reference.id,
         integration: session.integration,

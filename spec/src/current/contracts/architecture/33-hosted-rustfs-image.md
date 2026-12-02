@@ -12,6 +12,13 @@ without making forwarded headers an authority. Container publication requires
 both linux/amd64 and linux/arm64 builds plus the numeric-non-root,
 read-only-root, persistent-volume restart acceptance.
 
+The same installation volume owns private browser-session and passkey records.
+Passkeys therefore survive image replacement without entering RustFS repository
+objects or external backup authority. The image does not terminate TLS or
+require HTTPS on its private listener: WebAuthn is enabled by the authenticated
+public HTTPS origin supplied by the reverse proxy, while literal loopback
+`http://localhost` remains an authenticated development-only origin.
+
 An external verified backup remains a separate recovery authority and cannot
 replace the local RustFS primary or its volume lifecycle.
 

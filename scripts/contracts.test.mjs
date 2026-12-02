@@ -23,6 +23,42 @@ test("openapi_document_validates_without_external_references", async () => {
   assert.deepEqual(document.paths["/v1/bootstrap"].get.security, [{}]);
 });
 
+test("passkey_routes_are_generated_with_public_authentication_and_session_management", () => {
+  const publicRoutes = [
+    "/v1/session/passkeys/authenticate/start",
+    "/v1/session/passkeys/authenticate/finish",
+  ];
+  const sessionRoutes = [
+    ["/v1/session/passkeys", "get"],
+    ["/v1/session/passkeys/register/start", "post"],
+    ["/v1/session/passkeys/register/finish", "post"],
+    ["/v1/session/passkeys/revoke", "post"],
+  ];
+  for (const path of publicRoutes) {
+    const operation = document.paths[path].post;
+    assert.ok(operation.responses[200]);
+    assert.ok(
+      operation.security.some((entry) => Object.keys(entry).length === 0),
+    );
+    assert.equal(
+      operation.requestBody.content["application/json"].schema
+        .additionalProperties,
+      false,
+    );
+  }
+  for (const [path, method] of sessionRoutes) {
+    const operation = document.paths[path][method];
+    assert.ok(operation.responses[200]);
+    assert.deepEqual(operation.security, [{ browserSession: [] }]);
+    if (method === "post")
+      assert.equal(
+        operation.requestBody.content["application/json"].schema
+          .additionalProperties,
+        false,
+      );
+  }
+});
+
 test("native_hex_rejects_short_uppercase_and_untyped_values", () => {
   for (const [name, width] of [
     ["RepositoryId", 32],

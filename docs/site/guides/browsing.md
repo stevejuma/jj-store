@@ -15,12 +15,19 @@ bundled locally and loads without contacting another website.
 
 ## Sign in to a hosted server
 
-Enter a repository bearer credential once in the hosted sign-in view. A direct
-same-origin server exchanges it for an opaque Secure, HttpOnly browser session;
-the application does not save the bearer token. Reload restores the authorized
-repository directory through that session. Use **Sign out** in the profile menu
-to revoke it. An expired or revoked session returns to sign-in instead of
-leaving repository pages loading. Connections added through another local
+Enter a bearer credential once in the hosted sign-in view. A direct same-origin
+server exchanges it for an opaque Secure, HttpOnly browser session; the
+application does not save the bearer token. After signing in, open **Settings →
+Security → Passkeys** to register this device. Future visits can use **Sign in
+with a passkey**; the server rechecks the passkey's bound token and issues the
+same browser session. Keep the token as the bootstrap/recovery route.
+
+Reload restores the authorized repository directory through that session. Use
+**Sign out** in the profile menu to revoke it. An expired or revoked token also
+prevents its passkeys from creating a session. Remove a lost authenticator from
+Security settings. Passkeys require the server's exact HTTPS public origin (or
+`http://localhost` for local development), and are private installation state,
+not repository or R2 backup data. Connections added through another local
 installation retain their separate connection-session behavior.
 
 ## Navigate application views

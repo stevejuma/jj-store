@@ -242,6 +242,7 @@ pub enum OperatorCommand {
 }
 #[derive(Clone, Copy, Debug, clap::ValueEnum)]
 pub enum OperatorPermission {
+    Admin,
     CreateRepository,
     ManageIdentities,
     ManageAgents,
@@ -250,6 +251,7 @@ pub enum OperatorPermission {
 impl From<OperatorPermission> for jj_store_service::auth::Permission {
     fn from(value: OperatorPermission) -> Self {
         match value {
+            OperatorPermission::Admin => Self::Admin,
             OperatorPermission::CreateRepository => Self::CreateRepository,
             OperatorPermission::ManageIdentities => Self::ManageIdentities,
             OperatorPermission::ManageAgents => Self::ManageAgents,
