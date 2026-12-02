@@ -12,12 +12,13 @@ after restart.
 Operator agent administration is a separate authenticated API, requiring the
 independent `manage-agents` operator capability. Repository Admin,
 `create-repository`, execution allowlists and `manage-identities` do not imply
-it. Its bounded editor conditionally updates only `remote_agents` in the
-existing private server configuration, preserving other sections. Saved
-definitions and allowlists take effect at restart; the editor shows saved and
-running state and never restarts the server or installs tools. Executable paths
-and provider credential references are operator input, never execution-caller
-input.
+it. An explicit operator Admin grant aggregates all remote server capabilities
+without implying repository or LocalTrusted authority. Its bounded editor
+conditionally updates only `remote_agents` in the existing private server
+configuration, preserving other sections. Saved definitions and allowlists take
+effect at restart; the editor shows saved and running state and never restarts
+the server or installs tools. Executable paths and provider credential
+references are operator input, never execution-caller input.
 
 Access onboarding uses existing identity and repository token administration.
 Enrollment requires `manage-identities`; a repository grant requires its

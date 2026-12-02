@@ -139,7 +139,15 @@ impl Permission {
         self == required
             || matches!(
                 (self, required),
-                (Self::Admin, Self::Read | Self::Write) | (Self::Write, Self::Read)
+                (
+                    Self::Admin,
+                    Self::Read
+                        | Self::Write
+                        | Self::CreateRepository
+                        | Self::ManageIdentities
+                        | Self::ManageAgents
+                        | Self::ManageConfiguration
+                ) | (Self::Write, Self::Read)
             )
     }
     fn valid_for(self, scope: Scope) -> bool {
@@ -147,7 +155,8 @@ impl Permission {
             (scope, self),
             (
                 Scope::Operator,
-                Self::CreateRepository
+                Self::Admin
+                    | Self::CreateRepository
                     | Self::ManageIdentities
                     | Self::ManageAgents
                     | Self::ManageConfiguration

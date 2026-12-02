@@ -41,6 +41,13 @@ principal allowlist, with explicit saved-runtime reload made visible. The
 fixed-origin gateway admits these bounded operator endpoints and existing
 identity administration; the remote checks their independent capabilities.
 
+An explicitly provisioned operator-scoped Admin credential aggregates
+`create-repository`, `manage-identities`, `manage-agents` and
+`manage-configuration`. The aggregate remains independent from repository Admin:
+a bearer credential used for both roles requires separate grants in the operator
+and repository policies. It does not expose LocalTrusted connection, filesystem,
+process or device-management APIs to an authenticated deployment.
+
 Installation token bindings select the caller. Repository token grants must name
 the same principal. Profiles and avatars are presentation, not authorization.
 Sessions, permission decisions, requests, receipts and streams belong to that

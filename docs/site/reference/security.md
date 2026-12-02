@@ -127,3 +127,9 @@ and `identity status --request PATH` manage and recover bindings. Repository
 creation grants do not grant identity management. LocalTrusted profiles use the
 installation principal without a token; operator enrollment is for authenticated
 serving.
+
+For a first-party administrator, `jj-store operator grant --permission admin`
+aggregates repository creation, identity, agent and runtime-configuration
+management in the operator policy. Grant the same credential repository Admin
+separately wherever it also needs repository content access. Operator Admin does
+not expose LocalTrusted filesystem or host-management routes remotely.

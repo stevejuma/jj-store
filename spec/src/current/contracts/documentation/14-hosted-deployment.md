@@ -8,6 +8,11 @@ operator token from repository sign-in and keep certificate issuance,
 forwarded-header authority, independently verified remote backup and offline
 restore outside the image's primary-storage contract.
 
+Hosted operator guidance MAY use one explicitly granted operator Admin bearer
+for repository creation, identity, agent and runtime-configuration management.
+It MUST still grant repository Admin separately and describe that neither server
+role exposes LocalTrusted filesystem, device or process operations.
+
 The Coolify guide also gives the exact Wrangler bucket-creation commands, the
 bucket-scoped R2 credential boundary, complete `JJ_STORE_BACKUP_*` environment
 mapping and an offline restore drill. It states that Wrangler bucket creation

@@ -70,8 +70,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Documented verified backup orchestration and service-authoritative offline restore behavior.",
-      "fingerprint": "f5dce889d3bc8d04c4ae69eb24599aa7e6a97f4fb76f1698648d64d6189dc8b7"
+      "reason": "Documented the operator Admin aggregate and its independent repository and LocalTrusted boundaries.",
+      "fingerprint": "b8f66f13bfc9fbfe7d7252ed34723644c270c1d4a174f204ab77347f58c9ad4e"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Documented the offline backup create command, bounded repository and target inputs, migration output fields and paired restore workflow.",
-      "fingerprint": "0020f02eb3baa1a5fd8e82499a58d7a2ff0a6224c6eb73eea73e38c03db1d7cd"
+      "reason": "Documented the new operator Admin permission in source help and regenerated CLI reference output.",
+      "fingerprint": "22fc59bfb91bf16a2013f39a93c26a863afbfb79097788493afdf481f2718680"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated OpenAPI and CLI references for full-head backup status and the offline verified restore command.",
-      "fingerprint": "5f32f564d8df0909c0a7db3cab61507b4d1a65d51d4560bebaae2cb2e966cfc0"
+      "reason": "Updated security, configuration, CLI, and milestone contracts for bounded operator Admin authority.",
+      "fingerprint": "715f5644cf86694d43ebee7a31c0c31e27b48dd2064a7e39efe09a87023cbf80"
     }
   },
   {
