@@ -294,8 +294,7 @@ export class ServerAgentAdministration {
     this.identities = [];
     this.onboarding = { principal: "", credential: "", repository: "" };
     this.profiles = {};
-    this.open = false;
-    this.directoryOpen = false;
+    this.open = this.settingsOpen = this.directoryOpen = false;
     this.error = "";
     this.notice = "";
   }
