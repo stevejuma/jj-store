@@ -244,6 +244,9 @@ impl NativeRequest {
             )
             .await?)
     }
+    pub async fn agent_capture_committed(&self, request: &AgentDeltaRequest) -> Result<bool> {
+        Ok(self.session.agent_capture_committed(request).await?)
+    }
     pub async fn publish_agent_delta(&self, request: &AgentDeltaRequest) -> Result<PublishOutcome> {
         Ok(self.session.publish_agent_delta(request).await?)
     }

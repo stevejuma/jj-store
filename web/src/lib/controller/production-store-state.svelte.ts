@@ -52,6 +52,7 @@ export interface ProductionStoreState extends WorkspaceLinkSettings {
   nativeRepositoryDeletion: boolean;
   repositoryConversion: boolean;
   captureSupported: boolean;
+  captureHistorySupported: boolean;
   executionSupported: boolean;
   settingsSupported: boolean;
   directorySupported: boolean;
@@ -167,6 +168,7 @@ export function createProductionStoreState(): ProductionStoreState {
     nativeRepositoryDeletion: false,
     repositoryConversion: false,
     captureSupported: false,
+    captureHistorySupported: false,
     executionSupported: false,
     settingsSupported: false,
     directorySupported: false,

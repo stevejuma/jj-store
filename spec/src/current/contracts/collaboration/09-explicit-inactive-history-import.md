@@ -1,5 +1,16 @@
 # Explicit inactive-history import
 
+JST-COLLAB-018 also defines a separate, default-disabled LocalTrusted history
+browser for verified Codex CLI JSONL, Cursor transcripts and OpenCode SQLite
+sources. It does not require the live capture runtime. Discovery is bounded and
+body-free. Preview and confirmation independently verify physical identity,
+format, applicable source workspace contexts and native repository Write. The
+browser receives only sanitized evidence and opaque descriptors. Unbound,
+conflicting or changed sources cannot authorize an import. Confirmation selects
+the exact completed preview. A durable accepted intent and one manifest
+publication select a separate read-only snapshot, with deduplication and exact
+request recovery. Live imports continue to use their existing contract below.
+
 A private journal guard explicitly releases its lock when its owning operation
 ends. A duplicate descriptor inherited by a child before exec MUST NOT extend
 the completed guard's lock lifetime. The owning guard still excludes another

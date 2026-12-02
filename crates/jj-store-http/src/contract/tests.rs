@@ -315,6 +315,11 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
         "/v1/local/capture/sources",
         "/v1/local/capture/control",
         "/v1/local/capture/rescan",
+        "/v1/local/capture/history/settings",
+        "/v1/local/capture/history/sources",
+        "/v1/local/capture/history/preview",
+        "/v1/local/capture/history/preview/cancel",
+        "/v1/local/capture/history/imports",
         "/v1/local/integrations",
         "/v1/local/repos/{repo}/forge",
         "/v1/local/repos/{repo}/working-tree/observe",
@@ -363,13 +368,13 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
     ] {
         assert!(paths.contains_key(path), "missing integrated route: {path}");
     }
-    assert_eq!(paths.len(), 212);
+    assert_eq!(paths.len(), 217);
     assert_eq!(
         paths
             .keys()
             .filter(|name| name.starts_with("/v1/local/"))
             .count(),
-        90
+        95
     );
     assert_eq!(
         paths

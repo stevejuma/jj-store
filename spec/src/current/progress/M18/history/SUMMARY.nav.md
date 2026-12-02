@@ -18,3 +18,5 @@
   {{#include M18.7/SUMMARY.nav.md}}
 - [M18.8 evidence history](M18.8/index.md)
   {{#include M18.8/SUMMARY.nav.md}}
+- [M18.9 evidence history](M18.9/index.md)
+  {{#include M18.9/SUMMARY.nav.md}}

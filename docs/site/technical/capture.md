@@ -62,6 +62,20 @@ See [agent capture](../guides/capture.md) for setup and verification, and
 Treat a capture preview as potentially sensitive even after sanitization; review
 its contents before intentionally publishing evidence.
 
+## Independent session snapshots
+
+The local history browser uses bounded read-only source readers. It verifies the
+native repository for every applicable workspace context and shows only
+sanitized transcript entries. Preview handles expire, and a new import rechecks
+the complete selected snapshot before retaining intent. No raw paths or
+transcript records are written to the history journal.
+
+The journal retains the original prepared publication and its opaque source
+binding. AgentStore selects the snapshot atomically through manifest CAS. After
+an interrupted acknowledgement, receipt inspection checks that exact native
+publication. Reimporting the same reviewed snapshot selects the existing
+session.
+
 ## App-owned controller observations
 
 The execution supervisor sanitizes live frames before browser delivery and

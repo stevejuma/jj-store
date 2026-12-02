@@ -144,3 +144,10 @@ folder admission and device actor provenance. Synchronous local WorkStore
 compatibility and exact historical read APIs remain available. JST-MUT-001 and
 existing domain semantic failures, request identities and wire contracts retain
 their interpretation.
+
+Independent history selection stages the reviewed sanitized snapshot using the
+native AgentStore publisher. One prepared delta selects its events, transcript
+and coverage atomically. Its authorized read-only receipt check matches the
+original intent digest and publication identity against the selected manifest.
+The installation journal may retain acceptance while native publication remains
+unconfirmed. A confirmed native receipt is authoritative after restart.
