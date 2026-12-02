@@ -113,6 +113,12 @@ agent-administration controller inside the production line budget. Exact
 architecture, controller and formatting reruns pass; M27 and its independent
 image, deployment, platform, provider, storage and visual gates remain
 unchanged.
+
+E-HOSTED-PARITY-DOCS-001 documents the hosted Server and Agents Settings
+surface, independent operator roles, retained LocalTrusted-only controls and
+bundled execution resources. All affected documentation fingerprints and the
+complete manual render pass; M27 and its independent image, deployment,
+platform, provider, storage and visual gates remain unchanged.
 <!-- generated-navigation -->
 
 ## Pages
