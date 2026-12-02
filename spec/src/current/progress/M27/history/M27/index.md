@@ -13,6 +13,7 @@ not a completion gate selection.
 | [E-REMOTE-LAND-001](../../../../../history/2026/10/12/E-REMOTE-LAND-001/index.md)               | 2026-10-12 | pass            | Original outcome |
 | [E-SERVER-CONTROLS-001](../../../../../history/2026/10/12/E-SERVER-CONTROLS-001/index.md)       | 2026-10-12 | pass            | Original outcome |
 | [E-SERVER-CONTROLS-002](../../../../../history/2026/10/12/E-SERVER-CONTROLS-002/index.md)       | 2026-10-12 | pass            | Original outcome |
+| [E-SERVER-ADMIN-001](../../../../../history/2026/12/02/E-SERVER-ADMIN-001/index.md)             | 2026-12-02 | pending         | Active follow-up |
 
 <!-- generated-navigation -->
 

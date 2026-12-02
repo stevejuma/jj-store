@@ -42,8 +42,10 @@ replays prompts or recreates storage/listeners. Results distinguish applied,
 deferred and failed domains; effective values advance only after activation.
 LocalTrusted Admin can reload supported installation domains. Authenticated
 `manage-configuration` operators have independent runtime configuration
-authority; `manage-agents` permits only remote-agent configuration. Neither
-permission grants repository or execution access.
+authority; operator Admin carries that authority together with the other remote
+server capabilities, while `manage-agents` permits only remote-agent
+configuration. None of these operator permissions grants repository or execution
+access without its separate policy grant.
 
 The workflow section includes admitted principal IDs and an optional local host
 configuration with enablement, labels, permitted owners/sources, named commands,
