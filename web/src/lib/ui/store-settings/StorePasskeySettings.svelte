@@ -7,6 +7,7 @@
   import TrashIcon from "@lucide/svelte/icons/trash-2";
   import StoreSettingsCard from "./StoreSettingsCard.svelte";
   import StoreSettingsFooter from "./StoreSettingsFooter.svelte";
+  import StoreSettingsIcon from "./StoreSettingsIcon.svelte";
   import StoreNotificationHost from "../store-notifications/StoreNotificationHost.svelte";
   import { ownNotifications } from "../../notifications/notification-context.svelte.js";
   import { storeErrorMessage } from "../../controller/store-error.js";
@@ -112,6 +113,7 @@
       <ul class="store-passkeys__list" aria-label="Registered passkeys">
         {#each passkeys as passkey (passkey.id)}
           <li>
+            <StoreSettingsIcon Icon={KeyRoundIcon} />
             <div>
               <strong>{passkey.label}</strong>
               <span
@@ -139,22 +141,26 @@
         void register();
       }}
     >
-      <Field.Group>
-        <Field.Field>
-          <Field.Label for={`${id}-passkey-label`}>Passkey name</Field.Label>
-          <Input
-            id={`${id}-passkey-label`}
-            bind:value={label}
-            maxlength={80}
-            placeholder="MacBook Touch ID"
-            disabled={registering || !management.clientSupported}
-            required
-          />
-          {#if !management.clientSupported}<Field.Description
-              >This browser or connection cannot create passkeys.</Field.Description
-            >{/if}
-        </Field.Field>
-      </Field.Group>
+      <div class="store-passkeys__form-fields">
+        <Field.Group>
+          <Field.Field>
+            <Field.Label for={`${id}-passkey-label`}>Passkey name</Field.Label>
+            <Input
+              id={`${id}-passkey-label`}
+              name="passkey-label"
+              autocomplete="off"
+              bind:value={label}
+              maxlength={80}
+              placeholder="MacBook Touch ID…"
+              disabled={registering || !management.clientSupported}
+              required
+            />
+            {#if !management.clientSupported}<Field.Description
+                >This browser or connection cannot create passkeys.</Field.Description
+              >{/if}
+          </Field.Field>
+        </Field.Group>
+      </div>
       <StoreSettingsFooter>
         {#snippet description()}
           Registration requires your current authenticated session.
@@ -176,33 +182,42 @@
 <style>
   .store-passkeys__empty {
     margin: 0;
+    padding: 0.85rem 1rem;
     color: var(--muted-foreground);
   }
   .store-passkeys__list {
     display: grid;
     gap: 0;
     padding: 0;
-    margin: 0 0 1rem;
+    margin: 0;
     list-style: none;
-    border-block: 1px solid var(--border);
   }
   .store-passkeys__list li {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 3.5rem;
-    border-block-end: 1px solid var(--border);
+    gap: 0.75rem;
+    min-height: 4rem;
+    padding: 0.65rem 1rem;
   }
-  .store-passkeys__list li:last-child {
-    border-block-end: 0;
+  .store-passkeys__list li + li {
+    border-block-start: 1px solid var(--border);
   }
   .store-passkeys__list div {
     display: grid;
     gap: 0.125rem;
+    min-width: 0;
+  }
+  .store-passkeys__list strong,
+  .store-passkeys__list span {
+    overflow-wrap: anywhere;
   }
   .store-passkeys__list span {
     color: var(--muted-foreground);
     font-size: 0.75rem;
+  }
+  .store-passkeys__form-fields {
+    padding: 0.85rem 1rem;
+    border-block-start: 1px solid var(--border);
   }
 </style>

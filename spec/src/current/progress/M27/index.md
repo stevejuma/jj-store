@@ -1,8 +1,8 @@
 # M27 remote server connections and authenticated agents
 
-| ID  | Status      | Depends | Requirements                       | Gate                                                                      | Next                                                                     | Evidence                                                                                                                                                                                                                                                                                               |
-| --- | ----------- | ------- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| M27 | In progress | M24,M26 | JST-SEC-009,JST-API-011,JST-UI-022 | Isolated connections, delegated execution and cold Linux/macOS acceptance | Qualify Linux real-storage, desktop delivery and other provider profiles | E-REMOTE-AGENTS-001,E-REMOTE-AGENTS-002,E-REMOTE-INTEGRATION-001,E-REMOTE-LAND-001,E-SERVER-CONTROLS-001,E-SERVER-CONTROLS-002,E-REMOTE-ADMIN-001,E-APP-RELOAD-001,E-WORKFLOW-SETTINGS-001,E-RUNNER-ENVIRONMENT-001,E-APPLICATION-MENU-001,E-SERVER-ADMIN-001,E-PASSKEY-AUTH-001,E-PASSKEY-AUTH-CI-001 |
+| ID  | Status      | Depends | Requirements                       | Gate                                                                      | Next                                                                     | Evidence                                                                                                                                                                                                                                                                                                                                                              |
+| --- | ----------- | ------- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M27 | In progress | M24,M26 | JST-SEC-009,JST-API-011,JST-UI-022 | Isolated connections, delegated execution and cold Linux/macOS acceptance | Qualify Linux real-storage, desktop delivery and other provider profiles | E-REMOTE-AGENTS-001,E-REMOTE-AGENTS-002,E-REMOTE-INTEGRATION-001,E-REMOTE-LAND-001,E-SERVER-CONTROLS-001,E-SERVER-CONTROLS-002,E-REMOTE-ADMIN-001,E-APP-RELOAD-001,E-WORKFLOW-SETTINGS-001,E-RUNNER-ENVIRONMENT-001,E-APPLICATION-MENU-001,E-SERVER-ADMIN-001,E-PASSKEY-AUTH-001,E-PASSKEY-AUTH-CI-001,E-AUTHENTICATED-UI-POLISH-001,E-AUTHENTICATED-UI-POLISH-CI-001 |
 
 Implementation was rebased onto the current default workspace, preserving its
 directory/avatar normalization and grouped Settings work. Integration and
@@ -86,6 +86,17 @@ bootstrap/recovery route. Passkeys resolve an encrypted server-side token
 binding and re-run current authorization before issuing the existing session
 cookie. This browser-authentication slice does not qualify M27's remaining
 platform, provider, real-storage, desktop-delivery or visual gates.
+
+E-AUTHENTICATED-UI-POLISH-001 reviews M27 with status unchanged. Personal
+Security presents passkeys as padded, icon-led settings rows with one divider
+between surfaces, and the remote Agents directory suppresses an orphaned Unknown
+activity label when no session or request exists. Authentication, authorization,
+recovery, provider, storage, platform and visual gates are unchanged.
+
+E-AUTHENTICATED-UI-POLISH-CI-001 closes the source-review fingerprint exposed by
+hosted UI-input and Pages builds without changing that product behavior. The
+exact documentation render passes; M27 and its independent platform, provider,
+storage, desktop-delivery and visual gates remain unchanged.
 <!-- generated-navigation -->
 
 ## Pages

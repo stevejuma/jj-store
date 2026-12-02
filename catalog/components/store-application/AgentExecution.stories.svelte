@@ -92,6 +92,9 @@
       c.getByRole("button", { name: "View Repository helper" }),
     ).toBeVisible();
     await expect(c.getByRole("button", { name: "Add agent" })).toBeDisabled();
+    await expect(
+      c.queryByText("Unknown", { exact: true }),
+    ).not.toBeInTheDocument();
   }}
 />
 <Story

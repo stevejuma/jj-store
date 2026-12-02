@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reconfirmed existing passkey and session documentation after composition-only controller extraction; behavior and pages remain unchanged.",
-      "fingerprint": "87d0277dff5587f993b50a41cd0f4d7ff478b95667d9f6d5095d914abc4d5672"
+      "reason": "Reviewed padded icon-led passkey settings rows and removal of the orphaned remote Agents Unknown status against the Settings and browsing guides; authentication, authorization, session and agent recovery behavior remain unchanged.",
+      "fingerprint": "3ae190596a069a48a0403a405959d94c3c4be768b71e78b33b99ad7069bfb6ba"
     }
   },
   {

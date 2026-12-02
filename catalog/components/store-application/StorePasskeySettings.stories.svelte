@@ -52,6 +52,21 @@
     await waitFor(() =>
       expect(canvas.getByText("MacBook Touch ID")).toBeVisible(),
     );
+    const row = canvas.getByText("MacBook Touch ID").closest("li"),
+      list = row?.closest("ul"),
+      fields = name.closest(".store-passkeys__form-fields");
+    await expect(row).not.toBeNull();
+    await expect(list).not.toBeNull();
+    await expect(fields).not.toBeNull();
+    await expect(
+      parseFloat(getComputedStyle(row!).paddingInlineStart),
+    ).toBeGreaterThanOrEqual(12);
+    await expect(
+      parseFloat(getComputedStyle(fields!).paddingInlineStart),
+    ).toBeGreaterThanOrEqual(12);
+    await expect(getComputedStyle(list!).borderTopWidth).toBe("0px");
+    await expect(getComputedStyle(row!).borderTopWidth).toBe("0px");
+    await expect(row!.querySelector(".store-settings-icon")).not.toBeNull();
     await userEvent.click(
       canvas.getByRole("button", { name: "Remove MacBook Touch ID" }),
     );
