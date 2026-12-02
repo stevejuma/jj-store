@@ -1,8 +1,8 @@
 # M27 remote server connections and authenticated agents
 
-| ID  | Status      | Depends | Requirements                       | Gate                                                                      | Next                                                                     | Evidence                                                                                                                                                                                                                                                                                                                                                              |
-| --- | ----------- | ------- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M27 | In progress | M24,M26 | JST-SEC-009,JST-API-011,JST-UI-022 | Isolated connections, delegated execution and cold Linux/macOS acceptance | Qualify Linux real-storage, desktop delivery and other provider profiles | E-REMOTE-AGENTS-001,E-REMOTE-AGENTS-002,E-REMOTE-INTEGRATION-001,E-REMOTE-LAND-001,E-SERVER-CONTROLS-001,E-SERVER-CONTROLS-002,E-REMOTE-ADMIN-001,E-APP-RELOAD-001,E-WORKFLOW-SETTINGS-001,E-RUNNER-ENVIRONMENT-001,E-APPLICATION-MENU-001,E-SERVER-ADMIN-001,E-PASSKEY-AUTH-001,E-PASSKEY-AUTH-CI-001,E-AUTHENTICATED-UI-POLISH-001,E-AUTHENTICATED-UI-POLISH-CI-001 |
+| ID  | Status      | Depends | Requirements                       | Gate                                                                      | Next                                                                     | Evidence                                                                                                                                                                                                                                                                                                                                                                                  |
+| --- | ----------- | ------- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M27 | In progress | M24,M26 | JST-SEC-009,JST-API-011,JST-UI-022 | Isolated connections, delegated execution and cold Linux/macOS acceptance | Qualify Linux real-storage, desktop delivery and other provider profiles | E-REMOTE-AGENTS-001,E-REMOTE-AGENTS-002,E-REMOTE-INTEGRATION-001,E-REMOTE-LAND-001,E-SERVER-CONTROLS-001,E-SERVER-CONTROLS-002,E-REMOTE-ADMIN-001,E-APP-RELOAD-001,E-WORKFLOW-SETTINGS-001,E-RUNNER-ENVIRONMENT-001,E-APPLICATION-MENU-001,E-SERVER-ADMIN-001,E-PASSKEY-AUTH-001,E-PASSKEY-AUTH-CI-001,E-AUTHENTICATED-UI-POLISH-001,E-AUTHENTICATED-UI-POLISH-CI-001,E-HOSTED-PARITY-001 |
 
 Implementation was rebased onto the current default workspace, preserving its
 directory/avatar normalization and grouped Settings work. Integration and
@@ -97,6 +97,16 @@ E-AUTHENTICATED-UI-POLISH-CI-001 closes the source-review fingerprint exposed by
 hosted UI-input and Pages builds without changing that product behavior. The
 exact documentation render passes; M27 and its independent platform, provider,
 storage, desktop-delivery and visual gates remain unchanged.
+
+E-HOSTED-PARITY-001 reviews M27 with status unchanged. Authenticated Settings
+now exposes server-safe Server and Agents pages under independent operator
+capabilities; the hosted bootstrap credential carries aggregate operator Admin,
+and first-party images/archives include `lapis-acp` plus the paired custom JJ.
+Local workflow hosts, filesystem/integration/device controls and independent
+repository/execution grants remain unchanged. Focused UI, contract, authority,
+configuration and release-tool checks qualify this parity slice; cold candidate
+image, deployed `jj.ju.ma`, Linux real-storage, other providers, desktop
+delivery and visual approval remain separate gates.
 <!-- generated-navigation -->
 
 ## Pages

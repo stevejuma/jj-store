@@ -472,28 +472,17 @@ pub(super) async fn prepare(
                 })
             })
             .flatten(),
-            local_settings: if matches!(
-                config.access,
-                Access::LocalTrusted {
-                    permission: jj_store_service::auth::Permission::Admin,
-                    ..
-                }
-            ) {
-                config_path
-                    .map(|path| {
-                        crate::server_settings::Manager::new(path, config, &identity).map(|m| {
-                            m.with_effective(effective.clone())
-                                .with_workflow_runtime(workflow_runtime.clone())
-                        })
+            local_settings: config_path
+                .map(|path| {
+                    crate::server_settings::Manager::new(path, config, &identity).map(|m| {
+                        m.with_effective(effective.clone())
+                            .with_workflow_runtime(workflow_runtime.clone())
                     })
-                    .transpose()?
-                    .map(|m| {
-                        Arc::new(m)
-                            as Arc<dyn jj_store_service::server_settings::ServerSettingsManager>
-                    })
-            } else {
-                None
-            },
+                })
+                .transpose()?
+                .map(|m| {
+                    Arc::new(m) as Arc<dyn jj_store_service::server_settings::ServerSettingsManager>
+                }),
             local_capture,
             local_agents: agents
                 .clone()

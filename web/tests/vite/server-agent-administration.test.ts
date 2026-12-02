@@ -43,7 +43,7 @@ function fixture() {
         headers: { "content-type": "application/json" },
       });
     if (path === "/v1/operator/access")
-      return json({ agents: true, identities: true });
+      return json({ agents: true, configuration: true, identities: true });
     if (path === "/v1/operator/agents") {
       if (body) {
         report = {
@@ -197,9 +197,12 @@ test("late capability discovery cannot restore a destroyed owner", async () => {
   const pending = manager.discover();
   manager.destroy();
   resolve(
-    new Response(JSON.stringify({ agents: true, identities: true }), {
-      headers: { "content-type": "application/json" },
-    }),
+    new Response(
+      JSON.stringify({ agents: true, configuration: true, identities: true }),
+      {
+        headers: { "content-type": "application/json" },
+      },
+    ),
   );
   await pending;
   expect(manager.access).toBeNull();

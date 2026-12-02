@@ -42,6 +42,7 @@
     refreshLabel = "Refresh settings",
     refreshDisabled = false,
     embedded = false,
+    pageTitle,
     onSelect,
     children,
   }: {
@@ -57,6 +58,7 @@
     refreshLabel?: string;
     refreshDisabled?: boolean;
     embedded?: boolean;
+    pageTitle?: string;
     onSelect?: (value: string) => void;
     children: Snippet;
   } = $props();
@@ -95,33 +97,34 @@
   );
   const titleId = $props.id();
   const title = $derived(
-    section === "integrations"
-      ? "Integrations"
-      : section === "profile"
-        ? "Profile"
-        : section === "security"
-          ? "Security"
-          : section === "custom-emoji"
-            ? "Custom emoji"
-            : section === "appearance"
-              ? "Appearance"
-              : section === "service"
-                ? "Local service"
-                : section === "agents"
-                  ? "Agents"
-                  : section === "compute"
-                    ? "Compute"
-                    : section === "repository"
-                      ? "General"
-                      : section === "folders"
-                        ? "Local folders"
-                        : section === "advanced"
-                          ? "Advanced"
-                          : section === "storage"
-                            ? "Storage"
-                            : section === "sync"
-                              ? "Sync"
-                              : "Search",
+    pageTitle ??
+      (section === "integrations"
+        ? "Integrations"
+        : section === "profile"
+          ? "Profile"
+          : section === "security"
+            ? "Security"
+            : section === "custom-emoji"
+              ? "Custom emoji"
+              : section === "appearance"
+                ? "Appearance"
+                : section === "service"
+                  ? "Local service"
+                  : section === "agents"
+                    ? "Agents"
+                    : section === "compute"
+                      ? "Compute"
+                      : section === "repository"
+                        ? "General"
+                        : section === "folders"
+                          ? "Local folders"
+                          : section === "advanced"
+                            ? "Advanced"
+                            : section === "storage"
+                              ? "Storage"
+                              : section === "sync"
+                                ? "Sync"
+                                : "Search"),
   );
   const PageIcon = $derived(
     section === "integrations"

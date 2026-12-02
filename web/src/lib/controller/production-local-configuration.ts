@@ -4,6 +4,7 @@ import { authenticatedAgentFetch } from "../connections/agent-transport.js";
 import { createDirectory } from "./directory.svelte.js";
 import { ServerAgentAdministration } from "./server-agent-administration.svelte.js";
 import { LocalClient } from "../api/local-client.js";
+import { ServerAdministrationClient } from "../api/server-administration-client.js";
 import { AgentExecution } from "./agent-execution.svelte.js";
 import { createServerSettings } from "./server-settings.svelte.js";
 import { createProductionCaptureManagement } from "./production-capture-management.js";
@@ -52,10 +53,29 @@ export function createLocalConfiguration(
     () => data.accessMode === "local_trusted",
     host,
   );
+  const localSettings = new LocalClient("", fetcher);
+  const operatorSettings = new ServerAdministrationClient(
+    () => active() && data.accessMode === "authenticated",
+    token,
+    fetcher,
+  );
   const configuration = createServerSettings({
     available: () =>
-      active() && data.accessMode === "local_trusted" && data.settingsSupported,
-    client: new LocalClient("", fetcher),
+      active() &&
+      ((data.accessMode === "local_trusted" && data.settingsSupported) ||
+        (data.accessMode === "authenticated" &&
+          agentAdministration.access?.configuration === true)),
+    operator: () => data.accessMode === "authenticated",
+    client: {
+      request: <T>(path: string, body?: unknown, signal?: AbortSignal) =>
+        data.accessMode === "authenticated"
+          ? operatorSettings.request<T>(`operator/${path}`, body)
+          : localSettings.request<T>(path, body, signal),
+      close() {
+        localSettings.close();
+        operatorSettings.close();
+      },
+    },
   });
   const reload = new RuntimeReload(
     () =>

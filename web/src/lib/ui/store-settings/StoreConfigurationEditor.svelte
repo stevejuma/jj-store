@@ -52,11 +52,13 @@
   id={`config-${section}`}
   layout="page"
   {title}
-  description="Local administrator settings. Save changes, then use Reload saved settings to apply them while the server stays online."
+  description={`${management?.operator() ? "Server administrator" : "Local administrator"} settings. Save changes, then use Reload saved settings to apply them while the server stays online.`}
   Icon={SlidersHorizontalIcon}
 >
   {#if !management?.available()}<p>
-      Configuration editing requires a local service with administrator access.
+      Configuration editing requires {management?.operator()
+        ? "a server administrator credential"
+        : "a local service with administrator access"}.
     </p>
   {:else}
     <StoreNotice

@@ -19,6 +19,14 @@ execution remains deferred. Reload does not install binaries or change
 credentials. Agent/compute processes retain active work; pending launch changes
 are reported separately from server configuration activation.
 
+An authenticated hosted process constructs the same settings owner for its
+private format-2 file. `manage-configuration` operators may use the bounded
+operator API for service, protection and replication sections; workflow-host
+configuration remains LocalTrusted-only and every launch-managed field stays
+read-only. The hosted bootstrap credential is an operator Admin credential, so
+it aggregates server configuration, agent configuration, identity management and
+repository creation without acquiring repository or LocalTrusted authority.
+
 Workflow admission and optional local host settings are operational domains. The
 native CLI composition supplies the optional event/action runtime; the core
 server owns configuration and admission, not executable dispatch. Reload keeps

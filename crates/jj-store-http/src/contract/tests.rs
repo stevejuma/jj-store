@@ -344,6 +344,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
         "/v1/local/connections/disconnect",
         "/v1/operator/access",
         "/v1/operator/agents",
+        "/v1/operator/settings",
         "/v1/repos/{repo}/agent-access",
         "/v1/repos/{repo}/agent-access/status",
         "/v1/configuration/reload",

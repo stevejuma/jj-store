@@ -19,15 +19,19 @@ executables, secrets and runtime definitions cannot select execution authority.
 Current installation identity admission, per-agent permission and independent
 repository grants govern every operation. Unknown outcomes retain their request.
 
-Separate `/v1/operator/access` and `/v1/operator/agents` endpoints discover
-operator capabilities and read or conditionally save agent configuration. They
-use freshly loaded operator policy and never infer operator privilege from
-repository or directory membership. Configuration replies expose saved/running
-definitions only to `manage-agents`; the enrolled-principal picker exposes
-principal IDs and authorized public profiles, not token verifiers or secrets.
-Saves bind the exact file revision, preserve unrelated sections and report
-restart requirements. Unknown saves retain the original revision and intent;
-recovery reads saved state before any further save.
+Separate `/v1/operator/access`, `/v1/operator/agents` and
+`/v1/operator/settings` endpoints discover operator capabilities and read or
+conditionally save agent or server-safe operational configuration. They use the
+freshly loaded operator policy and never infer privilege from repository or
+directory membership; capability discovery validates the operator credential
+directly and does not require directory enrollment. Agent configuration replies
+require `manage-agents`. Server settings require `manage-configuration` and
+exclude local workflow-host and launch-owned infrastructure fields. The
+enrolled-principal picker exposes principal IDs and authorized public profiles,
+not token verifiers or secrets. Saves bind the exact file revision, preserve
+unrelated sections and report restart/reload requirements. Unknown saves retain
+the original revision and intent; recovery reads saved state before any further
+save.
 
 Repository `/agent-access` and `/agent-access/status` expose the existing native
 token administration for explicit Write onboarding. They require current

@@ -38,15 +38,6 @@ async fn access(
 ) -> Result<Response> {
     routes::input(args)?;
     let token = bearer(&state, &headers)?;
-    // Capability discovery is for an admitted installation user, not anonymous probing.
-    state
-        .config
-        .directory
-        .as_ref()
-        .ok_or_else(Error::unavailable)?
-        .principal(&jj_store_service::directory::Caller::Token(token.clone()))
-        .await
-        .map_err(|_| Error::denied())?;
     let policy = state
         .config
         .directory_operators
@@ -61,6 +52,10 @@ async fn access(
         agents: state.config.agent_administration.is_some()
             && policy
                 .authorize(&token, Permission::ManageAgents, now)
+                .is_ok(),
+        configuration: state.config.local_settings.is_some()
+            && policy
+                .authorize(&token, Permission::ManageConfiguration, now)
                 .is_ok(),
         identities: policy
             .authorize(&token, Permission::ManageIdentities, now)

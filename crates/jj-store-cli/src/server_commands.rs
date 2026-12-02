@@ -486,6 +486,7 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
                 web_root,
             )?;
             let mut config = Config::load(&config_path)?;
+            apply_hosted_agent_environment(&mut config)?;
             apply_hosted_backup_environment(&mut config)?;
             crate::server_process::serve_config(
                 ui,
@@ -861,6 +862,31 @@ fn ensure_hosted_installation(
         &operator,
     )?;
     Ok(config_path)
+}
+
+fn apply_hosted_agent_environment(config: &mut Config) -> AuthorityResult<()> {
+    if config.remote_agents.is_some() {
+        return Ok(());
+    }
+    let acp = std::env::var_os("JJ_STORE_ACP_EXECUTABLE").filter(|value| !value.is_empty());
+    let jj = std::env::var_os("JJ_STORE_AGENT_JJ_EXECUTABLE").filter(|value| !value.is_empty());
+    let (acp, jj) = match (acp, jj) {
+        (Some(acp), Some(jj)) => (acp, jj),
+        (None, None) => return Ok(()),
+        _ => return Err("hosted agent runtime requires both ACP and JJ executables".into()),
+    };
+    let acp = PathBuf::from(acp);
+    let jj = PathBuf::from(jj);
+    if !acp.is_absolute() || !jj.is_absolute() || !acp.is_file() || !jj.is_file() {
+        return Err("hosted agent runtime executables must be absolute regular files".into());
+    }
+    config.remote_agents = Some(jj_store_server::remote_agents::Configuration {
+        acp_executable: acp,
+        jj_executable: jj,
+        agents: Vec::new(),
+    });
+    config.validate()?;
+    Ok(())
 }
 
 fn apply_hosted_backup_environment(config: &mut Config) -> AuthorityResult<()> {

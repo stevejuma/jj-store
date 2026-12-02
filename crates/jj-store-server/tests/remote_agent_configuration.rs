@@ -44,3 +44,13 @@ fn documented_remote_agents_require_explicit_authenticated_allowlists() {
     let disabled = load(EXAMPLE).unwrap();
     assert!(disabled.remote_agents.is_none());
 }
+
+#[test]
+fn prepared_hosted_agent_runtime_can_start_without_shared_definitions() {
+    let configuration = jj_store_server::remote_agents::Configuration {
+        acp_executable: "/usr/local/bin/lapis-acp".into(),
+        jj_executable: "/usr/local/bin/jj-store-jj".into(),
+        agents: vec![],
+    };
+    configuration.validate().unwrap();
+}

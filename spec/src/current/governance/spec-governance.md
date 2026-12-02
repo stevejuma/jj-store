@@ -369,11 +369,11 @@ stays optional behind a service interface. Workflow objects/receipts stay
 unchanged. Cross-layer, cold lifecycle and UI evidence do not promote live
 providers, Forgejo protocol or visual baseline gates.
 
-Distribution ownership: architecture/23-public-distribution.md. Runtime/init:
+Distribution and hosted parity ownership: architecture/23-public-distribution.md
+and E-HOSTED-PARITY-001. Runtime/init:
 E-CI-IMAGE-DBUS-RUNTIME-001/E-CI-IMAGE-STATE-DIR-001/002. Images/scans/reruns:
 E-CI-MAIN-IMAGE-PUSH-001/E-CI-MAIN-IMAGE-SCAN-001/E-CI-RERUN-ARTIFACT-001.
-Downloads/selection:
-E-CARGO-RELEASE-SURFACES-001/E-CARGO-RELEASE-SURFACES-002/E-CI-RELEASE-SELECTION-001.
+Downloads: E-CARGO-RELEASE-SURFACES-001/002/E-CI-RELEASE-SELECTION-001.
 
 E-AUTOMATION-GOVERNANCE-001 exempts generated `changeset-release/main` and
 Dependabot `dependabot/` PRs from JST-GOV-002/003/004/011 notes and same-change

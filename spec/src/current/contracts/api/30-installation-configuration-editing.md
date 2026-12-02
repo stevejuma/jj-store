@@ -15,6 +15,17 @@ are never read or accepted. Deployment/identity/storage paths and deferred
 backup configuration are exposed as read-only inventory with their lifecycle or
 migration reason. They are not generic TOML or filesystem editing capabilities.
 
+Authenticated deployments add actor-free version-1 `GET /v1/operator/settings`
+and `POST /v1/operator/settings`. Each request resolves the presented bearer or
+browser-session credential against the freshly loaded operator policy and
+requires `manage-configuration`; capability discovery does not require prior
+directory enrollment. The same bounded revision, shared-file lock, regular-file
+validation and section-only replacement apply. Operators may read/save service
+limits, installation protection and repository replication, but cannot edit
+workflow hosts or launch-owned access, listener, TLS, identity, storage,
+credential or executable paths. Repository Admin, `manage-agents` and
+`manage-identities` do not imply this capability; operator Admin aggregates it.
+
 Search configuration also includes bounded polling, timeout and snapshot
 interval fields. Its existing conditional save and explicit Apply worker
 replacement activate these fields with the other search configuration.

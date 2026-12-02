@@ -3530,7 +3530,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** @description Requires an enrolled installation identity. Reports independent manage-agents and manage-identities operator capabilities; grants no execution or repository authority. */
+    /** @description Requires a current operator credential. Reports independent manage-agents, manage-configuration and manage-identities capabilities without requiring directory enrollment; grants no execution or repository authority. */
     get: operations["operator_access"];
     put?: never;
     post?: never;
@@ -3557,6 +3557,25 @@ export interface paths {
     options?: never;
     /** @description Runs the same authorized GET validation and drops the body. No JSON, binary bytes or SSE frames are returned. */
     head: operations["operator_agents_head"];
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/operator/settings": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Requires fresh manage-configuration operator permission on an authenticated deployment. Reads and conditionally saves bounded service, protection and replication settings while workflow hosts and launch-owned infrastructure remain local-only. Saved changes require an explicit supported reload or restart. */
+    get: operations["operator_server_settings"];
+    put?: never;
+    /** @description Requires fresh manage-configuration operator permission on an authenticated deployment. Reads and conditionally saves bounded service, protection and replication settings while workflow hosts and launch-owned infrastructure remain local-only. Saved changes require an explicit supported reload or restart. */
+    post: operations["operator_server_save_settings"];
+    delete?: never;
+    options?: never;
+    /** @description Runs the same authorized GET validation and drops the body. No JSON, binary bytes or SSE frames are returned. */
+    head: operations["operator_server_settings_head"];
     patch?: never;
     trace?: never;
   };
@@ -9820,6 +9839,7 @@ export interface components {
     };
     OperatorAccess: {
       agents: boolean;
+      configuration: boolean;
       identities: boolean;
     };
     ServerAgentAdministrationStatus: {
@@ -9837,63 +9857,6 @@ export interface components {
     ServerAgentDefinition: {
       setup: components["schemas"]["AgentExecutionSetup"];
       principals: components["schemas"]["PrincipalId"][];
-    };
-    AgentAccessSnapshot: {
-      epoch: components["schemas"]["EpochId"];
-      /** Format: uint64 */
-      position: number;
-      /**
-       * Format: uint64
-       * @default 0
-       */
-      code_state_version: number;
-      heads: components["schemas"]["OperationId"][];
-    };
-    AgentAccessOutcome: {
-      request_id: components["schemas"]["RequestId"];
-      published: boolean;
-    };
-    RuntimeReloadStatus: {
-      original: components["schemas"]["RuntimeReloadCommand"] | null;
-      outcome: components["schemas"]["RuntimeReloadOutcome"] | null;
-      saved_revision: string;
-      supported: components["schemas"]["RuntimeReloadDomain"][];
-      pending: components["schemas"]["RuntimeReloadDomain"][];
-      /** Format: uint64 */
-      generation: number;
-    };
-    RuntimeReloadCommand: {
-      /** Format: uint32 */
-      version: number;
-      request_id: components["schemas"]["RequestId"];
-      expected_revision: string;
-      domains: components["schemas"]["RuntimeReloadDomain"][];
-    };
-    /** @enum {string} */
-    RuntimeReloadDomain:
-      | "workflows"
-      | "service"
-      | "protection"
-      | "sync"
-      | "capture"
-      | "remote_agents"
-      | "search"
-      | "agents"
-      | "compute";
-    RuntimeReloadOutcome: {
-      request_id: components["schemas"]["RequestId"];
-      /** Format: uint64 */
-      generation: number;
-      state: components["schemas"]["RuntimeReloadState"];
-      results: components["schemas"]["RuntimeReloadDomainResult"][];
-    };
-    /** @enum {string} */
-    RuntimeReloadState:
-      "running" | "applied" | "current" | "deferred" | "failed" | "unknown";
-    RuntimeReloadDomainResult: {
-      domain: components["schemas"]["RuntimeReloadDomain"];
-      state: components["schemas"]["RuntimeReloadState"];
-      reason: string | null;
     };
     LocalServerSettings: {
       /** Format: uint32 */
@@ -10087,6 +10050,63 @@ export interface components {
       running: boolean;
       busy: boolean;
       message: string | null;
+    };
+    AgentAccessSnapshot: {
+      epoch: components["schemas"]["EpochId"];
+      /** Format: uint64 */
+      position: number;
+      /**
+       * Format: uint64
+       * @default 0
+       */
+      code_state_version: number;
+      heads: components["schemas"]["OperationId"][];
+    };
+    AgentAccessOutcome: {
+      request_id: components["schemas"]["RequestId"];
+      published: boolean;
+    };
+    RuntimeReloadStatus: {
+      original: components["schemas"]["RuntimeReloadCommand"] | null;
+      outcome: components["schemas"]["RuntimeReloadOutcome"] | null;
+      saved_revision: string;
+      supported: components["schemas"]["RuntimeReloadDomain"][];
+      pending: components["schemas"]["RuntimeReloadDomain"][];
+      /** Format: uint64 */
+      generation: number;
+    };
+    RuntimeReloadCommand: {
+      /** Format: uint32 */
+      version: number;
+      request_id: components["schemas"]["RequestId"];
+      expected_revision: string;
+      domains: components["schemas"]["RuntimeReloadDomain"][];
+    };
+    /** @enum {string} */
+    RuntimeReloadDomain:
+      | "workflows"
+      | "service"
+      | "protection"
+      | "sync"
+      | "capture"
+      | "remote_agents"
+      | "search"
+      | "agents"
+      | "compute";
+    RuntimeReloadOutcome: {
+      request_id: components["schemas"]["RequestId"];
+      /** Format: uint64 */
+      generation: number;
+      state: components["schemas"]["RuntimeReloadState"];
+      results: components["schemas"]["RuntimeReloadDomainResult"][];
+    };
+    /** @enum {string} */
+    RuntimeReloadState:
+      "running" | "applied" | "current" | "deferred" | "failed" | "unknown";
+    RuntimeReloadDomainResult: {
+      domain: components["schemas"]["RuntimeReloadDomain"];
+      state: components["schemas"]["RuntimeReloadState"];
+      reason: string | null;
     };
     DirectoryReceipt: {
       request_id: components["schemas"]["RequestId"];
@@ -67763,6 +67783,565 @@ export interface operations {
     };
   };
   operator_agents_head: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Authorized result at the reported snapshot. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Invalid request, unknown query field or invalid cursor. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Missing repository Bearer credential. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Access denied, including revoked credentials or disallowed Origin. */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Object not committed in the selected snapshot or unknown route. */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unsupported method. */
+      405: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Native query canceled. */
+      408: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Index task expired or was lost on server restart. */
+      410: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Request or response resource limit exceeded. */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unsupported request media type or content encoding. */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Busy, unavailable, corrupt or incomplete history. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Request or response deadline exceeded. */
+      504: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  operator_server_settings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Authorized result at the reported snapshot. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LocalServerSettings"];
+        };
+      };
+      /** @description Invalid request, unknown query field or invalid cursor. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Missing repository Bearer credential. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Access denied, including revoked credentials or disallowed Origin. */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Object not committed in the selected snapshot or unknown route. */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Unsupported method. */
+      405: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Native query canceled. */
+      408: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Index task expired or was lost on server restart. */
+      410: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Request or response resource limit exceeded. */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Unsupported request media type or content encoding. */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Busy, unavailable, corrupt or incomplete history. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Request or response deadline exceeded. */
+      504: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+    };
+  };
+  operator_server_save_settings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: uint32 */
+          version: number;
+          expected_revision: string;
+          update:
+            | {
+                /** @constant */
+                section: "service";
+                configuration: {
+                  /** Format: uint */
+                  concurrent_requests: number;
+                  /** Format: uint64 */
+                  request_seconds: number;
+                  /** Format: uint64 */
+                  max_blob_bytes: number;
+                  /** Format: uint */
+                  inventory_nodes: number;
+                };
+              }
+            | {
+                /** @constant */
+                section: "protection";
+                configuration: {
+                  bookmarks: string[];
+                  commits: string[];
+                };
+              }
+            | {
+                /** @constant */
+                section: "sync";
+                configuration: {
+                  repository: string;
+                  upstream: string;
+                  insecure_loopback: boolean;
+                  token_environment: string;
+                  ca_certificate?: string | null;
+                  limits: {
+                    /** Format: uint */
+                    max_batch_origins: number;
+                    /** Format: uint */
+                    max_closure_entries: number;
+                    /** Format: uint */
+                    max_objects_per_step: number;
+                    /** Format: uint64 */
+                    max_bytes_per_step: number;
+                    /** Format: uint64 */
+                    max_native_object_bytes: number;
+                    /** Format: uint64 */
+                    poll_millis: number;
+                    /** Format: uint64 */
+                    retry_initial_millis: number;
+                    /** Format: uint64 */
+                    retry_max_seconds: number;
+                    /** Format: uint */
+                    circuit_failures: number;
+                    /** Format: uint64 */
+                    circuit_cooldown_seconds: number;
+                    /** Format: uint64 */
+                    timeout_seconds: number;
+                  };
+                }[];
+              }
+            | {
+                /** @constant */
+                section: "workflow";
+                configuration: {
+                  admitted: string[];
+                  local?: {
+                    enabled: boolean;
+                    configuration:
+                      | {
+                          /** Format: uint32 */
+                          version: number;
+                          host: string;
+                          principal: string;
+                          home: string;
+                          state_dir: string;
+                          jj_executable: string;
+                          allowed_owners: string[];
+                          /** @default [] */
+                          labels?: string[];
+                          sources: {
+                            repository: string;
+                            workspace: string;
+                            target_id?: string | null;
+                          }[];
+                          /** @default {} */
+                          commands?: {
+                            [key: string]: {
+                              program: string;
+                              /** @default [] */
+                              args?: string[];
+                              /** @default {} */
+                              environment?: {
+                                [key: string]: string;
+                              };
+                              /**
+                               * @description Destination variable to operator environment reference; values are never persisted.
+                               * @default {}
+                               */
+                              secrets?: {
+                                [key: string]: string;
+                              };
+                              /** @default [] */
+                              artifacts?: string[];
+                            };
+                          };
+                          forgejo?: {
+                            program: string;
+                            docker_program: string;
+                            image: string;
+                            /** @default  */
+                            architecture?: string;
+                            /** @default {} */
+                            environment?: {
+                              [key: string]: string;
+                            };
+                            /** @default {} */
+                            secrets?: {
+                              [key: string]: string;
+                            };
+                          } | null;
+                          /** @default [] */
+                          agents?: string[];
+                          agent_endpoint?: {
+                            url: string;
+                            local: boolean;
+                            token_environment?: string | null;
+                          } | null;
+                          /**
+                           * Format: uint64
+                           * @default 1000
+                           */
+                          poll_millis?: number;
+                        }
+                      | {
+                          /** Format: uint32 */
+                          version: number;
+                          host: string;
+                          /** @default [] */
+                          labels?: string[];
+                          /** @default {} */
+                          commands?: {
+                            [key: string]: {
+                              program: string;
+                              /** @default [] */
+                              args?: string[];
+                              /** @default {} */
+                              environment?: {
+                                [key: string]: string;
+                              };
+                              /**
+                               * @description Destination variable to operator environment reference; values are never persisted.
+                               * @default {}
+                               */
+                              secrets?: {
+                                [key: string]: string;
+                              };
+                              /** @default [] */
+                              artifacts?: string[];
+                            };
+                          };
+                          forgejo?: {
+                            program: string;
+                            docker_program: string;
+                            image: string;
+                            /** @default  */
+                            architecture?: string;
+                            /** @default {} */
+                            environment?: {
+                              [key: string]: string;
+                            };
+                            /** @default {} */
+                            secrets?: {
+                              [key: string]: string;
+                            };
+                          } | null;
+                          /** @default [] */
+                          agents?: string[];
+                          agent_endpoint?: {
+                            url: string;
+                            local: boolean;
+                            token_environment?: string | null;
+                          } | null;
+                          /** @default [] */
+                          allowed_owners?: string[];
+                          state_dir?: string | null;
+                          jj_executable?: string | null;
+                          /**
+                           * Format: uint64
+                           * @default 1000
+                           */
+                          poll_millis?: number;
+                        };
+                  } | null;
+                };
+              };
+        };
+      };
+    };
+    responses: {
+      /** @description Authorized result at the reported snapshot. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LocalServerSettings"];
+        };
+      };
+      /** @description Invalid request, unknown query field or invalid cursor. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Missing repository Bearer credential. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Access denied, including revoked credentials or disallowed Origin. */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Object not committed in the selected snapshot or unknown route. */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Unsupported method. */
+      405: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Native query canceled. */
+      408: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Index task expired or was lost on server restart. */
+      410: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Request or response resource limit exceeded. */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Unsupported request media type or content encoding. */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Busy, unavailable, corrupt or incomplete history. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description Request or response deadline exceeded. */
+      504: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+    };
+  };
+  operator_server_settings_head: {
     parameters: {
       query?: never;
       header?: never;

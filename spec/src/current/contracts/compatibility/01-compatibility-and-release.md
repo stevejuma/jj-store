@@ -270,3 +270,10 @@ and backend credentials remain unchanged. No native persistence format changes.
 E-CLI-GIT-CRATES-001 keeps crates.io publication to the jj-store command and the
 crates it links. jj-history-service, jj-vault, tauri-plugin-jj-store, and
 jj-store-embedded-rustfs stay git-only.
+
+E-HOSTED-PARITY-001 adds authenticated operator settings routes and the
+`configuration` operator capability in the coordinated server/web contract.
+Existing repository, execution, storage, WAL, manifest and session formats are
+unchanged. LocalTrusted routes and behavior remain available; older deployments
+continue to omit the hosted-only surfaces until their server and web payload are
+updated together.
