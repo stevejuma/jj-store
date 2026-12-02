@@ -1,5 +1,13 @@
 # Specification governance
 
+E-PASSKEY-AUTH-001 maps the additive authentication routes, secure-origin and
+credential-custody rules, browser management UI and hosted-proxy behavior to the
+API, security, UI, documentation, architecture, CLI and compatibility chapters.
+Its generated OpenAPI, TypeScript and HTTP reference projections are checked for
+drift, and its source stories remain `visual-pending`; focused interaction and
+accessibility evidence does not approve a visual baseline or substitute for live
+hardware and deployment acceptance.
+
 E-FORGE-MAIN-INTEGRATION-001 retains both committed histories when merging the
 forge workspace into the main workspace, including separate CI/Search and
 TagList work. Resolve only additive documentation, provenance-review metadata

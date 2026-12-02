@@ -1,2 +1,6 @@
+- [E-PASSKEY-AUTH-CI-001](E-PASSKEY-AUTH-CI-001/index.md)
+  {{#include E-PASSKEY-AUTH-CI-001/SUMMARY.nav.md}}
+- [E-PASSKEY-AUTH-001](E-PASSKEY-AUTH-001/index.md)
+  {{#include E-PASSKEY-AUTH-001/SUMMARY.nav.md}}
 - [E-SERVER-ADMIN-001](E-SERVER-ADMIN-001/index.md)
   {{#include E-SERVER-ADMIN-001/SUMMARY.nav.md}}

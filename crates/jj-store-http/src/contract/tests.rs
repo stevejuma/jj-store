@@ -354,10 +354,16 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
         "/v1/agents/stream",
         "/v1/session",
         "/v1/session/logout",
+        "/v1/session/passkeys",
+        "/v1/session/passkeys/authenticate/start",
+        "/v1/session/passkeys/authenticate/finish",
+        "/v1/session/passkeys/register/start",
+        "/v1/session/passkeys/register/finish",
+        "/v1/session/passkeys/revoke",
     ] {
         assert!(paths.contains_key(path), "missing integrated route: {path}");
     }
-    assert_eq!(paths.len(), 206);
+    assert_eq!(paths.len(), 212);
     assert_eq!(
         paths
             .keys()
@@ -370,7 +376,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             .keys()
             .filter(|name| !name.starts_with("/v1/local/"))
             .count(),
-        116
+        122
     );
     let mut ids = std::collections::BTreeSet::new();
     for (name, path) in paths {
@@ -390,6 +396,12 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
                     }
                 );
             } else if name == "/v1/session/logout" {
+                assert_eq!(operation["parameters"], json!([]));
+                assert_eq!(operation["security"], json!([{"browserSession":[]}]))
+            } else if name.starts_with("/v1/session/passkeys/authenticate/") {
+                assert_eq!(operation["parameters"], json!([]));
+                assert_eq!(operation["security"], json!([{}, {"browserSession":[]}]))
+            } else if name.starts_with("/v1/session/passkeys") {
                 assert_eq!(operation["parameters"], json!([]));
                 assert_eq!(operation["security"], json!([{"browserSession":[]}]))
             } else if name == "/v1/events/ws" {

@@ -409,6 +409,14 @@ fn reverse_proxy_http_requires_https_authenticated_public_origin() {
         )
         .is_err()
     );
+
+    let localhost = proxied
+        .replace("bind = \"0.0.0.0:8080\"", "bind = \"127.0.0.1:8080\"")
+        .replace("https://jj.ju.ma/", "http://localhost:8080/")
+        .replace("insecure_loopback = false", "insecure_loopback = true")
+        .replace("reverse_proxy = true", "reverse_proxy = false");
+    load(root.path(), &localhost)
+        .expect("authenticated localhost development origin remains loopback-only");
 }
 
 #[test]

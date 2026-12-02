@@ -14,6 +14,7 @@
   import StoreSettingsPage from "./StoreSettingsPage.svelte";
   import StoreServiceSettings from "./StoreServiceSettings.svelte";
   import StoreIntegrations from "./StoreIntegrations.svelte";
+  import StorePasskeySettings from "./StorePasskeySettings.svelte";
   import type { StoreSettingsSection } from "./model.js";
 
   let {
@@ -57,6 +58,7 @@
         "agents",
         "compute",
         "profile",
+        "security",
         "custom-emoji",
         "integrations",
       ].includes(selected)
@@ -93,6 +95,10 @@
         refreshDisabled={controller.directory?.state.busy}
       >
         <StoreCustomEmojiSettings management={controller.directory} />
+      </StoreSettingsPage>
+    {:else if section === "security"}
+      <StoreSettingsPage section="security">
+        <StorePasskeySettings management={controller.passkeys} />
       </StoreSettingsPage>
     {:else if section === "appearance"}
       <StoreAppearance bind:active={() => selectedTab ?? "theme", selectTab} />

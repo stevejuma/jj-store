@@ -69,6 +69,24 @@
 />
 
 <Story
+  name="Passkey"
+  args={{
+    status: disconnected,
+    storageReady: true,
+    onConnect: fn(),
+    onPasskey: fn(),
+  }}
+  play={async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Sign in with a passkey" }),
+    );
+    await waitFor(() => expect(args.onPasskey).toHaveBeenCalledOnce());
+    await expect(canvas.getByText("or use a recovery token")).toBeVisible();
+  }}
+/>
+
+<Story
   name="Authorized repositories"
   args={{
     status: { ...disconnected, repositories: "ready" },

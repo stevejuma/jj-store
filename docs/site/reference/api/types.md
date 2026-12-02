@@ -853,14 +853,19 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
       "minimum": 0
     },
     "operation": {
-      "$ref": "#/components/schemas/OperationId"
+      "description": "Compatibility summary only; `heads` is the complete authority.",
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/OperationId"
+        }
+      ]
     },
     "heads": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
         "$ref": "#/components/schemas/OperationId"
-      },
-      "uniqueItems": true
+      }
     },
     "verified_at_millis": {
       "type": "integer",
@@ -15679,11 +15684,88 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
     },
     "authenticated": {
       "type": "boolean"
+    },
+    "passkeys": {
+      "type": "boolean"
     }
   },
   "required": [
     "version",
-    "authenticated"
+    "authenticated",
+    "passkeys"
+  ]
+}
+```
+
+## PasskeyChallenge
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "ceremony_id": {
+      "type": "string"
+    },
+    "public_key": true
+  },
+  "required": [
+    "ceremony_id",
+    "public_key"
+  ]
+}
+```
+
+## PasskeyList
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "supported": {
+      "type": "boolean"
+    },
+    "passkeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PasskeySummary"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "supported",
+    "passkeys"
+  ]
+}
+```
+
+## PasskeySummary
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "created_at"
   ]
 }
 ```

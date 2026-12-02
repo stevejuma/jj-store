@@ -13,6 +13,8 @@ export function globalSettingsSkeletonCards(
       return [{ rows: ["preview"], actions: 1 }];
     case "profile":
       return [{ rows: ["preview", "input", "textarea", "input"], actions: 2 }];
+    case "security":
+      return [{ rows: ["fact", "fact", "input"], actions: 1 }];
     case "custom-emoji":
       return [{ rows: ["preview", "input"], actions: 1 }, facts(3)];
     case "appearance":

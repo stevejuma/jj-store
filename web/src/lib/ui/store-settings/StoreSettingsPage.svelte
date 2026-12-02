@@ -4,6 +4,7 @@
   import UserIcon from "@lucide/svelte/icons/user";
   import SmileIcon from "@lucide/svelte/icons/smile";
   import ShieldIcon from "@lucide/svelte/icons/shield";
+  import ShieldCheckIcon from "@lucide/svelte/icons/shield-check";
   import RocketIcon from "@lucide/svelte/icons/arrow-up";
   import GaugeIcon from "@lucide/svelte/icons/gauge";
   import FolderSearchIcon from "@lucide/svelte/icons/folder";
@@ -98,48 +99,52 @@
       ? "Integrations"
       : section === "profile"
         ? "Profile"
-        : section === "custom-emoji"
-          ? "Custom emoji"
-          : section === "appearance"
-            ? "Appearance"
-            : section === "service"
-              ? "Local service"
-              : section === "agents"
-                ? "Agents"
-                : section === "compute"
-                  ? "Compute"
-                  : section === "repository"
-                    ? "General"
-                    : section === "folders"
-                      ? "Local folders"
-                      : section === "advanced"
-                        ? "Advanced"
-                        : section === "storage"
-                          ? "Storage"
-                          : section === "sync"
-                            ? "Sync"
-                            : "Search",
+        : section === "security"
+          ? "Security"
+          : section === "custom-emoji"
+            ? "Custom emoji"
+            : section === "appearance"
+              ? "Appearance"
+              : section === "service"
+                ? "Local service"
+                : section === "agents"
+                  ? "Agents"
+                  : section === "compute"
+                    ? "Compute"
+                    : section === "repository"
+                      ? "General"
+                      : section === "folders"
+                        ? "Local folders"
+                        : section === "advanced"
+                          ? "Advanced"
+                          : section === "storage"
+                            ? "Storage"
+                            : section === "sync"
+                              ? "Sync"
+                              : "Search",
   );
   const PageIcon = $derived(
     section === "integrations"
       ? PlugIcon
       : section === "profile"
         ? UserIcon
-        : section === "custom-emoji"
-          ? SmileIcon
-          : section === "appearance"
-            ? PaletteIcon
-            : section === "service" || section === "compute"
-              ? ServerIcon
-              : section === "agents"
-                ? BotIcon
-                : section === "repository"
-                  ? DatabaseIcon
-                  : section === "storage"
+        : section === "security"
+          ? ShieldCheckIcon
+          : section === "custom-emoji"
+            ? SmileIcon
+            : section === "appearance"
+              ? PaletteIcon
+              : section === "service" || section === "compute"
+                ? ServerIcon
+                : section === "agents"
+                  ? BotIcon
+                  : section === "repository"
                     ? DatabaseIcon
-                    : section === "sync"
-                      ? RefreshCwIcon
-                      : SearchIcon,
+                    : section === "storage"
+                      ? DatabaseIcon
+                      : section === "sync"
+                        ? RefreshCwIcon
+                        : SearchIcon,
   );
 </script>
 

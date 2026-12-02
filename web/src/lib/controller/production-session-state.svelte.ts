@@ -14,6 +14,9 @@ export function createProductionSessionState() {
     get token() {
       return token;
     },
+    activeRepository(connected: boolean) {
+      return connected ? source?.repository : undefined;
+    },
     setToken(value: string | null) {
       token = value;
     },
