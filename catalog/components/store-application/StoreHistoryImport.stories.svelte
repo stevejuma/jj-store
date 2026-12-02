@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, userEvent, within } from "storybook/test";
+  import { expect, userEvent, waitFor, within } from "storybook/test";
   import HistoryImportFixture from "../../fixtures/HistoryImportFixture.svelte";
   const { Story } = defineMeta({
     title: "JJ Store/Settings/Local History Import",
@@ -96,8 +96,10 @@
       await canvas.findByText("The local transcript is ready."),
     ).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: /^Sessions$/ }));
-    await expect(
-      canvas.getByRole("button", { name: "cursor test session" }),
-    ).toHaveFocus();
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: "cursor test session" }),
+      ).toHaveFocus(),
+    );
   }}
 />
