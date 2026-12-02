@@ -237,9 +237,7 @@ export function createProductionStoreController(
     restoreRoute,
     ensureStacks: () => stacks.ensure(),
     activeRepository: () =>
-      data.status.connection === "connected"
-        ? sessionState.source?.repository
-        : undefined,
+      sessionState.activeRepository(data.status.connection === "connected"),
     invalidate,
   });
 
@@ -289,9 +287,7 @@ export function createProductionStoreController(
       passkeys: browser.management,
       actions: {
         ...actions,
-        signInWithPasskey: browser.passkeyClientSupported()
-          ? () => browser.signIn(connect, disconnect)
-          : undefined,
+        signInWithPasskey: browser.signInAction(connect, disconnect),
         openThreads,
         openRoute,
         setConnectionActive: connectionActivity(

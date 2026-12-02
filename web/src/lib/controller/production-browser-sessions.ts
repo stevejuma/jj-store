@@ -41,23 +41,26 @@ export function createBrowserSessions(
   const supported = !(
     fetcher as (typeof fetch & { connectionEvents?: unknown }) | undefined
   )?.connectionEvents;
+  type Connect = (repository: string, token: string | null) => Promise<void>;
+  type Disconnect = (message?: string, denied?: boolean) => void;
+  const signIn = async (connect: Connect, disconnect: Disconnect) => {
+    data.status.connection = "connecting";
+    data.status.error = "";
+    try {
+      await authenticateWithPasskey(fetcher);
+      await connect("", browserSessionCredential);
+    } catch (cause) {
+      disconnect(storeErrorMessage(cause), cause instanceof ApiError);
+      data.status.connection = "failed";
+    }
+  };
   return {
     supported,
     management: supported ? createPasskeyManagement(fetcher) : undefined,
-    passkeyClientSupported,
-    async signIn(
-      connect: (repository: string, token: string | null) => Promise<void>,
-      disconnect: (message?: string, denied?: boolean) => void,
-    ) {
-      data.status.connection = "connecting";
-      data.status.error = "";
-      try {
-        await authenticateWithPasskey(fetcher);
-        await connect("", browserSessionCredential);
-      } catch (cause) {
-        disconnect(storeErrorMessage(cause), cause instanceof ApiError);
-        data.status.connection = "failed";
-      }
+    signInAction(connect: Connect, disconnect: Disconnect) {
+      return passkeyClientSupported()
+        ? () => signIn(connect, disconnect)
+        : undefined;
     },
     async signOut(disconnect: () => void) {
       if (data.accessMode === "authenticated" && supported)

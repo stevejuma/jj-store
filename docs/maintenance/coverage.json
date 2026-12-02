@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Documented WebAuthn routes, bounded ceremonies, encrypted token reauthorization, and existing browser-session behavior.",
-      "fingerprint": "900a941344a6943c236f4f377c3b400676051117ab63814d96bb5ca2025fc6fa"
+      "reason": "Reconfirmed the HTTP reference after adding passkey routes to the integrated contract inventory; route behavior and documentation remain unchanged.",
+      "fingerprint": "7a7905bb4998ae216183d9969b9bafed5a98a011b1361bde137283b670c3dd2f"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Documented passkey login and Personal Security management with token recovery and revocation behavior.",
-      "fingerprint": "38c3006379c47f7a8a8bdb9f00f203edf1b35fe6326bf56948d8c0f2844de710"
+      "reason": "Reconfirmed existing passkey and session documentation after composition-only controller extraction; behavior and pages remain unchanged.",
+      "fingerprint": "87d0277dff5587f993b50a41cd0f4d7ff478b95667d9f6d5095d914abc4d5672"
     }
   },
   {

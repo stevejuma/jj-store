@@ -4,5 +4,6 @@ Browse the child pages below.
 <!-- generated-navigation -->
 ## Pages
 
+- [E-PASSKEY-AUTH-CI-001](E-PASSKEY-AUTH-CI-001/index.md)
 - [E-PASSKEY-AUTH-001](E-PASSKEY-AUTH-001/index.md)
 - [E-SERVER-ADMIN-001](E-SERVER-ADMIN-001/index.md)
