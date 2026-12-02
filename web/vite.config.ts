@@ -49,7 +49,7 @@ export default defineConfig({
           groups: [
             {
               name: "application-environment",
-              test: /\/web\/src\/lib\/(?:host\/(?:contracts|context)\.ts|connections\/context\.ts|appearance\/store\.svelte\.ts)$/,
+              test: /\/web\/src\/lib\/(?:host\/(?:contracts|context)\.ts|connections\/context\.ts|appearance\/store\.svelte\.ts|controller\/server-agent-administration-types\.ts)$/,
             },
             {
               name: "editor-languages",

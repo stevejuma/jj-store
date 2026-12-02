@@ -119,6 +119,13 @@ surface, independent operator roles, retained LocalTrusted-only controls and
 bundled execution resources. All affected documentation fingerprints and the
 complete manual render pass; M27 and its independent image, deployment,
 platform, provider, storage and visual gates remain unchanged.
+
+E-HOSTED-PARITY-ASSET-001 reviews M27 with status unchanged. The hosted parity
+bundle now groups its already-eager agent-administration helper with the mounted
+application environment, retaining every lazy view and reviewed icon inside the
+unchanged 256-entry and 16-KiB native inventory. Focused cold manifest and
+dynamic-closure checks pass; exact-head CI, image publication, live deployment
+and independent platform, provider, storage and visual gates remain open.
 <!-- generated-navigation -->
 
 ## Pages
