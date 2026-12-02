@@ -107,6 +107,12 @@ repository/execution grants remain unchanged. Focused UI, contract, authority,
 configuration and release-tool checks qualify this parity slice; cold candidate
 image, deployed `jj.ju.ma`, Linux real-storage, other providers, desktop
 delivery and visual approval remain separate gates.
+
+E-HOSTED-PARITY-CI-001 preserves that scope while keeping the shared remote
+agent-administration controller inside the production line budget. Exact
+architecture, controller and formatting reruns pass; M27 and its independent
+image, deployment, platform, provider, storage and visual gates remain
+unchanged.
 <!-- generated-navigation -->
 
 ## Pages
