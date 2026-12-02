@@ -394,6 +394,7 @@ retaining its M30 artifact and release gates. The verified-backup changeset
 separately declares a minor private-application release for the new server/CLI
 contract; protected CI, real R2/RustFS recovery, qualified image publication and
 production acceptance remain mandatory before that release is called complete.
+The opt-in history importer and its additive API also declare a minor release.
 
 [Docker validation governance](../../governance/09-catalog-validation.md)
 retains exact toolchain prerequisites, comparison pins and quarantine limits.

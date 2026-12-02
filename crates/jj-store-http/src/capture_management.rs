@@ -8,6 +8,7 @@ use jj_store_service::capture_management::{
     self as capture, CaptureControlCommand, CaptureManager, CaptureRescanCommand,
     CaptureSourceQuery,
 };
+mod history;
 mod imports;
 mod settings;
 
@@ -29,7 +30,7 @@ pub(crate) fn router() -> Router<Arc<State>> {
             Router::new()$(.route($path,$method($handler).layer(DefaultBodyLimit::max(if $path.ends_with("/settings") { 144 * 1024 } else { 4096 }))))*
         };
     }
-    endpoints!(register)
+    endpoints!(register).merge(history::router())
 }
 pub(crate) fn document(document: &mut crate::contract::Document) {
     macro_rules! register {
@@ -39,6 +40,7 @@ pub(crate) fn document(document: &mut crate::contract::Document) {
         };
     }
     endpoints!(register);
+    history::document(document);
 }
 fn manager(state: &State) -> Result<(&Arc<dyn CaptureManager>, m::PrincipalId)> {
     let Access::LocalTrusted {

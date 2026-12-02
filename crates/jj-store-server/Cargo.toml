@@ -12,6 +12,7 @@ readme = "README.md"
 [dependencies]
 lapis-ai-runtime.workspace = true
 lapis-ai-config.workspace = true
+lapis-ai-capture = { workspace = true, features = ["opencode-sqlite"] }
 jj-collab.workspace = true
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
 pulldown-cmark = { version = "=0.13.6", default-features = false }
@@ -60,6 +61,7 @@ tonic = { version = "0.14", features = ["transport", "tls-ring"] }
 
 [dev-dependencies]
 webauthn-authenticator-rs = { version = "0.6.2", features = ["softpasskey"] }
+rusqlite = "0.37"
 tokio-tungstenite = "0.30"
 reqwest = { version = "0.12", default-features = false, features = ["http2"] }
 jj-store-wal.workspace = true

@@ -81,11 +81,27 @@ endpoint reports a source problem without disabling other configured harnesses.
 ### Apply capture settings and check limits
 
 After saving, restart the backend to apply configuration. Sources and Agents
-retain their repository and harness filters. Inactive-history import remains
-unavailable for these configured Cursor/OpenCode profiles. Codex Desktop retains
-its separate installed-product qualification gate.
+retain their repository and harness filters. Live-capture backfill remains
+unavailable for these Cursor/OpenCode profiles. Codex Desktop retains its
+separate installed-product qualification gate.
 
-## Import and interruption
+## Import local sessions
+
+Open Settings → Agents → Capture → Imports and enable local history import.
+Choose Codex, Cursor, or OpenCode, expand a repository, and select a session.
+The preview shows the destination repository and the sanitized transcript.
+Select **Import snapshot** after the preview finishes, then **Open session**
+once AgentStore publication is confirmed.
+
+The browser reads qualified Codex CLI JSONL, Cursor project transcripts with
+verified workspace evidence, and OpenCode's local SQLite database. It works with
+automatic capture turned off. The session must resolve to a registered native
+repository with Write access. Keep the original request ID if the outcome is
+unconfirmed. Repeating an exact snapshot opens the existing entry. The initial
+preview supports up to 256 visible entries and 2 MiB of sanitized transcript
+text.
+
+## Backfill a live capture source
 
 Use Import history explicitly when earlier source content is needed. Selection
 uses body-free source identities; an unbound source may be withheld because its

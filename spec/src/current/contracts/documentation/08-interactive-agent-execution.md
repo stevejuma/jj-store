@@ -136,3 +136,8 @@ scoped immutable requests, full-width delivery projections and mention identity.
 JST-DOC-001 distinguishes session-only client state from native receipts and
 separate publication/delivery/capture outcomes. Archive and registry evidence
 remain separate.
+
+The agent capture guide distinguishes independent snapshot import from live
+capture backfill. The guide names the supported historical source formats, the
+repository binding requirement, the preview bound, and exact-request recovery
+after an unconfirmed submission.

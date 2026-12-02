@@ -21,6 +21,8 @@
   import StoreCaptureDiagnostics from "./StoreCaptureDiagnostics.svelte";
   import StoreCaptureSources from "./StoreCaptureSources.svelte";
   import StoreCaptureImport from "./StoreCaptureImport.svelte";
+  import DownloadIcon from "@lucide/svelte/icons/download";
+  import StoreHistoryImport from "./StoreHistoryImport.svelte";
   import StoreCaptureLoading from "./StoreCaptureLoading.svelte";
   let {
     management,
@@ -97,6 +99,12 @@
           ><RefreshCwIcon data-icon="inline-start" aria-hidden="true" />Rescan
           capture</Button
         >
+        {#if management?.history}
+          <Button variant="outline" onclick={() => (section = "imports")}>
+            <DownloadIcon data-icon="inline-start" aria-hidden="true" />
+            Import local sessions
+          </Button>
+        {/if}
       </StoreSettingsFooter></StoreSettingsCard
     >
   {/if}
@@ -208,7 +216,13 @@
             ? "Worker change requested"
             : "No worker change requested"}
         </StoreSettingsNotice>{/if}
-      {#if section === "imports"}<StoreCaptureImport {management} />{/if}
+      {#if section === "imports"}
+        {#if management.history}<StoreHistoryImport
+            history={management.history}
+            {repositoryName}
+          />{/if}
+        <StoreCaptureImport {management} />
+      {/if}
     {/if}
     <StoreNotice
       scope="installation-capture"

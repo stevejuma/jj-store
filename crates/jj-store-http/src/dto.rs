@@ -45,6 +45,8 @@ pub(crate) struct Capabilities {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub local_capture_management: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub local_capture_history_import: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub local_agent_execution: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub local_settings_management: Option<bool>,
@@ -206,6 +208,18 @@ impl From<&Config> for Capabilities {
                 ))
             .then_some(true),
             local_settings_management: (config.local_settings.is_some()
+                && matches!(
+                    config.access,
+                    Access::LocalTrusted {
+                        permission: jj_store_service::auth::Permission::Admin,
+                        ..
+                    }
+                ))
+            .then_some(true),
+            local_capture_history_import: (config
+                .local_capture
+                .as_ref()
+                .is_some_and(|manager| manager.history().is_some())
                 && matches!(
                     config.access,
                     Access::LocalTrusted {

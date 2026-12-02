@@ -24,6 +24,7 @@ pub mod capture_worker;
 pub mod config;
 pub mod connections;
 pub mod directory;
+mod history_import;
 pub mod installation;
 mod listener;
 pub mod local_repositories;
