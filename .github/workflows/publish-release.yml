@@ -73,7 +73,7 @@ jobs:
           ref: ${{ inputs.source }}
       - uses: ./.github/actions/setup
       - name: Install embedded runtime protocol compiler
-        uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
         with:
           tool: protoc@3.36.2
       - name: Report embedded runtime protocol compiler
