@@ -94,6 +94,7 @@ export default defineConfig({
       "@lucide/svelte/icons/file-search",
       "@lucide/svelte/icons/file-warning",
       "@lucide/svelte/icons/folder",
+      "@lucide/svelte/icons/folder-open",
       "@lucide/svelte/icons/chevron-down",
       "@lucide/svelte/icons/loader-circle",
       "@lucide/svelte/icons/link",
