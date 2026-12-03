@@ -27,6 +27,31 @@ const config: StorybookConfig = {
     mergeConfig(config, {
       base: process.env.STORYBOOK_BASE_PATH ?? "/",
       resolve: { dedupe: ["svelte"] },
+      // The builder discards build from viteConfigPath; apply shared groups here.
+      // Bound cold Docs iframe fanout without combining story or view entries.
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: "catalog-framework",
+                  test: /node_modules\/(?:svelte|bits-ui)\//,
+                },
+                {
+                  name: "catalog-icons",
+                  test: /node_modules\/@lucide\/svelte\//,
+                },
+                {
+                  name: "catalog-design-shared",
+                  test: /node_modules\/@lapismd\/design-core\/(?:src|dist)\/shared\//,
+                },
+              ],
+            },
+          },
+        },
+      },
+
       server: {
         host: "127.0.0.1",
         watch: { ignored: ["**/storybook-static/**", "**/target/**"] },
