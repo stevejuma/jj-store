@@ -369,7 +369,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
     ] {
         assert!(paths.contains_key(path), "missing integrated route: {path}");
     }
-    assert_eq!(paths.len(), 217);
+    assert_eq!(paths.len(), 218);
     assert_eq!(
         paths
             .keys()
@@ -382,7 +382,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             .keys()
             .filter(|name| !name.starts_with("/v1/local/"))
             .count(),
-        122
+        123
     );
     let mut ids = std::collections::BTreeSet::new();
     for (name, path) in paths {
