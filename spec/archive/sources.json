@@ -208,5 +208,25 @@
   ".changeset/desktop-browser-development.md": {
     "archive": "spec/archive/2026-11-10/changesets/desktop-browser-development.source",
     "sha256": "487b612e3a8934e080174722dfac9d8a6051725c77ecb6179a25d6d70b70fd69"
+  },
+  ".changeset/shared-dependency-adoption.md": {
+    "archive": "spec/archive/2026-12-03/changesets/shared-dependency-adoption.source",
+    "sha256": "d487269d2de0655a9ed127c83b0d1006d724e600385b32f4f4b39893c1e0164b"
+  },
+  ".changeset/cool-dingos-host.md": {
+    "archive": "spec/archive/2026-12-03/changesets/cool-dingos-host.source",
+    "sha256": "c6d5f34cccdd87ec176ad41e15e7a435b76379b34a7675e161654b89b03ebafd"
+  },
+  ".changeset/verified-r2-restore.md": {
+    "archive": "spec/archive/2026-12-03/changesets/verified-r2-restore.source",
+    "sha256": "6f6ca656c900039adb3ab08f864ef8f42c756f55b28b1737eb54d7f3263a7d5f"
+  },
+  ".changeset/local-agent-history-import.md": {
+    "archive": "spec/archive/2026-12-03/changesets/local-agent-history-import.source",
+    "sha256": "50be4622db802a1ffd4118c26a718225fb143766263afb4c0d6d5c168f9cea6f"
+  },
+  ".changeset/hosted-agent-settings-parity.md": {
+    "archive": "spec/archive/2026-12-03/changesets/hosted-agent-settings-parity.source",
+    "sha256": "0ec4e39a6156d7d27f3e4a5d9f2f60572e5962b6722f6e9e25cb64d41d521f6a"
   }
 }

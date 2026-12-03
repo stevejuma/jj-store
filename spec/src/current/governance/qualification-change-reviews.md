@@ -58,3 +58,8 @@ E-CI-RELEASE-NOTES-VERSION-002 strengthens JST-ARCH-005 release-note regression
 coverage across coordinated versions and retains every archive, image and crate
 assertion through generated version-PR updates. Runtime generation, publication
 authority and all release gates remain unchanged; M30 stays In progress.
+
+E-CI-CONSUMED-RELEASE-INPUTS-001 applies unchanged JST-GOV-004 to the five
+release notes consumed by the 0.3.0 candidate. Exact bytes and SHA-256 digests
+remain readable through the existing archive map without changing historical
+evidence payloads, task gates, release intent or publication authority.
