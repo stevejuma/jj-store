@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Documented hosted history preview, confirmation, status and one-session OpenCode export in the command inventory and capture guide.",
-      "fingerprint": "0f82d4d62afcd4540d0b236ef4d15cebd0db9c861cb5b60ee5e6183f75476ed9"
+      "reason": "Reviewed the hosted history commands against the existing repository token resolution and HTTPS transport. The command inventory, generated help and capture guide remain accurate.",
+      "fingerprint": "6da2fc0e26fd073394ea36ae4180fa92f0a40e196b2cba5501263cf2dd9337df"
     }
   },
   {

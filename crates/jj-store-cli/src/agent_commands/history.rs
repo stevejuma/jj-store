@@ -133,7 +133,7 @@ impl Client {
                 ),
             )
             .header("x-jj-store-protocol", "1")
-            .bearer_auth(self.token.expose())
+            .bearer_auth(self.token.expose().as_str())
     }
 
     async fn send<T: DeserializeOwned>(
