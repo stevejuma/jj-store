@@ -46,6 +46,13 @@ the tab. Unknown pending commands remain visible and retain exact retry/receipt
 actions on every tab. Tab selection is transient, and import drafts survive tab
 changes.
 
+E-CI-CAPTURE-RECEIPT-STORY-001 confirms JST-UI-016 and JST-API-001 unchanged:
+Storybook unknown-import acceptance waits for the retained Imports-tab refresh
+control instead of requiring the transient unknown-outcome action to outlive an
+automatic receipt observation. The original request, explicit inspection,
+completed boundary presentation and all production capture behavior remain
+unchanged.
+
 Capture operational errors use the shared notification service under a stable
 installation scope, independent of the selected repository or Agents tab.
 Loading, retries and navigation preserve dismissal; complete successful
