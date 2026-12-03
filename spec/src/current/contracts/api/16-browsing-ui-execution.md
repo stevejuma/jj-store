@@ -1,5 +1,10 @@
 # Browsing UI execution
 
+E-CI-BROWSER-INVENTORY-001 confirms unchanged JST-API-001 browser contracts.
+Shared production presentation chunks retain exact lazy view and retry entries,
+all compiler-reachable assets and the server's existing bounded inventory. No
+transport, authorization, endpoint or source identity changes.
+
 E-APPLICATION-MENU-001 confirms unchanged JST-API-001 browser contracts. The
 shared menu and persistent dialog owners only move existing native commands and
 supported settings reload between desktop/mobile headers. Endpoints, discovery,

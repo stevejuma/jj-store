@@ -31,3 +31,9 @@ static imports, dynamic imports, styles and assets, rejecting missing or unsafe
 references. It excludes unrelated emitted worker entries. Its regression retains
 lazy preview chunks and fonts and fails closed on invalid references; cold
 native-browser acceptance verifies the server's unchanged asset limits.
+
+The production bundler groups repository-owned Community avatar, member and chip
+primitives into a shared chunk so compatible dependency updates retain the
+server's 256-file and 16 KiB browser inventory bounds. Compiler-owned lazy view
+entries, retry URLs, fonts and styles remain included; no asset is dropped to
+meet the bound and no server limit is raised.
