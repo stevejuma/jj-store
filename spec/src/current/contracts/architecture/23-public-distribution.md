@@ -30,11 +30,11 @@ packages/dependencies, embedded RustFS and release metadata. Immutable tags
 select qualified source; no package, tag or digest is replaced. crates.io gets
 the `jj-store` command and linked crates. The work model publishes as
 `jj-store-work` while retaining Rust library `jj_work`; publication MUST reject
-names owned by another source repository. GitHub notes MUST link every crate
-archive, native bundle and standalone server. `jj-history-service`, `jj-vault`,
-`tauri-plugin-jj-store`, and `jj-store-embedded-rustfs` stay `publish = false`
-and are consumed from git. Dependabot groups root and embedded RustFS
-workspaces.
+names from other repositories. GitHub notes MUST link the selected version of
+every crate archive, native bundle and standalone server. `jj-history-service`,
+`jj-vault`, `tauri-plugin-jj-store`, and `jj-store-embedded-rustfs` stay
+`publish = false` and are consumed from git. Dependabot groups root and embedded
+RustFS workspaces.
 
 Generated `changeset-release/main` PRs and trusted dependency PRs from the
 LapisMD dependency App, Dependabot or Renovate MAY skip specification and

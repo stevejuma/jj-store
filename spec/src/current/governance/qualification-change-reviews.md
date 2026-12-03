@@ -53,3 +53,8 @@ not substitute for cold Desktop/hosted or external-provider acceptance.
 E-FORGE-CREDENTIAL-REPLACE-001 maps explicit native token replacement and
 concurrent account/credential guards to JST-FORGE-007 and M31; host adoption and
 live-provider gates remain separate.
+
+E-CI-RELEASE-NOTES-VERSION-002 strengthens JST-ARCH-005 release-note regression
+coverage across coordinated versions and retains every archive, image and crate
+assertion through generated version-PR updates. Runtime generation, publication
+authority and all release gates remain unchanged; M30 stays In progress.
