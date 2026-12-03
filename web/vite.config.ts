@@ -48,8 +48,8 @@ export default defineConfig({
           includeDependenciesRecursively: true,
           groups: [
             {
-              name: "community-presentation",
-              test: /\/web\/src\/lib\/ui\/community-/,
+              name: "community-primitives",
+              test: /\/web\/src\/lib\/ui\/community-(?:chip|member-avatar(?:-group)?|member-hover-card|avatar-picker)\//,
             },
             {
               name: "application-environment",
