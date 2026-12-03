@@ -105,6 +105,8 @@ impl History {
             if &entry.caller != caller || entry.vault != vault {
                 return Err(Error::Denied);
             }
+            // Invalidate work before removal makes Denied observable to other tasks.
+            entry.cancellation.cancel();
             entries.remove(&handle).unwrap()
         };
         finish(entry).await

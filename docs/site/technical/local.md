@@ -135,9 +135,10 @@ attribution with recorded text from `file_at`, using its native file ID as the
 membership proof. Neither annotation nor text reads snapshot dirty editor bytes.
 
 At most one preparation runs at a time; ordinary reads retain separate worker
-capacity. The service bounds retained handles and window scopes. Cancel/close
-waits for actual owned work to exit. Native `revoke(window)` cancels and drains
-only that window; `shutdown()` fences admission and drains all scopes, including
+capacity. The service bounds retained handles and window scopes. Close publishes
+preparation cancellation before handle removal becomes observable, then waits
+for actual owned work to exit. Native `revoke(window)` cancels and drains only
+that window; `shutdown()` fences admission and drains all scopes, including
 cleanup already in progress. Hosts must await these calls before releasing vault
 authority. Destroyed-window/exit transport hooks provide final cleanup. Code and
 companion state remain untouched; conversion, mutation and metadata publication

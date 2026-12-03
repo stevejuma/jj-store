@@ -3,8 +3,8 @@
 Notes extracts `jj-history-service` from optional Tauri without changing
 JST-ARCH-007 history authority, operations, limits or wire formats. Hosts admit
 caller scope/origin and physical-vault generation. `Context.window` is opaque;
-Tauri derives it from the actual WebView. Pinned reads, cancellation and
-supervised drain remain. Private hosted companion/authenticated browser gates
+Tauri derives it from the actual WebView. Close cancels preparation before
+handle removal becomes observable, then drains owned work. Private browser gates
 stay host-owned. [Quarantines](../../governance/25-test-quarantines.md) retain
 literal-filename history coverage gaps.
 

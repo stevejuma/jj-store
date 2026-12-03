@@ -258,8 +258,8 @@
     ],
     "pages": ["docs/site/technical/local.md"],
     "review": {
-      "reason": "Reviewed f58b9363..4d660d4c successful drained-scope retirement and direct bounded pinned metadata reads with reference-operation ancestry validation. Local technical manual preserves admission, original pins and failed-shutdown recovery state.",
-      "fingerprint": "041935d8e843a621bfbeec7b2fab0afc797b2148d334800f8ad3fc722d148c3b"
+      "reason": "Document cancellation publication before handle removal becomes observable; the existing worker join, reader drain, host admission, operation pins and cache formats remain intact.",
+      "fingerprint": "ee7adee0c59f7d2bbb1d5cd76dd753fe461d1c712133163eb2f673f096819b66"
     }
   },
   {

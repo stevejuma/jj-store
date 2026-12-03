@@ -1,6 +1,6 @@
 # Application documentation
 
-JST-DOC-001 includes the reviewed npm-notification retry documentation.
+JST-DOC-001 covers npm notifications and history-close cancellation ordering.
 
 E-REUSABLE-PROGRESS-050 / Notes E-AI-057 records the copied session-layout
 Storybook review. Live integration waits for UI confirmation; grouped custody is
