@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Verified that the integrated inventory retains all five LocalTrusted history paths alongside passkey routes and bootstrap capability. Documented authenticated operator settings transport, server-safe configuration projection, independent permissions, reload visibility, and retained LocalTrusted-only controls.",
-      "fingerprint": "63fca1a99cc77f38d2ef3c0358fe714ee862ee2b5cbdf37e56bbb35baf10805f"
+      "reason": "Correct aggregate OpenAPI route counts after hosted operator settings admission; production HTTP contract and generated references remain unchanged.",
+      "fingerprint": "71791826ec4d9b39f5fe3f57dd668981f70538e2a4058c90886f8fd71b460163"
     }
   },
   {
