@@ -20,7 +20,6 @@ impl Configuration {
         if !cfg!(unix)
             || !self.acp_executable.is_absolute()
             || !self.jj_executable.is_absolute()
-            || self.agents.is_empty()
             || self.agents.len() > 64
         {
             return Err(crate::Error::Config("remote agent configuration"));

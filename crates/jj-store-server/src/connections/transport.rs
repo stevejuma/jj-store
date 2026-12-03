@@ -31,7 +31,7 @@ fn allowed(path: &str, method: &str) -> bool {
         Some("directory") => true,
         Some("operator") => {
             matches!(parts.as_slice(), ["operator", "access"] if method == "GET")
-                || matches!(parts.as_slice(), ["operator", "agents"])
+                || matches!(parts.as_slice(), ["operator", "agents" | "settings"])
         }
         Some("agents") => matches!(
             parts.get(1).copied(),
@@ -230,6 +230,8 @@ mod tests {
         assert!(allowed("operator/access", "GET"));
         assert!(!allowed("operator/access", "POST"));
         assert!(allowed("operator/agents", "POST"));
+        assert!(allowed("operator/settings", "GET"));
+        assert!(allowed("operator/settings", "POST"));
         assert!(!allowed("operator/unknown", "POST"));
         assert!(allowed("directory/identities", "POST"));
     }

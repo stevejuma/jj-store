@@ -1,7 +1,7 @@
 use crate::*;
 use axum::{Json, extract::DefaultBodyLimit, routing::get};
 use jj_store_service::server_settings as settings;
-fn manager(state: &State) -> Result<(&Arc<dyn settings::ServerSettingsManager>, m::PrincipalId)> {
+fn manager(state: &State) -> Result<(&Arc<dyn settings::ServerSettingsManager>, settings::Caller)> {
     let Access::LocalTrusted {
         principal,
         permission: Permission::Admin,
@@ -15,10 +15,10 @@ fn manager(state: &State) -> Result<(&Arc<dyn settings::ServerSettingsManager>, 
             .local_settings
             .as_ref()
             .ok_or_else(Error::unavailable)?,
-        principal,
+        settings::Caller::Local(principal),
     ))
 }
-fn failure(error: settings::Error) -> Error {
+pub(super) fn failure(error: settings::Error) -> Error {
     let (status, code) = match error {
         settings::Error::Denied => (StatusCode::FORBIDDEN, "server_settings_denied"),
         settings::Error::Invalid => (StatusCode::BAD_REQUEST, "invalid_server_settings"),
@@ -45,8 +45,8 @@ async fn status(
     query: routes::Input<routes::Empty>,
 ) -> Result<Response> {
     routes::input(query)?;
-    let (manager, actor) = manager(&state)?;
-    state.json(&manager.status(actor).await.map_err(failure)?)
+    let (manager, caller) = manager(&state)?;
+    state.json(&manager.status(caller).await.map_err(failure)?)
 }
 async fn save(
     ExtractState(state): ExtractState<Arc<State>>,
@@ -57,7 +57,7 @@ async fn save(
     >,
 ) -> Result<Response> {
     routes::input(query)?;
-    let (manager, actor) = manager(&state)?;
+    let (manager, caller) = manager(&state)?;
     let Json(command) = body.map_err(|error| {
         if error.status() == StatusCode::PAYLOAD_TOO_LARGE {
             Error::limit()
@@ -65,7 +65,7 @@ async fn save(
             Error::invalid()
         }
     })?;
-    state.json(&manager.save(actor, command).await.map_err(failure)?)
+    state.json(&manager.save(caller, command).await.map_err(failure)?)
 }
 pub(crate) fn document(document: &mut crate::contract::Document) {
     document.local_endpoint::<routes::Empty, settings::LocalServerSettings>(

@@ -1,8 +1,13 @@
 # Transport semantics
 
 Authenticated operator discovery and restart-bound agent configuration use
-`/v1/operator/access` and `/v1/operator/agents`. Configuration writes require
-`manage-agents` and the exact full-file revision. Repository onboarding uses
+`/v1/operator/access` and `/v1/operator/agents`. Agent writes require
+`manage-agents` and the exact full-file revision. `GET` and `POST`
+`/v1/operator/settings` independently require `manage-configuration` and expose
+only bounded service, protection and replication settings. Workflow hosts,
+filesystem choices, integrations, device compute and launch-owned process
+configuration remain local-only. Saved changes report whether an explicit reload
+or restart is required. Repository onboarding uses
 `/v1/repos/{repo}/agent-access` and its original-intent `/status` endpoint,
 requiring current repository Admin and an enrolled token matching the specified
 principal. Unknown grants retain their snapshot and request identity. These

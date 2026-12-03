@@ -3,7 +3,7 @@ use jj_store_server::{
     installation::{Catalog, Identity, initialize_hosted, initialize_local, initialize_registry},
     registry::Registry,
 };
-use jj_store_service::registry::RepositoryRegistry as _;
+use jj_store_service::{auth::Permission, registry::RepositoryRegistry as _};
 use std::fs;
 
 #[test]
@@ -54,6 +54,18 @@ fn hosted_initialization_is_atomic_private_and_proxy_ready() {
     assert_eq!(policy.tokens().len(), 1);
     assert_eq!(policy.tokens()[0].id, operator.id());
     assert_eq!(policy.tokens()[0].principal, initialized.operator_principal);
+    for permission in [
+        Permission::Admin,
+        Permission::CreateRepository,
+        Permission::ManageIdentities,
+        Permission::ManageAgents,
+        Permission::ManageConfiguration,
+    ] {
+        assert!(
+            policy.authorize(&operator, permission, 0).is_ok(),
+            "hosted operator lacks {permission:?}"
+        );
+    }
     let exposed = operator.expose();
     for name in [
         "server.toml",

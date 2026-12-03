@@ -29,6 +29,24 @@
       { timeout: 10000 },
     );
   }
+  async function openRemoteSettings(canvasElement: HTMLElement) {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", {
+        name: /^Open profile menu for Maya Chen(?: |$)/,
+      }),
+    );
+    await userEvent.click(
+      await within(canvasElement.ownerDocument.body).findByRole("menuitem", {
+        name: "Settings",
+      }),
+    );
+    await canvas.findByRole(
+      "heading",
+      { name: "Profile", level: 1 },
+      { timeout: 10000 },
+    );
+  }
   async function openRepositorySettings(
     canvasElement: HTMLElement,
     mobile = false,
@@ -175,6 +193,38 @@
     await expect(
       c.queryByRole("combobox", { name: "Settings repository" }),
     ).not.toBeInTheDocument();
+  }}
+/>
+
+<Story
+  name="Authenticated Settings exposes server administration"
+  args={{ accessMode: "authenticated" }}
+  play={async ({ canvasElement }) => {
+    await openRemoteSettings(canvasElement);
+    const canvas = within(canvasElement);
+    const navigation = within(
+      canvas.getByRole("navigation", { name: "Settings navigation" }),
+    );
+    const app = within(navigation.getByRole("region", { name: "Server" }));
+    await expect(app.getByRole("button", { name: "Server" })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Agents" })).toBeVisible();
+    for (const localOnly of ["Local service", "Integrations", "Compute"])
+      await expect(
+        navigation.queryByRole("button", { name: localOnly }),
+      ).not.toBeInTheDocument();
+    await userEvent.click(app.getByRole("button", { name: "Server" }));
+    await expect(
+      canvas.getByRole("heading", { name: "Server", level: 1 }),
+    ).toBeVisible();
+    for (const tab of ["Overview", "Limits", "Launch"])
+      await expect(canvas.getByRole("tab", { name: tab })).toBeVisible();
+    await expect(
+      canvas.queryByRole("tab", { name: "Workflows" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(app.getByRole("button", { name: "Agents" }));
+    await expect(
+      canvas.getByRole("heading", { name: "Agents", level: 1 }),
+    ).toBeVisible();
   }}
 />
 

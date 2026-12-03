@@ -54,6 +54,18 @@ and native attachments; runtime configuration stays operator-owned. See
 configuration shape. M27 retains separate installed-runtime, storage and
 platform gates.
 
+On an authenticated first-party browser, global **Server** settings presents
+Overview, Limits, Launch, Protection and Storage. A `manage-configuration`
+operator can conditionally save the server-safe limits, protection and
+protection sections there; a repository's **Sync → Configuration** page saves
+its matching replication entry under the same authority. Launch and Storage
+inventory effective deployment values without making launch-owned paths or
+storage migration remotely editable. Global **Agents** separately presents
+Configuration and sharing plus Access onboarding according to the caller's
+agent, identity and repository permissions. Workflow hosts, filesystem
+selection, integrations and device compute remain LocalTrusted controls even
+when their effective state contributes read-only inventory.
+
 ## Top-level fields
 
 | Key                                  | Meaning                                                                                    |

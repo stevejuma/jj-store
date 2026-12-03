@@ -77,6 +77,13 @@ trusted launch configuration; browser requests cannot override them. Adapters
 remain separately installed and authenticated on the service PATH. See
 [agent sessions](../guides/agent-execution.md).
 
+Published containers and full release archives place `lapis-acp`, the paired
+custom `jj`, and `jj-store-rustfs` beside the server. Hosted initialization uses
+those owned resources by default, so remote agent administration does not depend
+on a separately installed upstream JJ. The explicit executable environment
+variables remain supported for qualified custom deployments and test harnesses;
+changing them is launch configuration and still requires a server restart.
+
 Full distributions stage ACP and the following helpers beside the service. These
 trusted server environment variables select explicit absolute resource paths;
 agent Advanced rows cannot override controller-owned names.

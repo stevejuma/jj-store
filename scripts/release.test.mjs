@@ -94,6 +94,22 @@ test("container images retain the paired embedded RustFS runtime", () => {
   );
   assert.match(dockerfile, /EXPOSE 8080/);
   assert.match(dockerfile, /CMD \["serve-hosted"\]/);
+  assert.match(
+    dockerfile,
+    /COPY --from=qualified-payload \/payload\/jj-store-jj \/usr\/local\/bin\/jj-store-jj/,
+  );
+  assert.match(
+    dockerfile,
+    /COPY --from=qualified-payload \/payload\/lapis-acp \/usr\/local\/bin\/lapis-acp/,
+  );
+  assert.match(
+    dockerfile,
+    /JJ_STORE_ACP_EXECUTABLE=\/usr\/local\/bin\/lapis-acp/,
+  );
+  assert.match(
+    dockerfile,
+    /JJ_STORE_AGENT_JJ_EXECUTABLE=\/usr\/local\/bin\/jj-store-jj/,
+  );
   for (const path of [
     ".github/workflows/publish-main-image.yml",
     ".github/workflows/publish-release.yml",
@@ -102,6 +118,14 @@ test("container images retain the paired embedded RustFS runtime", () => {
       readFileSync(path, "utf8"),
       /cp .*jj-store-rustfs \.release\/image\/jj-store-rustfs/,
     );
+  for (const path of [
+    ".github/workflows/publish-main-image.yml",
+    ".github/workflows/publish-release.yml",
+  ]) {
+    const source = readFileSync(path, "utf8");
+    assert.match(source, /cp .*jj-store-jj \.release\/image\/jj-store-jj/);
+    assert.match(source, /cp .*lapis-acp \.release\/image\/lapis-acp/);
+  }
 });
 test("all public package versions have an acyclic coordinated graph", () => {
   const data = metadata();

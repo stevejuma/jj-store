@@ -56,6 +56,21 @@
   }}
 />
 <Story
+  name="Hosted operator service limits"
+  args={{ operator: true }}
+  play={async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(
+      await c.findByText(
+        "Server administrator settings. Save changes, then use Reload saved settings to apply them while the server stays online.",
+      ),
+    ).toBeVisible();
+    await expect(
+      c.getByRole("spinbutton", { name: "Concurrent requests" }),
+    ).toBeEnabled();
+  }}
+/>
+<Story
   name="Installation protection"
   args={{ section: "protection" }}
   play={async ({ canvasElement }) => {

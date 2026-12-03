@@ -225,7 +225,9 @@ impl Document {
             operation["tags"] = json!(["administration"]);
             operation["security"] = json!([{"repositoryBearer":[]}]);
             operation["description"] = json!(if path == "/operator/access" {
-                "Requires an enrolled installation identity. Reports independent manage-agents and manage-identities operator capabilities; grants no execution or repository authority."
+                "Requires a current operator credential. Reports independent manage-agents, manage-configuration and manage-identities capabilities without requiring directory enrollment; grants no execution or repository authority."
+            } else if path == "/operator/settings" {
+                "Requires fresh manage-configuration operator permission on an authenticated deployment. Reads and conditionally saves bounded service, protection and replication settings while workflow hosts and launch-owned infrastructure remain local-only. Saved changes require an explicit supported reload or restart."
             } else if path.starts_with("/operator/") {
                 "Requires fresh manage-agents operator permission on an authenticated native deployment. Reads saved and effective definitions and enrolled principals. Conditional saves replace only remote_agents in the private TOML file; activation requires a server restart. Unknown saves must be checked by reading saved state, never blindly replayed."
             } else {
@@ -544,6 +546,7 @@ pub fn openapi() -> Value {
     crate::connections::document(&mut document);
     crate::remote_agents::document(&mut document);
     crate::agent_administration::document(&mut document);
+    crate::operator_settings::document(&mut document);
     crate::agent_access::document(&mut document);
     crate::runtime_reload::document(&mut document);
     crate::server_settings::document(&mut document);

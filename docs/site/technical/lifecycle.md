@@ -46,7 +46,11 @@ start atomically creates authenticated registry, operator verifier, managed
 storage identity and strict format-2 configuration beneath `/data/jj-store`. The
 application listens on private HTTP port 8080 while the configured public origin
 stays HTTPS. Coolify/Traefik owns certificates and WebSocket proxying; restarts
-reuse the volume and encrypted browser sessions.
+reuse the volume and encrypted browser sessions. The image carries the paired
+custom JJ, ACP controller and RustFS runtime as owned resources. Server and
+Agent settings may activate supported saved domains without replacing this
+listener or storage lifetime; executable, TLS and storage-lifecycle changes
+remain restart-managed.
 
 Capture-control and import operations release their private coordination locks
 when their owning guard ends. A descriptor briefly inherited while starting a

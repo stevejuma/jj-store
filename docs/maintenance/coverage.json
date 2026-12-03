@@ -70,8 +70,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the LocalTrusted history admission and the native receipt inspection used for exact snapshot recovery.",
-      "fingerprint": "e85a8df16a11dfe49c5f4e5ca2fdcddd7c76dc44c4aeeb393fdc36104547ba66"
+      "reason": "Reviewed LocalTrusted history admission and native receipt inspection for exact snapshot recovery. Documented independent hosted agent and server-settings administration, exact revision saves, reload visibility, aggregate operator Admin, and retained local-only workflow, filesystem, integration, device and process boundaries.",
+      "fingerprint": "aaaaac507521e166dca8b4134378e034a2000538d071d26f28b440b8964e06d6"
     }
   },
   {
@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Documented private passkey custody, authenticated localhost development, and HTTPS reverse-proxy enablement. Reviewed the default-off LocalTrusted snapshot import setting, its source discovery, and independent live-capture lifecycle.",
-      "fingerprint": "fcaf08a060bef87f28785136b2e9177258c8f55fb156dde8e3e3eafcdd300bac"
+      "reason": "Documented private passkey custody, authenticated localhost development, HTTPS reverse-proxy enablement, and the default-off LocalTrusted snapshot import setting with independent live capture. Documented hosted Server and Agents settings parity, bundled ACP, paired JJ and RustFS resources, supported reload domains, and retained restart-managed infrastructure boundaries.",
+      "fingerprint": "e3be8bdd819a50319b21d7e51885e6e2d37b74c7a2144730e550b83df2a04d6d"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Documented the new operator Admin permission in source help and regenerated CLI reference output.",
-      "fingerprint": "22fc59bfb91bf16a2013f39a93c26a863afbfb79097788493afdf481f2718680"
+      "reason": "Documented independent manage-agents and manage-configuration grants, aggregate operator Admin, separate repository authority and bundled application-owned CLI resources.",
+      "fingerprint": "a1274ac217715fa7aa0eda9d193360e60ac9a44c363dcdeceb7400c12f3a6bc8"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Verified that the integrated inventory explicitly requires all five LocalTrusted history paths alongside the passkey routes. The existing OpenAPI and HTTP manual still describe the same routes and bootstrap capability.",
-      "fingerprint": "509675d40082827e6b6ab0b0e384793ceda8fae56187cadab4f17e3207a1f2b7"
+      "reason": "Correct aggregate OpenAPI route counts after hosted operator settings admission; production HTTP contract and generated references remain unchanged.",
+      "fingerprint": "71791826ec4d9b39f5fe3f57dd668981f70538e2a4058c90886f8fd71b460163"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed padded icon-led passkey settings rows and removal of the orphaned remote Agents Unknown status against the Settings and browsing guides; authentication, authorization, session and agent recovery behavior remain unchanged. Reviewed the Capture settings import browser, exact request recovery, and open-session navigation described in the capture guide.",
-      "fingerprint": "d934b0fc2026018fc3e570c689fa274399be637b1dbd676406438d794ae2e6fb"
+      "reason": "Reviewed padded icon-led passkey settings rows, removal of the orphaned remote Agents Unknown status, Capture settings import, exact request recovery, and open-session navigation. Documented access-mode-specific Settings navigation, hosted Server inventory and configuration tabs, agent sharing, and access onboarding with independent capabilities.",
+      "fingerprint": "94a032038cc848869cb2c75fc895010c6321d662faf662a70c3c09c9f0d3b0f7"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated OpenAPI and HTTP references for the six passkey authentication and management routes. Documented the new history routes and independent capability with generated request and response shapes.",
-      "fingerprint": "fc543a282b67b2ff528d77aafea2057d08459c5dfa79efdc80fdb7425932c075"
+      "reason": "Regenerated OpenAPI and HTTP references for all six passkey routes and the history routes with their independent capability and generated shapes. Reviewed generated OpenAPI and CLI references for operator server settings, manage-configuration, and aggregate Admin while preserving separate repository and execution grants.",
+      "fingerprint": "9345192e701407500491280d4ebb4925ed89b769e58b497844cc59ed756c5993"
     }
   },
   {

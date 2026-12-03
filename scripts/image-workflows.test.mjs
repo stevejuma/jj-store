@@ -58,11 +58,40 @@ test("main image installs protoc before the embedded runtime build", () => {
 
 test("server container installs its runtime D-Bus library before dropping privileges", () => {
   const dockerfile = readFileSync("Dockerfile", "utf8");
-  assert.match(dockerfile, /^FROM debian:12-slim@sha256:[a-f0-9]{64}$/m);
+  assert.match(
+    dockerfile,
+    /^FROM debian:bookworm-slim@sha256:[a-f0-9]{64} AS runtime-libs$/m,
+  );
+  assert.match(
+    dockerfile,
+    /^FROM gcr\.io\/distroless\/cc-debian12:nonroot@sha256:[a-f0-9]{64}$/m,
+  );
   const install = dockerfile.indexOf("libdbus-1-3");
   const nonroot = dockerfile.indexOf("USER 65532:65532");
   assert.ok(install >= 0 && install < nonroot);
-  assert.match(dockerfile, /rm -rf \/var\/lib\/apt\/lists\/\*/);
+  assert.match(dockerfile, /COPY --from=runtime-libs \/runtime-libs\/ \//);
+});
+
+test("server images carry the paired first-party agent runtime", () => {
+  const dockerfile = readFileSync("Dockerfile", "utf8");
+  assert.match(dockerfile, /payload\/jj-store-jj/);
+  assert.match(dockerfile, /payload\/lapis-acp/);
+  assert.match(
+    dockerfile,
+    /JJ_STORE_AGENT_JJ_EXECUTABLE=\/usr\/local\/bin\/jj-store-jj/,
+  );
+  assert.match(
+    dockerfile,
+    /JJ_STORE_ACP_EXECUTABLE=\/usr\/local\/bin\/lapis-acp/,
+  );
+  for (const path of [
+    ".github/workflows/publish-main-image.yml",
+    ".github/workflows/publish-release.yml",
+  ]) {
+    const workflow = readFileSync(path, "utf8");
+    assert.match(workflow, /cp .*jj-store-jj \.release\/image\/jj-store-jj/);
+    assert.match(workflow, /cp .*lapis-acp \.release\/image\/lapis-acp/);
+  }
 });
 
 test("server container leaves the registry state directory for explicit initialization", () => {
@@ -75,17 +104,8 @@ test("server container leaves the registry state directory for explicit initiali
 
 test("container acceptance initializes an absent registry below the writable volume root", () => {
   const acceptance = readFileSync("scripts/container-acceptance.py", "utf8");
-  assert.match(
-    acceptance,
-    /^registry_state = "\/var\/lib\/jj-store\/registry"$/mu,
-  );
-  assert.match(acceptance, /"registry", "init", "--state-dir", registry_state/);
-  assert.match(
-    acceptance,
-    /installation = "\{registry_state\}\/installation\.json"/,
-  );
-  assert.match(
-    acceptance,
-    /catalog = "\{registry_state\}\/repositories\.json"/,
-  );
+  assert.match(acceptance, /f"type=volume,src=\{volume\},dst=\/data"/);
+  assert.match(acceptance, /Path\('\/state\/jj-store\/server\.toml'\)/);
+  assert.match(acceptance, /run\(first, True\)/);
+  assert.match(acceptance, /run\(second, False\)/);
 });

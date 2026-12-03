@@ -1,12 +1,15 @@
 # Credentials and access
 
-Authenticated native servers distinguish `manage-agents` from
-`manage-identities`, repository Admin and agent execution permission. An
-enrolled operator uses **Agents → Manage server access** to save restart-bound
-agent definitions and principal allowlists. Identity enrollment and repository
-Write grants remain separate actions. The gateway forwards those bounded
-authorized APIs; it does not expose LocalTrusted runtime management. See
-[agent sessions](../guides/agent-execution.md).
+Authenticated native servers distinguish `manage-agents` and
+`manage-configuration` from `manage-identities`, repository Admin and agent
+execution permission. The global **Agents** page saves agent definitions and
+principal allowlists with `manage-agents`; global **Server** conditionally saves
+bounded service and protection settings with `manage-configuration`, while each
+repository's Sync settings save its replication entry under the same authority.
+Identity enrollment and repository Write grants remain separate actions. The
+gateway forwards those bounded authorized APIs; it does not expose LocalTrusted
+workflow hosts, filesystem selection, integrations, device compute or process
+management. See [agent sessions](../guides/agent-execution.md).
 
 ## LocalTrusted
 

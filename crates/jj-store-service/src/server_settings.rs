@@ -1,4 +1,5 @@
 //! Installation-local operational configuration; no repository or worker mutation.
+use crate::auth::BearerToken;
 use jj_store_model::{CommitId, PrincipalId, RepositoryId};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -108,6 +109,16 @@ pub enum Error {
     #[error("save outcome unknown")]
     Unknown,
 }
+#[derive(Clone)]
+pub enum Caller {
+    Local(PrincipalId),
+    Operator(BearerToken),
+}
+impl Caller {
+    pub fn is_operator(&self) -> bool {
+        matches!(self, Self::Operator(_))
+    }
+}
 #[async_trait::async_trait]
 pub trait ServerSettingsManager: Send + Sync {
     /// Bounded file revision only; no configuration/status projection or worker access.
@@ -117,10 +128,10 @@ pub trait ServerSettingsManager: Send + Sync {
     fn freshness(&self) -> Option<tokio::sync::broadcast::Receiver<crate::freshness::Change>> {
         None
     }
-    async fn status(&self, actor: PrincipalId) -> Result<LocalServerSettings, Error>;
+    async fn status(&self, caller: Caller) -> Result<LocalServerSettings, Error>;
     async fn save(
         &self,
-        actor: PrincipalId,
+        caller: Caller,
         request: SaveServerSettings,
     ) -> Result<LocalServerSettings, Error>;
 }

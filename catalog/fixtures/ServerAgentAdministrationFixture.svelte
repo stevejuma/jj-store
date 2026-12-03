@@ -99,6 +99,7 @@
       ? null
       : {
           agents: !identityOperator,
+          configuration: !identityOperator,
           identities: identityOperator,
         },
   );

@@ -320,12 +320,7 @@ pub fn initialize_hosted(
     };
     let mut operator_policy = TokenPolicy::new(Scope::Operator);
     operator_policy
-        .grant(
-            operator_token,
-            operator_principal,
-            Permission::CreateRepository,
-            None,
-        )
+        .grant(operator_token, operator_principal, Permission::Admin, None)
         .map_err(|_| Error::Config("operator grant"))?;
     let config = config::Config {
         custom_data_index_persistence: true,

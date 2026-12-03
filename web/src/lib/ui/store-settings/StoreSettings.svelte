@@ -15,6 +15,7 @@
   import StoreServiceSettings from "./StoreServiceSettings.svelte";
   import StoreIntegrations from "./StoreIntegrations.svelte";
   import StorePasskeySettings from "./StorePasskeySettings.svelte";
+  import StoreRemoteAgentSettings from "./StoreRemoteAgentSettings.svelte";
   import type { StoreSettingsSection } from "./model.js";
 
   let {
@@ -105,10 +106,16 @@
     {:else if section === "service"}
       <StoreServiceSettings
         {controller}
+        remote={controller.state.accessMode === "authenticated"}
         bind:active={() => selectedTab ?? "overview", selectTab}
       />
     {:else if section === "integrations"}
       <StoreIntegrations {controller} />
+    {:else if section === "agents" && controller.state.accessMode === "authenticated"}
+      <StoreRemoteAgentSettings
+        {controller}
+        bind:active={() => selectedTab ?? "configuration", selectTab}
+      />
     {:else if section === "agents"}
       <StoreNotice
         noticeKey="capture-repository"

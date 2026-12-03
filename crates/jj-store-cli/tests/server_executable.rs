@@ -42,7 +42,9 @@ fn command() -> Command {
         .env_remove("JJ_STORE_BACKUP_ACCESS_KEY")
         .env_remove("JJ_STORE_BACKUP_SECRET_KEY")
         .env_remove("JJ_STORE_BACKUP_SESSION_TOKEN")
-        .env_remove("JJ_STORE_BACKUP_INTERVAL_SECONDS");
+        .env_remove("JJ_STORE_BACKUP_INTERVAL_SECONDS")
+        .env_remove("JJ_STORE_ACP_EXECUTABLE")
+        .env_remove("JJ_STORE_AGENT_JJ_EXECUTABLE");
     cmd
 }
 fn success(output: Output) -> String {
@@ -908,6 +910,50 @@ fn hosted_backup_overlay_rejects_partial_configuration_and_never_persists() {
     let error = String::from_utf8_lossy(&complete.stderr);
     assert!(!error.contains("hosted backup requires"));
     assert!(!error.contains("test-secret-key"));
+    assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
+}
+
+#[cfg(unix)]
+#[test]
+fn hosted_agent_overlay_requires_a_paired_runtime_and_never_persists() {
+    let root = tempfile::tempdir().unwrap();
+    let (state, web, original) = hosted_backup_fixture(&root);
+    let acp = root.path().join("lapis-acp");
+    let jj = root.path().join("jj-store-jj");
+    fs::write(&acp, "runtime").unwrap();
+    fs::write(&jj, "runtime").unwrap();
+    let partial = command()
+        .env("JJ_STORE_ACP_EXECUTABLE", &acp)
+        .args([
+            "serve-hosted",
+            "--state-dir",
+            state.to_str().unwrap(),
+            "--web-root",
+            web.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!partial.status.success());
+    assert!(
+        String::from_utf8_lossy(&partial.stderr)
+            .contains("hosted agent runtime requires both ACP and JJ executables")
+    );
+    assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
+
+    let complete = command()
+        .env("JJ_STORE_ACP_EXECUTABLE", acp.canonicalize().unwrap())
+        .env("JJ_STORE_AGENT_JJ_EXECUTABLE", jj.canonicalize().unwrap())
+        .args([
+            "serve-hosted",
+            "--state-dir",
+            state.to_str().unwrap(),
+            "--web-root",
+            web.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(!complete.status.success());
+    assert!(!String::from_utf8_lossy(&complete.stderr).contains("hosted agent runtime"));
     assert_eq!(fs::read(state.join("server.toml")).unwrap(), original);
 }
 

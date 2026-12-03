@@ -26,6 +26,12 @@ publication use the initiating caller's current authority, never a LocalTrusted
 administrator fallback. Bound read/stream continuation and receipt recovery also
 reauthorize.
 
+E-HOSTED-PARITY-001 adds no repository mutation shortcut. Operator server
+settings conditionally replace only service, protection or replication fields;
+operator agent settings conditionally replace only private runtime definitions.
+Every repository grant, execution launch and native publication still requires
+its independent current authority and original request identity.
+
 JST-MUT-001 configuration reload retains native manifest CAS as publication
 authority. A shared publication lease serializes protection-policy replacement
 with in-flight native/application publication. Old read pins remain valid; new

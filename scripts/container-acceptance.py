@@ -98,8 +98,33 @@ try:
     assert metadata["Config"]["Cmd"] == ["serve-hosted"]
     assert "8080/tcp" in metadata["Config"]["ExposedPorts"]
     assert "7443/tcp" not in metadata["Config"]["ExposedPorts"]
+    environment = dict(
+        value.split("=", 1) for value in metadata["Config"].get("Env", [])
+    )
+    assert environment["JJ_STORE_ACP_EXECUTABLE"] == "/usr/local/bin/lapis-acp"
+    assert (
+        environment["JJ_STORE_AGENT_JJ_EXECUTABLE"]
+        == "/usr/local/bin/jj-store-jj"
+    )
     assert docker("run", "--rm", image, "--version").stdout.strip().startswith(
         "jj-store "
+    )
+    docker(
+        "run",
+        "--rm",
+        "--entrypoint",
+        "/usr/local/bin/jj-store-jj",
+        image,
+        "store",
+        "--help",
+    )
+    docker(
+        "run",
+        "--rm",
+        "--entrypoint",
+        "/usr/local/bin/lapis-acp",
+        image,
+        "--help",
     )
 
     docker("volume", "create", volume)

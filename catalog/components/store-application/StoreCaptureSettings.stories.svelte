@@ -198,7 +198,7 @@
       c.getByRole("button", { name: /Import history for/ }),
     );
     await userEvent.click(
-      c.getByRole("button", { name: "Check original import receipt" }),
+      await c.findByRole("button", { name: "Refresh import status" }),
     );
     await expect(
       c.queryByText("Capture outcome unknown"),

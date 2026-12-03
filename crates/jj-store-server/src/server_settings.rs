@@ -1,9 +1,7 @@
 //! Conditional configuration saves, independent of runtime control gates.
+mod authority;
 mod inventory;
-use crate::{
-    capture_management::authority::Authority, config::Config, installation::Identity, policy,
-};
-use jj_store_model::PrincipalId;
+use crate::{config::Config, installation::Identity, policy};
 use jj_store_service::server_settings::*;
 use sha2::{Digest, Sha256};
 use std::{
@@ -17,7 +15,7 @@ struct Inner {
     path: PathBuf,
     effective: Arc<std::sync::RwLock<Config>>,
     workflow_runtime: jj_store_service::workflow_host::RuntimeSlot,
-    authority: Authority,
+    authority: authority::Authority,
 }
 #[derive(Clone)]
 pub struct Manager(Arc<Inner>);
@@ -43,8 +41,7 @@ impl Manager {
             path: policy::outside_checkout(path)?,
             effective: Arc::new(std::sync::RwLock::new(config.clone())),
             workflow_runtime: Default::default(),
-            authority: Authority::new(path, config, identity)
-                .map_err(|_| crate::Error::Config("local settings authority"))?,
+            authority: authority::Authority::new(path, config, identity)?,
         })))
     }
     pub(crate) fn with_effective(mut self, effective: Arc<std::sync::RwLock<Config>>) -> Self {
@@ -62,15 +59,8 @@ impl Manager {
             .workflow_runtime = runtime;
         self
     }
-    fn admit(&self, actor: PrincipalId) -> Result<(), Error> {
-        self.0
-            .authority
-            .configuration(actor)
-            .map(|_| ())
-            .map_err(|e| match e {
-                jj_store_service::capture_management::Error::Denied => Error::Denied,
-                _ => Error::Unavailable,
-            })
+    fn admit(&self, caller: &Caller) -> Result<(), Error> {
+        self.0.authority.authorize(caller).map(|_| ())
     }
     fn bytes(&self) -> Result<Vec<u8>, Error> {
         policy::read_regular(&self.0.path, 64 * 1024).map_err(|_| Error::Unavailable)
@@ -83,10 +73,32 @@ impl Manager {
         }
         Ok((hex::encode(Sha256::digest(&bytes)), config))
     }
-    fn report(&self) -> Result<LocalServerSettings, Error> {
+    fn report(&self, caller: &Caller) -> Result<LocalServerSettings, Error> {
         let (revision, config) = self.read()?;
-        let desired = wire(&config)?;
-        let effective = wire(&*self.0.effective.read().map_err(|_| Error::Unavailable)?)?;
+        let mut desired = wire(&config)?;
+        let mut effective = wire(&*self.0.effective.read().map_err(|_| Error::Unavailable)?)?;
+        let mut inventory = inventory::values(
+            &config,
+            &*self.0.effective.read().map_err(|_| Error::Unavailable)?,
+        )?;
+        let mut workflow_runtime = self
+            .0
+            .workflow_runtime
+            .read()
+            .map_err(|_| Error::Unavailable)?
+            .as_ref()
+            .map(|r| r.status());
+        if caller.is_operator() {
+            desired.workflow = Default::default();
+            effective.workflow = Default::default();
+            workflow_runtime = None;
+            inventory.retain(|value| {
+                value.name != "workflow_host"
+                    && value.name != "workflow_hosts"
+                    && !value.name.starts_with("workflow_host.")
+                    && !value.name.starts_with("workflow_hosts[")
+            });
+        }
         Ok(LocalServerSettings {
             version: 1,
             revision,
@@ -94,22 +106,13 @@ impl Manager {
             desired,
             effective,
             sync_defaults: convert(&crate::config::ReplicationLimits::default())?,
-            workflow_runtime: self
-                .0
-                .workflow_runtime
-                .read()
-                .map_err(|_| Error::Unavailable)?
-                .as_ref()
-                .map(|r| r.status()),
-            inventory: inventory::values(
-                &config,
-                &*self.0.effective.read().map_err(|_| Error::Unavailable)?,
-            )?,
+            workflow_runtime,
+            inventory,
         })
     }
     fn persist(
         &self,
-        actor: PrincipalId,
+        caller: Caller,
         command: SaveServerSettings,
     ) -> Result<LocalServerSettings, Error> {
         if command.version != 1
@@ -124,7 +127,7 @@ impl Manager {
         let mut lock = self.0.path.as_os_str().to_owned();
         lock.push(".settings.lock");
         let _lock = policy::exclusive_lock(Path::new(&lock)).map_err(|_| Error::Busy)?;
-        self.admit(actor)?;
+        self.admit(&caller)?;
         let (revision, mut config) = self.read()?;
         if revision != command.expected_revision {
             return Err(Error::Stale);
@@ -132,6 +135,9 @@ impl Manager {
         let mut workflow = None;
         let (key, value) = match command.update {
             ServerSettingsUpdate::Workflow(value) => {
+                if caller.is_operator() {
+                    return Err(Error::Denied);
+                }
                 config.workflow_hosts = value.admitted;
                 config.workflow_host = value.local;
                 workflow = Some(config.workflow_host.clone());
@@ -191,7 +197,7 @@ impl Manager {
         temp.write_all(output.as_bytes())
             .and_then(|()| temp.as_file().sync_all())
             .map_err(|_| Error::Unavailable)?;
-        self.admit(actor)?;
+        self.admit(&caller)?;
         if self.read()?.0 != revision {
             return Err(Error::Stale);
         }
@@ -199,8 +205,8 @@ impl Manager {
         File::open(parent)
             .and_then(|f| f.sync_all())
             .map_err(|_| Error::Unknown)?;
-        self.admit(actor).map_err(|_| Error::Unknown)?;
-        self.report().map_err(|_| Error::Unknown)
+        self.admit(&caller).map_err(|_| Error::Unknown)?;
+        self.report(&caller).map_err(|_| Error::Unknown)
     }
 }
 #[async_trait::async_trait]
@@ -216,12 +222,12 @@ impl ServerSettingsManager for Manager {
     ) -> Option<tokio::sync::broadcast::Receiver<jj_store_service::freshness::Change>> {
         Some(self.0.changes.subscribe())
     }
-    async fn status(&self, actor: PrincipalId) -> Result<LocalServerSettings, Error> {
+    async fn status(&self, caller: Caller) -> Result<LocalServerSettings, Error> {
         let this = self.clone();
         tokio::task::spawn_blocking(move || {
-            this.admit(actor)?;
-            let report = this.report()?;
-            this.admit(actor)?;
+            this.admit(&caller)?;
+            let report = this.report(&caller)?;
+            this.admit(&caller)?;
             Ok(report)
         })
         .await
@@ -229,12 +235,12 @@ impl ServerSettingsManager for Manager {
     }
     async fn save(
         &self,
-        actor: PrincipalId,
+        caller: Caller,
         request: SaveServerSettings,
     ) -> Result<LocalServerSettings, Error> {
         let this = self.clone();
         tokio::task::spawn_blocking(move || {
-            let result = this.persist(actor, request);
+            let result = this.persist(caller, request);
             // The blocking owner can settle after the HTTP caller has gone away.
             if result.is_ok() || matches!(result, Err(Error::Unknown)) {
                 this.0.changes.send(jj_store_service::freshness::Change {

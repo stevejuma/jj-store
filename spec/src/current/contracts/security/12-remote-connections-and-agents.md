@@ -33,20 +33,24 @@ administrator-controlled. Native repositories already present on the remote
 server and existing WorkStore homes are the initial profile. Personal
 provisioning and Git transfer are deferred.
 
-The separate operator editor requires fresh `manage-agents` authorization for
-reads and saves, including before file replacement and response delivery. It
-exposes no local-management API. `manage-identities`, repository Admin and
-execution permission cannot authorize agent configuration. Sharing is a saved
-principal allowlist, with explicit saved-runtime reload made visible. The
+The separate operator editors require fresh `manage-agents` authorization for
+agent reads/saves and fresh `manage-configuration` authorization for server-safe
+operational reads/saves, including before file replacement and response
+delivery. They expose no local-management API. `manage-identities`, repository
+Admin and execution permission cannot authorize either independent editor.
+Workflow hosts and launch-owned infrastructure remain local-only. Sharing is a
+saved principal allowlist, with explicit saved-runtime reload made visible. The
 fixed-origin gateway admits these bounded operator endpoints and existing
-identity administration; the remote checks their independent capabilities.
+identity administration; capability discovery checks the operator credential
+directly without making directory enrollment an authorization prerequisite.
 
-An explicitly provisioned operator-scoped Admin credential aggregates
-`create-repository`, `manage-identities`, `manage-agents` and
-`manage-configuration`. The aggregate remains independent from repository Admin:
-a bearer credential used for both roles requires separate grants in the operator
-and repository policies. It does not expose LocalTrusted connection, filesystem,
-process or device-management APIs to an authenticated deployment.
+The hosted bootstrap credential and any explicitly provisioned operator-scoped
+Admin credential aggregate `create-repository`, `manage-identities`,
+`manage-agents` and `manage-configuration`. The aggregate remains independent
+from repository Admin: a bearer credential used for both roles requires separate
+grants in the operator and repository policies. It does not expose LocalTrusted
+connection, filesystem, process or device-management APIs to an authenticated
+deployment.
 
 Installation token bindings select the caller. Repository token grants must name
 the same principal. Profiles and avatars are presentation, not authorization.
