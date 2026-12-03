@@ -54921,7 +54921,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -54948,7 +54948,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -54984,7 +54984,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55043,7 +55043,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55064,7 +55064,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55092,7 +55092,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55158,7 +55158,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55185,7 +55185,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55221,7 +55221,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55294,7 +55294,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55321,7 +55321,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55357,7 +55357,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55419,7 +55419,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55440,7 +55440,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55468,7 +55468,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55533,7 +55533,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55560,7 +55560,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55596,7 +55596,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55665,7 +55665,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55692,7 +55692,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55728,7 +55728,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55802,7 +55802,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55829,7 +55829,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55865,7 +55865,7 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;
@@ -55926,7 +55926,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Object not committed in the selected snapshot or unknown route. */
+      /** @description The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication. */
       404: {
         headers: {
           [name: string]: unknown;
@@ -55947,7 +55947,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index. */
+      /** @description hosted_history_intent_conflict or hosted_history_busy. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -55975,7 +55975,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Busy, unavailable, corrupt or incomplete history. */
+      /** @description Import unavailable or outcome unknown. Preserve the original request identity. */
       503: {
         headers: {
           [name: string]: unknown;

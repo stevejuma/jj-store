@@ -391,10 +391,10 @@ qualifying the complete heavy cohort, public artifacts or shadow UI skips.
 
 E-HOSTED-PARITY-001 patch-releases authenticated Server/Agents settings and adds
 `lapis-acp`/`jj-store-jj` to image and archive payloads. Protected CI, helper
-smoke, image publication and live acceptance remain mandatory. The opt-in
-local and hosted history importers declare minor releases. Verified backup
-retains its minor release and real R2/RustFS recovery gates. E-CONVERSATIONS-NPM-003
-retains its M30 artifact and release gates.
+smoke, image publication and live acceptance remain mandatory. The opt-in local
+and hosted history importers declare minor releases. Verified backup retains its
+minor release and real R2/RustFS recovery gates. E-CONVERSATIONS-NPM-003 retains
+its M30 artifact and release gates.
 
 [Docker validation governance](../../governance/09-catalog-validation.md)
 retains exact toolchain prerequisites, comparison pins and quarantine limits.

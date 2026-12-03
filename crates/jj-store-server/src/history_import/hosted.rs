@@ -16,7 +16,7 @@ use std::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
-    time::{Duration, Instant},
+    time::Instant,
 };
 use tokio::{
     io::{AsyncReadExt as _, AsyncSeekExt as _, AsyncWriteExt as _},
@@ -61,7 +61,7 @@ impl Manager {
         Self {
             state: state.to_owned(),
             installation,
-            previews: Mutex::default(),
+            previews: Arc::default(),
             confirm: Mutex::default(),
             upload_slots: Arc::new(Semaphore::new(2)),
         }

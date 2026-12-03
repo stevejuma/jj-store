@@ -132,5 +132,5 @@ target retained live capture workers and their original receipts.
 
 `jj agent history` uses explicit HTTPS server and repository selections for
 preview, confirmation and receipt status. The CLI uses existing repository
-credentials and accepts text or JSON output. OpenCode export reads one
-selected SQLite session locally and writes the owned version-1 session stream.
+credentials and accepts text or JSON output. OpenCode export reads one selected
+SQLite session locally and writes the owned version-1 session stream.

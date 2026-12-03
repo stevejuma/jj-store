@@ -66,5 +66,7 @@ JST-API-001 adds authenticated repository-scoped history import capability,
 binary upload, preview page and cancel, confirmation and exact-request status.
 Current Write is required before reading the body and again before publication.
 Upload and preview authorize no write. The server bounds upload and preview
-size, deletes raw bytes after processing, and retains only sanitized entries
-and opaque handles. A lost confirmation retains the original request identity.
+size, deletes raw bytes after processing, and retains only sanitized entries and
+opaque handles. A lost confirmation retains the original request identity.
+Unknown status does not prove rejection. On an unavailable or timed-out
+confirmation, retain the original request identity and inspect its receipt.

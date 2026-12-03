@@ -1,6 +1,6 @@
 use super::*;
 use crate::capture_test_fixture::{A, B, Fixture, SECRET};
-use std::io::Cursor;
+use std::{io::Cursor, time::Duration};
 
 fn destination(
     fixture: &Fixture,

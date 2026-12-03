@@ -312,6 +312,14 @@ impl Document {
             operation["description"] = json!(
                 "Authenticated native repository Write is required for every request. Source uploads are bounded and temporary. Only exact confirmed sanitized previews can publish imported AgentStore snapshots."
             );
+            operation["responses"]["404"]["description"] = json!(
+                "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication."
+            );
+            operation["responses"]["409"]["description"] =
+                json!("hosted_history_intent_conflict or hosted_history_busy.");
+            operation["responses"]["503"]["description"] = json!(
+                "Import unavailable or outcome unknown. Preserve the original request identity."
+            );
             if method == "post" && path.ends_with("/preview") {
                 operation["requestBody"] = json!({"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}});
             }

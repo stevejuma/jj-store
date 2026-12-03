@@ -3,9 +3,9 @@
 Hosted history selects the exact sanitized preview under current repository
 Write and a server-derived actor. A durable accepted intent, followed by the
 existing manifest publication, selects the import. Inspection never dispatches
-publication. Exact retries preserve the accepted intent across restarts.
-Shared AgentStore and ReviewStore engines are library-owned under JST-ARCH-006.
-Service adapters consume their neutral immutable I/O interfaces and preserve the
+publication. Exact retries preserve the accepted intent across restarts. Shared
+AgentStore and ReviewStore engines are library-owned under JST-ARCH-006. Service
+adapters consume their neutral immutable I/O interfaces and preserve the
 existing actor, admission, receipt and unknown-outcome mappings. Extraction does
 not authorize execution or introduce a new mutation publication path.
 

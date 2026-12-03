@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed authenticated native server initialization of the hosted importer alongside the existing independent installation-local capture manager.",
-      "fingerprint": "53869c5c4e309b3558f76d1fa8626ed58a92d8bba10e7926abfcac4991169abe"
+      "reason": "Reviewed authenticated native server initialization of the hosted importer alongside the existing independent installation-local capture manager. Verified asynchronous preview ownership against the existing setup.",
+      "fingerprint": "f6479b5ab473963e72501db237a0fe96a589607b504ba9b37fbdf905ccb8e853"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Documented repository Write admission, raw selected-file upload, sanitized pages and receipt-backed confirmation through the hosted history API.",
-      "fingerprint": "ab6c3d0baf7789368b011b04979ad8d92cba7f542694f087eb5bfe6863967478"
+      "reason": "Reviewed the hosted history route inventory and its explicit conflict, unavailable and unknown-outcome responses against the generated HTTP manual.",
+      "fingerprint": "826e6a4c6f8bc3597eac81ee60891dc54261466c381dd03b3ebccdacdf2d4061"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted Agents import dialog and its owned picker, sanitized preview, and exact-request recovery. The capture guide describes the selected-file upload and both clients.",
-      "fingerprint": "2d8a186619e9e4a7e3eb13a99bfa411dbc6f0fdf4b572f670aa8005ec95ca988"
+      "reason": "Reviewed the hosted Agents picker and client types with the clarified hosted history response descriptions.",
+      "fingerprint": "c1433a2a41d3c491ec602f367e1afc9eb98de04f53f1071f661ff821adaa888c"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Updated the OpenAPI and generated HTTP references for repository history import with authenticated browser session and bearer admission.",
-      "fingerprint": "cf1d6e7044bcc54e2728de8757134be1817e64ad792ab3a54aa6432f173d31b9"
+      "reason": "Regenerated hosted history OpenAPI response descriptions for expired previews and unknown exact-request outcomes.",
+      "fingerprint": "8018f7c2192ae1d1095056813aa9a7143947c05482b1c04848841768bc293004"
     }
   },
   {

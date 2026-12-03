@@ -19780,7 +19780,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route.",
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication.",
       "content": {
         "application/json": {
           "schema": {
@@ -19810,7 +19810,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index.",
+      "description": "hosted_history_intent_conflict or hosted_history_busy.",
       "content": {
         "application/json": {
           "schema": {
@@ -19850,7 +19850,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history.",
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity.",
       "content": {
         "application/json": {
           "schema": {
@@ -19920,7 +19920,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Access denied, including revoked credentials or disallowed Origin."
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route."
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication."
     },
     "405": {
       "description": "Unsupported method."
@@ -19929,7 +19929,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Native query canceled."
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index."
+      "description": "hosted_history_intent_conflict or hosted_history_busy."
     },
     "410": {
       "description": "Index task expired or was lost on server restart."
@@ -19941,7 +19941,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Unsupported request media type or content encoding."
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history."
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity."
     },
     "504": {
       "description": "Request or response deadline exceeded."
@@ -20040,7 +20040,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route.",
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication.",
       "content": {
         "application/json": {
           "schema": {
@@ -20070,7 +20070,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index.",
+      "description": "hosted_history_intent_conflict or hosted_history_busy.",
       "content": {
         "application/json": {
           "schema": {
@@ -20110,7 +20110,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history.",
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity.",
       "content": {
         "application/json": {
           "schema": {
@@ -20258,7 +20258,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route.",
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication.",
       "content": {
         "application/json": {
           "schema": {
@@ -20288,7 +20288,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index.",
+      "description": "hosted_history_intent_conflict or hosted_history_busy.",
       "content": {
         "application/json": {
           "schema": {
@@ -20328,7 +20328,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history.",
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity.",
       "content": {
         "application/json": {
           "schema": {
@@ -20442,7 +20442,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Access denied, including revoked credentials or disallowed Origin."
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route."
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication."
     },
     "405": {
       "description": "Unsupported method."
@@ -20451,7 +20451,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Native query canceled."
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index."
+      "description": "hosted_history_intent_conflict or hosted_history_busy."
     },
     "410": {
       "description": "Index task expired or was lost on server restart."
@@ -20463,7 +20463,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Unsupported request media type or content encoding."
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history."
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity."
     },
     "504": {
       "description": "Request or response deadline exceeded."
@@ -20578,7 +20578,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route.",
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication.",
       "content": {
         "application/json": {
           "schema": {
@@ -20608,7 +20608,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index.",
+      "description": "hosted_history_intent_conflict or hosted_history_busy.",
       "content": {
         "application/json": {
           "schema": {
@@ -20648,7 +20648,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history.",
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity.",
       "content": {
         "application/json": {
           "schema": {
@@ -20757,7 +20757,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route.",
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication.",
       "content": {
         "application/json": {
           "schema": {
@@ -20787,7 +20787,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index.",
+      "description": "hosted_history_intent_conflict or hosted_history_busy.",
       "content": {
         "application/json": {
           "schema": {
@@ -20827,7 +20827,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history.",
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity.",
       "content": {
         "application/json": {
           "schema": {
@@ -20969,7 +20969,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route.",
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication.",
       "content": {
         "application/json": {
           "schema": {
@@ -20999,7 +20999,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index.",
+      "description": "hosted_history_intent_conflict or hosted_history_busy.",
       "content": {
         "application/json": {
           "schema": {
@@ -21039,7 +21039,7 @@ Authenticated native repository Write is required for every request. Source uplo
       }
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history.",
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity.",
       "content": {
         "application/json": {
           "schema": {
@@ -21133,7 +21133,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Access denied, including revoked credentials or disallowed Origin."
     },
     "404": {
-      "description": "Object not committed in the selected snapshot or unknown route."
+      "description": "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication."
     },
     "405": {
       "description": "Unsupported method."
@@ -21142,7 +21142,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Native query canceled."
     },
     "409": {
-      "description": "Select an operation, reselect after epoch/cursor reset, or prepare the reported snapshot index."
+      "description": "hosted_history_intent_conflict or hosted_history_busy."
     },
     "410": {
       "description": "Index task expired or was lost on server restart."
@@ -21154,7 +21154,7 @@ Runs the same authorized GET validation and drops the body. No JSON, binary byte
       "description": "Unsupported request media type or content encoding."
     },
     "503": {
-      "description": "Busy, unavailable, corrupt or incomplete history."
+      "description": "Import unavailable or outcome unknown. Preserve the original request identity."
     },
     "504": {
       "description": "Request or response deadline exceeded."
