@@ -12,6 +12,10 @@ container or publication qualification gate. M30 remains in progress. Source
 workflow checks cannot establish a successful hosted App-created candidate or
 complete release qualification.
 
+Release-note regression coverage MUST exercise the selected coordinated version
+and explicit later versions. Artifact, image and crate links MUST NOT be
+validated against a fixed historical release version.
+
 ## Qualified source automation
 
 JST-ARCH-005 retains private root/native release synchronization, public

@@ -192,19 +192,30 @@ test("coordinated release uses repository-owned Cargo package names", () => {
   assert.equal(published.includes("jj-work"), false);
 });
 test("GitHub release notes link native downloads and every Cargo package", () => {
-  const data = metadata();
-  const notes = releaseNotes("# Changes", data);
-  assert.match(
-    notes,
-    /releases\/download\/v0\.2\.0\/jj-store-0\.2\.0-aarch64-apple-darwin\.tar\.gz/,
-  );
-  assert.match(notes, /docker pull ghcr\.io\/stevejuma\/jj-store:v0\.2\.0/);
-  for (const { name } of publishablePackages(data)) {
-    assert.match(notes, new RegExp(`crates\\.io/crates/${name}/0\\.2\\.0`));
-    assert.match(
-      notes,
-      new RegExp(`crates\\.io/api/v1/crates/${name}/0\\.2\\.0/download`),
+  for (const version of new Set([
+    metadata().version,
+    "0.2.0",
+    "0.3.0",
+    "1.2.3",
+  ])) {
+    const data = { ...metadata(), version };
+    const notes = releaseNotes("# Changes", data);
+    assert.ok(
+      notes.includes(
+        `releases/download/v${version}/jj-store-${version}-aarch64-apple-darwin.tar.gz`,
+      ),
     );
+    assert.ok(
+      notes.includes(`docker pull ghcr.io/stevejuma/jj-store:v${version}`),
+    );
+    for (const { name } of publishablePackages(data)) {
+      assert.ok(notes.includes(`https://crates.io/crates/${name}/${version})`));
+      assert.ok(
+        notes.includes(
+          `https://crates.io/api/v1/crates/${name}/${version}/download)`,
+        ),
+      );
+    }
   }
 });
 test("Cargo publication rejects a package name owned by another repository", async () => {
