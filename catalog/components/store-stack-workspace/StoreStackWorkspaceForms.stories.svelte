@@ -48,6 +48,11 @@
   play={async ({ canvasElement }) => {
     const canvas = workspaceCanvas(canvasElement),
       portal = workspacePortal(canvasElement);
+    await canvas.findByRole(
+      "region",
+      { name: "Unstaged files" },
+      { timeout: 5_000 },
+    );
     await unassignedFile(canvasElement, "README.md");
     await userEvent.click(
       canvas.getByRole("button", { name: "Assign hunk document shortcut" }),
