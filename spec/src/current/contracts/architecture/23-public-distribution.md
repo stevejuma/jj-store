@@ -88,8 +88,8 @@ authentication follows the
 
 Native CI verifies the runner's compiler triple and builds/tests its native
 debug profile in one shared target root. This avoids a second optimized build
-and duplicate native compilation during qualification. Release archives still
-require the separately qualified optimized build and complete publication gates.
+and duplicate native compilation. Release archives use a four-hour fail-closed
+ceiling, separately qualified optimized build and complete publication gates.
 
 Browser CI consumes source-bound server/client, runtime and browser/Help/catalog
 artifacts from one producer attempt, retained by failed-only UI reruns. The
