@@ -70,8 +70,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed LocalTrusted history admission and native receipt inspection for exact snapshot recovery. Documented independent hosted agent and server-settings administration, exact revision saves, reload visibility, aggregate operator Admin, and retained local-only workflow, filesystem, integration, device and process boundaries.",
-      "fingerprint": "aaaaac507521e166dca8b4134378e034a2000538d071d26f28b440b8964e06d6"
+      "reason": "Reviewed hosted history authority, bounded upload and exact receipt recovery over the existing native AgentStore publication path.",
+      "fingerprint": "da42e28cc9b62785dcadde9f4e92c3e61c592d060bd578495cc07cf8c85ea0f1"
     }
   },
   {
@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Documented private passkey custody, authenticated localhost development, HTTPS reverse-proxy enablement, and the default-off LocalTrusted snapshot import setting with independent live capture. Documented hosted Server and Agents settings parity, bundled ACP, paired JJ and RustFS resources, supported reload domains, and retained restart-managed infrastructure boundaries.",
-      "fingerprint": "e3be8bdd819a50319b21d7e51885e6e2d37b74c7a2144730e550b83df2a04d6d"
+      "reason": "Reviewed authenticated native server initialization of the hosted importer alongside the existing independent installation-local capture manager.",
+      "fingerprint": "53869c5c4e309b3558f76d1fa8626ed58a92d8bba10e7926abfcac4991169abe"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Documented independent manage-agents and manage-configuration grants, aggregate operator Admin, separate repository authority and bundled application-owned CLI resources.",
-      "fingerprint": "a1274ac217715fa7aa0eda9d193360e60ac9a44c363dcdeceb7400c12f3a6bc8"
+      "reason": "Documented hosted history preview, confirmation, status and one-session OpenCode export in the command inventory and capture guide.",
+      "fingerprint": "0f82d4d62afcd4540d0b236ef4d15cebd0db9c861cb5b60ee5e6183f75476ed9"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Correct aggregate OpenAPI route counts after hosted operator settings admission; production HTTP contract and generated references remain unchanged.",
-      "fingerprint": "71791826ec4d9b39f5fe3f57dd668981f70538e2a4058c90886f8fd71b460163"
+      "reason": "Documented repository Write admission, raw selected-file upload, sanitized pages and receipt-backed confirmation through the hosted history API.",
+      "fingerprint": "ab6c3d0baf7789368b011b04979ad8d92cba7f542694f087eb5bfe6863967478"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed padded icon-led passkey settings rows, removal of the orphaned remote Agents Unknown status, Capture settings import, exact request recovery, and open-session navigation. Documented access-mode-specific Settings navigation, hosted Server inventory and configuration tabs, agent sharing, and access onboarding with independent capabilities.",
-      "fingerprint": "94a032038cc848869cb2c75fc895010c6321d662faf662a70c3c09c9f0d3b0f7"
+      "reason": "Reviewed the hosted Agents import dialog and its owned picker, sanitized preview, and exact-request recovery. The capture guide describes the selected-file upload and both clients.",
+      "fingerprint": "2d8a186619e9e4a7e3eb13a99bfa411dbc6f0fdf4b572f670aa8005ec95ca988"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated OpenAPI and HTTP references for all six passkey routes and the history routes with their independent capability and generated shapes. Reviewed generated OpenAPI and CLI references for operator server settings, manage-configuration, and aggregate Admin while preserving separate repository and execution grants.",
-      "fingerprint": "9345192e701407500491280d4ebb4925ed89b769e58b497844cc59ed756c5993"
+      "reason": "Updated the OpenAPI and generated HTTP references for repository history import with authenticated browser session and bearer admission.",
+      "fingerprint": "cf1d6e7044bcc54e2728de8757134be1817e64ad792ab3a54aa6432f173d31b9"
     }
   },
   {

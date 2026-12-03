@@ -12,6 +12,7 @@ readme = "README.md"
 [dependencies]
 jj-workflow.workspace = true
 jj-store-capture.workspace = true
+lapis-ai-capture = { workspace = true, features = ["opencode-sqlite"] }
 jj-collab.workspace = true
 jj-agent.workspace = true
 jj-review.workspace = true
@@ -34,7 +35,7 @@ jj-store-wal.workspace = true
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "json"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "json", "stream"] }
 url = "2"
 sha2 = "0.11"
 hex = "0.4"
@@ -43,7 +44,7 @@ getrandom = "0.4"
 tempfile = "3"
 dirs = "7"
 shlex = "2.0"
-tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "process", "io-util"] }
+tokio = { version = "1", features = ["fs", "rt-multi-thread", "time", "sync", "process", "io-util"] }
 rustix = { version = "=1.1.6", features = ["process"] }
 tonic = { version = "0.14", features = ["transport"] }
 

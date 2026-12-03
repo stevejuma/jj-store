@@ -1,6 +1,7 @@
 //! Installation-local history browser. All source and preview selectors are opaque.
 use super::*;
 use jj_store_model::RepositoryId;
+use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -166,6 +167,60 @@ pub trait CaptureHistory: Send + Sync {
     async fn inspect(
         &self,
         actor: PrincipalId,
+        query: HistoryImportQuery,
+    ) -> Result<HistoryImportStatus, Error>;
+}
+
+/// Bounded binary ingress for one user-selected file.
+pub const HOSTED_HISTORY_SOURCE_BYTES: u64 = 64 * 1024 * 1024;
+pub const OPENCODE_HISTORY_EXPORT: &str = "jj-store-opencode-session-v1";
+
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HostedHistoryCapability {
+    pub max_source_bytes: u64,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HostedHistoryUpload {
+    pub harness: HistoryHarness,
+}
+
+/// Repository and current request authority are resolved by the transport.
+pub struct HostedHistoryDestination {
+    pub repository: RepositoryId,
+    pub session: Arc<crate::native::NativeSession>,
+}
+pub type HostedHistoryReader = std::pin::Pin<Box<dyn tokio::io::AsyncRead + Send>>;
+
+#[async_trait::async_trait]
+pub trait HostedHistory: Send + Sync {
+    async fn upload(
+        &self,
+        destination: HostedHistoryDestination,
+        harness: HistoryHarness,
+        reader: HostedHistoryReader,
+        declared: Option<u64>,
+    ) -> Result<HistoryPreviewHandle, Error>;
+    async fn page(
+        &self,
+        destination: HostedHistoryDestination,
+        query: HistoryPreviewQuery,
+    ) -> Result<HistoryPreviewPage, Error>;
+    async fn cancel(
+        &self,
+        destination: HostedHistoryDestination,
+        query: HistoryPreviewHandle,
+    ) -> Result<HistorySettings, Error>;
+    async fn confirm(
+        &self,
+        destination: HostedHistoryDestination,
+        command: HistoryImportCommand,
+    ) -> Result<HistoryImportStatus, Error>;
+    async fn status(
+        &self,
+        destination: HostedHistoryDestination,
         query: HistoryImportQuery,
     ) -> Result<HistoryImportStatus, Error>;
 }

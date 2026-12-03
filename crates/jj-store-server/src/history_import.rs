@@ -21,6 +21,7 @@ use std::{
 use tokio::sync::Mutex;
 
 mod browse;
+pub(crate) mod hosted;
 mod journal;
 mod preview;
 mod publication;

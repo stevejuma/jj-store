@@ -387,10 +387,18 @@ pub(super) async fn prepare(
     } else {
         None
     };
+    let hosted_history =
+        (matches!(http_access, HttpAccess::Authenticated) && host.is_some()).then(|| {
+            Arc::new(crate::history_import::hosted::Manager::new(
+                &state,
+                identity.installation.clone(),
+            )) as Arc<dyn jj_store_service::capture_management::HostedHistory>
+        });
     let http = HttpApi::with_search(
         host,
         state.join("native-reads"),
         HttpConfig {
+            hosted_history,
             repository_deletion,
             workflow_hosts: config.workflow_hosts.clone(),
             workflow_admission: Some(workflow_admission.clone()),

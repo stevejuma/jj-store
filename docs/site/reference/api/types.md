@@ -24515,6 +24515,25 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
 }
 ```
 
+## HostedHistoryCapability
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "max_source_bytes": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "max_source_bytes"
+  ]
+}
+```
+
 ## ThreadWorkspaceOutcome
 
 ```text

@@ -141,3 +141,7 @@ The agent capture guide distinguishes independent snapshot import from live
 capture backfill. The guide names the supported historical source formats, the
 repository binding requirement, the preview bound, and exact-request recovery
 after an unconfirmed submission.
+
+The import guide distinguishes hosted single-file upload from device-local
+history browsing, documents repository Write and raw transfer, and describes
+preview confirmation and recovery by the original request ID.

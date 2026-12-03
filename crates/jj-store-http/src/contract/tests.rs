@@ -320,6 +320,10 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
         "/v1/local/capture/history/preview",
         "/v1/local/capture/history/preview/cancel",
         "/v1/local/capture/history/imports",
+        "/v1/repos/{repo}/agent/history-imports",
+        "/v1/repos/{repo}/agent/history-imports/capability",
+        "/v1/repos/{repo}/agent/history-imports/preview",
+        "/v1/repos/{repo}/agent/history-imports/preview/cancel",
         "/v1/local/integrations",
         "/v1/local/repos/{repo}/forge",
         "/v1/local/repos/{repo}/working-tree/observe",
@@ -369,7 +373,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
     ] {
         assert!(paths.contains_key(path), "missing integrated route: {path}");
     }
-    assert_eq!(paths.len(), 218);
+    assert_eq!(paths.len(), 222);
     assert_eq!(
         paths
             .keys()
@@ -382,7 +386,7 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             .keys()
             .filter(|name| !name.starts_with("/v1/local/"))
             .count(),
-        123
+        127
     );
     let mut ids = std::collections::BTreeSet::new();
     for (name, path) in paths {
@@ -461,6 +465,13 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             } else if name.starts_with("/v1/local/") {
                 assert_eq!(operation["security"], json!([{}]));
                 assert_eq!(operation["tags"], json!(["local"]));
+            } else if name.starts_with("/v1/repos/{repo}/agent/history-imports") {
+                assert_eq!(operation["parameters"][0]["name"], "repo");
+                assert_eq!(
+                    operation["security"],
+                    json!([{"repositoryBearer":[]},{"browserSession":[]}])
+                );
+                assert_eq!(operation["tags"], json!(["agent-history"]));
             } else if name.starts_with("/v1/agents") {
                 assert_eq!(operation["security"], json!([{"repositoryBearer":[]}]));
                 assert_eq!(operation["tags"], json!(["agents"]));
@@ -496,6 +507,11 @@ fn contract_inventory_covers_security_methods_media_and_task_bodies() {
             "name": "__Host-jj-store-session",
             "description": "Opaque Secure, HttpOnly, SameSite=Strict first-party session. Server-side state resolves to repository credentials and expires after seven days."
         })
+    );
+    let upload = &paths["/v1/repos/{repo}/agent/history-imports/preview"]["post"];
+    assert_eq!(
+        upload["requestBody"]["content"]["application/octet-stream"]["schema"]["format"],
+        "binary"
     );
     let activity = &paths["/v1/agents/stream"]["get"];
     assert_eq!(activity["parameters"][1]["name"], "after");

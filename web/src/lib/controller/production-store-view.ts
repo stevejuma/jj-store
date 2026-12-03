@@ -235,6 +235,9 @@ export function productionControllerSurface(
   pause?: StoreController["actions"]["setRefreshPaused"],
 ): StoreController {
   return {
+    get hostedHistory() {
+      return source()?.hostedHistory;
+    },
     get blame() {
       return source()?.blame;
     },
