@@ -17,7 +17,7 @@ import {
   validateReview,
   validateCoverage,
 } from "./docs/review.mjs";
-import { renderCommand } from "./docs/references.mjs";
+import { apiGroup, renderCommand } from "./docs/references.mjs";
 import { helpAssets } from "./docs/assets.mjs";
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "jj-store-docs-"));
@@ -105,6 +105,13 @@ test("command reference retains nested usage aliases values and inherited option
     "Repository \\| directory",
   ])
     assert.ok(markdown.includes(expected), expected);
+});
+test("HTTP references keep operator routes in their own bounded page", () => {
+  assert.equal(apiGroup("/v1/operator/access"), "operator");
+  assert.equal(apiGroup("/v1/operator/settings"), "operator");
+  assert.equal(apiGroup("/v1/bootstrap"), "installation");
+  assert.equal(apiGroup("/v1/repos/repo/agent"), "collaboration");
+  assert.equal(apiGroup("/v1/repos/repo/replication"), "administration");
 });
 function bundle(root, files = ["index.html", "concepts/index.html"]) {
   mkdirSync(join(root, "concepts"), { recursive: true });

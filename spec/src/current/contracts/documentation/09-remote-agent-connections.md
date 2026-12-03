@@ -39,6 +39,12 @@ reviews cover the service, configuration, CLI, HTTP, application and generated
 contract topics. Documentation acceptance does not qualify the candidate image
 or deployed server.
 
+Generated HTTP documentation keeps installation/device routes and operator
+settings/access routes on separate source-derived pages. Both remain linked from
+the complete HTTP API index and retain their exact OpenAPI bodies. This split
+preserves JST-DOC-002 comparison and JST-DOC-004's unchanged 8-MiB per-asset
+bound instead of relaxing Help admission as operator contracts grow.
+
 E-APP-RELOAD-001 documents **Reload saved settings**, supported domains,
 independent reload permission, unchanged listener/storage identity, per-domain
 results and recovery of the original unknown request. Agent launch and Compute

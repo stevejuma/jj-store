@@ -103,6 +103,7 @@ nav:
       - HTTP API:
           - Overview: reference/http-api.md
           - Installation and device: reference/api/installation.md
+          - Operator settings and access: reference/api/operator.md
           - Code: reference/api/code.md
           - Collaboration: reference/api/collaboration.md
           - Projects and tasks: reference/api/work.md

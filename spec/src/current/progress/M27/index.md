@@ -126,6 +126,14 @@ application environment, retaining every lazy view and reviewed icon inside the
 unchanged 256-entry and 16-KiB native inventory. Focused cold manifest and
 dynamic-closure checks pass; exact-head CI, image publication, live deployment
 and independent platform, provider, storage and visual gates remain open.
+
+E-HOSTED-PARITY-REBASE-001 reviews M27 with status unchanged. Current-main
+integration preserves merged passkey/history reviews and every hosted parity
+change. Exact generated HTTP references now separate operator settings/access
+from installation/device content so the complete indexed Help closure remains
+inside unchanged asset bounds. Exact-head CI, image publication, live deployment
+and independent platform, provider, storage, desktop-delivery and visual gates
+remain open.
 <!-- generated-navigation -->
 
 ## Pages

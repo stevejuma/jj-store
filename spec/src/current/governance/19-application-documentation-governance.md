@@ -12,6 +12,12 @@ search, theme, retry and browser-history checks. Record missing-bundle refusal
 separately from retained-bundle rebuild recovery. Unrelated storage/Rust suites
 and visual baselines remain outside this UI/documentation slice.
 
+Source-derived HTTP reference groups keep installation/device and operator
+administration routes on separate pages when their complete rendered contracts
+would exceed the unchanged per-asset Help bound. The generated index must retain
+every group, and comparison, link, anchor and bounded-closure checks remain
+fail-closed.
+
 The user-requested performance-first bounded-read continuation runs focused
 regressions and affected package/boundary checks per delivery change. Complete
 combined integration, large-scale, fault, cold-browser, real-RustFS and release
