@@ -1,5 +1,37 @@
 # jj-store
 
+## 0.3.0
+
+### Minor Changes
+
+- [#127](https://github.com/stevejuma/jj-store/pull/127)
+  [`237c32a`](https://github.com/stevejuma/jj-store/commit/237c32ab8962187415a254f40389f1469872a124)
+  Thanks [@stevejuma](https://github.com/stevejuma)! - Add an opt-in local
+  session importer for Codex CLI, Cursor, and OpenCode. Preview sanitized
+  conversations in Capture settings and save read-only snapshots to their
+  verified repositories.
+
+- [#119](https://github.com/stevejuma/jj-store/pull/119)
+  [`ab855cf`](https://github.com/stevejuma/jj-store/commit/ab855cf4c6d5b848db06236f05ade6dafb7b3d64)
+  Thanks [@stevejuma](https://github.com/stevejuma)! - Add immediate and
+  scheduled verified native backups, immutable R2 restore points, live server
+  backup status and an offline fully verified restore command.
+
+### Patch Changes
+
+- [#117](https://github.com/stevejuma/jj-store/pull/117)
+  [`6895aa9`](https://github.com/stevejuma/jj-store/commit/6895aa9dc72938dd000af69e7384ee14bb2f58cf)
+  Thanks [@stevejuma](https://github.com/stevejuma)! - Bundle embedded RustFS
+  and add an automatically initialized reverse-proxy hosted profile for
+  first-party Coolify deployments.
+
+- [#128](https://github.com/stevejuma/jj-store/pull/128)
+  [`d0cd04f`](https://github.com/stevejuma/jj-store/commit/d0cd04f11f62515c3bb272ed75c7e7c396edcc49)
+  Thanks [@stevejuma](https://github.com/stevejuma)! - Expose authenticated
+  Server and Agents settings, add independent operator configuration authority,
+  and bundle the first-party agent runtimes in hosted images and release
+  archives.
+
 ## 0.2.0
 
 ### Minor Changes
