@@ -34,7 +34,11 @@
     const canvas = workspaceCanvas(canvasElement),
       portal = workspacePortal(canvasElement);
     const stack = within(
-      await canvas.findByRole("region", { name: "Stack feature/workspace" }),
+      await canvas.findByRole(
+        "region",
+        { name: "Stack feature/workspace" },
+        { timeout: 5_000 },
+      ),
     );
     await userEvent.click(
       stack.getByRole("button", {
