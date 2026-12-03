@@ -80,6 +80,12 @@ accessibility contract. Interaction fixtures await the mounted view controls;
 they retain each owned loading phase, draft and layout assertion. Classic-only
 fixtures declare that view locally without changing the Document default.
 
+Cold stack-form acceptance MUST await the mounted Unstaged files region before
+selecting a file. This uses the existing five-second workspace transition
+budget; command, selection, settings and accessibility assertions remain intact.
+Catalog prebundling includes the history import folder icon so discovering that
+lazy view cannot reload an in-flight browser test.
+
 The shared inbox loading announcement names the selected domain: Threads and
 agent Sessions retain distinct accessible status labels while using the same
 repository-group skeleton.
