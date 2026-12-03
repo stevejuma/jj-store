@@ -1,5 +1,12 @@
 # Catalog validation
 
+The cold Node 22 static-catalog regression exposed Chromium
+`ERR_INSUFFICIENT_RESOURCES` while Docs instantiated multiple application
+iframes against 926 separately emitted JavaScript assets. Catalog build-only
+shared-module groups bound that fanout. The complete static acceptance,
+interaction/accessibility, catalog type and unit lanes remain required; network
+and browser-error guards remain unchanged.
+
 E-S6-UI-TOOLING-001 qualifies the supported
 Storybook10.6.7/Vitest4.1.12/Vite8.3.8 cohort through the complete directly
 affected UI/catalog and CI-tooling lanes. Pre-existing

@@ -1,5 +1,11 @@
 # Application startup
 
+JST-UI-001 cold static Docs previews MUST support simultaneous application
+canvases without exhausting browser request resources. Static catalog builds
+group shared framework, icon and Design Core helper modules while preserving
+independently addressable stories, production roots and strict network/error
+guards.
+
 Loading navigation retains an accessible name for every advertised section,
 including Local service Workflows, before its owning module arrives. Each
 asynchronous graph, evolution, inspection or collaboration continuation rechecks
