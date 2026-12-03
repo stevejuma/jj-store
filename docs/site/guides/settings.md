@@ -28,17 +28,30 @@ Within repository Settings, category and subtab changes keep the same selected
 operation and pending action. Other navigation stays guarded while a repository
 action needs recovery; changing categories never retries that action.
 
-For authenticated remote agent administration, select the server and use
-**Agents → Manage server access**. An enrolled `manage-agents` operator can edit
-definitions and messaging allowlists; use **Reload saved settings** to activate.
-Access onboarding separately exposes identity enrollment/revocation and native
-repository Write grants according to the current token's permissions. The form
-retains drafts and exact pending intents across tabs, blocks connection changes
-while unsettled, and pauses hidden reads. See
+On an authenticated server, global Settings has a **Server** group with
+**Server** and **Agents** pages. Server offers Overview, Limits, Launch,
+Protection and Storage; an enrolled `manage-configuration` operator can save the
+server-safe limits and protection sections. A repository's **Sync →
+Configuration** page saves its replication entry under the same authority.
+Launch and Storage include deployment inventory, but do not expose workflow
+hosts, filesystem selection, integrations, device compute or process
+configuration. Agents offers **Configuration and sharing** to a `manage-agents`
+operator and **Access onboarding** for identity enrollment/revocation and native
+repository Write grants according to the current token's independent
+permissions. Use **Reload saved settings** to activate supported saved domains.
+The forms retain drafts and exact pending intents across tabs, block connection
+changes while unsettled, and pause hidden reads. See
 [agent sessions](agent-execution.md).
 
-Open **Settings** from the profile menu for Profile, Custom emoji, Appearance,
-Local service, Integrations, Agents and Compute. Local service includes
+Open **Settings** from the profile menu. Personal Profile, Custom emoji,
+Security and Appearance are shared. LocalTrusted installations additionally show
+Local service, Integrations, Agents and Compute under App; authenticated
+installations show only the Server and Agents pages described above. **Security
+→ Passkeys** lists authenticators bound to the current token and can add or
+remove one without exposing that token to browser storage. Registration requires
+a secure same-origin connection and an existing browser session. Keep the token
+available for bootstrap and recovery; removing a passkey does not revoke other
+passkeys, the token or the current session. Local service includes
 installation-wide Protection and Storage configuration, workflow hosts, folder
 registration and Add folder. **Local service → Workflows** configures
 execution-principal admission and an optional local event/action host. Save
@@ -66,7 +79,8 @@ installation and access configuration.
 On an authenticated first-party server, **Sign out** in that same profile menu
 revokes the opaque browser session and clears protected repository state. The
 underlying bearer credential is not stored in browser settings and is not
-returned by session status. LocalTrusted installations have no bearer sign-out.
+returned by session status. It does not revoke registered passkeys or their
+bound token. LocalTrusted installations have no bearer sign-out.
 
 Global Settings links record the section and tab, for example
 `#/settings?section=agents&tab=runtimes`. Reload restores that page, and a root
@@ -400,16 +414,17 @@ outcomes retain the original request: use Check save status or Retry original
 save before another action. Filesystem-only installations show these settings as
 unavailable.
 
-Global Settings groups Profile, Appearance and Custom emoji under Personal;
-Local service, Integrations, Agents and Compute appear under App. The app
-version is at the bottom of the sidebar, below Help. The single Application menu
-(horizontal kebab) contains **Reload saved settings** alongside available
-repository actions. It appears in the desktop top header. On narrow browser
-screens, the top header is hidden and the menu moves into the body toolbar,
-including Workflows and History, using the same placement as Projects. Open
-dialogs and drafts survive resizing. Reload applies saved supported server
-configuration while preserving drafts, original pending requests and the running
-server.
+Global Settings groups Profile, Security, Appearance and Custom emoji under
+Personal. LocalTrusted installations put Local service, Integrations, Agents and
+Compute under App; authenticated installations instead put Server and Agents
+under Server. The app version is at the bottom of the sidebar, below Help. The
+single Application menu (horizontal kebab) contains **Reload saved settings**
+alongside available repository actions. It appears in the desktop top header. On
+narrow browser screens, the top header is hidden and the menu moves into the
+body toolbar, including Workflows and History, using the same placement as
+Projects. Open dialogs and drafts survive resizing. Reload applies saved
+supported server configuration while preserving drafts, original pending
+requests and the running server.
 
 For GitHub YAML execution, enable **GitHub workflow executor** in Workflows
 settings. Configure the native Forgejo Runner 13.2.0 executable, Docker

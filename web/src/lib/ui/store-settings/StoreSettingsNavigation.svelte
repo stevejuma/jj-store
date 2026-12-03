@@ -8,46 +8,55 @@
   import ServerIcon from "@lucide/svelte/icons/server";
   import CpuIcon from "@lucide/svelte/icons/cpu";
   import PlugIcon from "@lucide/svelte/icons/plug";
+  import ShieldCheckIcon from "@lucide/svelte/icons/shield-check";
   import type { StoreSettingsSection } from "./model.js";
   import "./StoreSettingsNavigation.css";
 
   let {
     section,
     compact = false,
-    installationManagement = true,
+    accessMode = "local_trusted",
     onSelect,
     onClose,
   }: {
     section: StoreSettingsSection;
     compact?: boolean;
-    installationManagement?: boolean;
+    accessMode?: "bootstrapping" | "authenticated" | "local_trusted";
     onSelect: (section: StoreSettingsSection) => void;
     onClose: () => void;
   } = $props();
 
-  const groups = [
-    {
-      label: "Personal",
-      items: [
-        { id: "profile", label: "Profile", icon: UserIcon },
-        { id: "appearance", label: "Appearance", icon: PaletteIcon },
-        { id: "custom-emoji", label: "Custom emoji", icon: SmileIcon },
-      ],
-    },
-    {
-      label: "App",
-      items: [
-        { id: "service", label: "Local service", icon: ServerIcon },
-        { id: "integrations", label: "Integrations", icon: PlugIcon },
-        { id: "agents", label: "Agents", icon: BotIcon },
-        { id: "compute", label: "Compute", icon: CpuIcon },
-      ],
-    },
-  ] as const;
-  const visibleGroups = $derived(
-    installationManagement
-      ? groups
-      : groups.filter((group) => group.label === "Personal"),
+  const personal = {
+    label: "Personal",
+    items: [
+      { id: "profile", label: "Profile", icon: UserIcon },
+      { id: "security", label: "Security", icon: ShieldCheckIcon },
+      { id: "appearance", label: "Appearance", icon: PaletteIcon },
+      { id: "custom-emoji", label: "Custom emoji", icon: SmileIcon },
+    ],
+  } as const;
+  const local = {
+    label: "App",
+    items: [
+      { id: "service", label: "Local service", icon: ServerIcon },
+      { id: "integrations", label: "Integrations", icon: PlugIcon },
+      { id: "agents", label: "Agents", icon: BotIcon },
+      { id: "compute", label: "Compute", icon: CpuIcon },
+    ],
+  } as const;
+  const remote = {
+    label: "Server",
+    items: [
+      { id: "service", label: "Server", icon: ServerIcon },
+      { id: "agents", label: "Agents", icon: BotIcon },
+    ],
+  } as const;
+  const groups = $derived(
+    accessMode === "local_trusted"
+      ? [personal, local]
+      : accessMode === "authenticated"
+        ? [personal, remote]
+        : [personal],
   );
 </script>
 
@@ -67,7 +76,7 @@
     <span>Back to jj-store</span>
   </Button>
   <div class="store-settings-navigation__groups">
-    {#each visibleGroups as group (group.label)}
+    {#each groups as group (group.label)}
       <section aria-label={group.label}>
         <h2>{group.label}</h2>
         {#each group.items as item (item.id)}

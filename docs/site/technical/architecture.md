@@ -1,12 +1,16 @@
 # Architecture
 
-Remote agent administration is an installation service independent of repository
-publication. Its conditional editor replaces only private `remote_agents`
-configuration; effective definitions change on server restart. `manage-agents`
-does not imply identity administration or repository access. Explicit repository
-Write onboarding reuses native authorization, snapshots and durable receipts.
-The selected connection owns browser drafts and recovery intents; inactive
-responses cannot replace another connection's state.
+Remote operator administration is independent of repository publication. The
+agent editor replaces only private `remote_agents` configuration; effective
+definitions change on server restart. A separate server-settings editor exposes
+bounded service limits, protection and replication configuration while omitting
+workflow hosts and launch-owned infrastructure. Conditional saves retain the
+full-file revision and make any required reload or restart explicit.
+`manage-agents` and `manage-configuration` are independent and imply neither
+identity administration nor repository access. Explicit repository Write
+onboarding reuses native authorization, snapshots and durable receipts. The
+selected connection owns browser drafts and recovery intents; inactive responses
+cannot replace another connection's state.
 
 jj-store has two repository providers behind shared application services. Native
 repositories publish immutable objects through a manifest. Existing Git-backed

@@ -87,6 +87,23 @@ export function renderCommand(root) {
   visit(root, 0);
   return lines.join("\n") + "\n";
 }
+export function apiGroup(path) {
+  if (path.startsWith("/v1/operator/")) return "operator";
+  if (!path.startsWith("/v1/repos/") || path.includes("/local/"))
+    return "installation";
+  if (/\/(agent|reviews|threads|reactions|emojis|collab)(\/|$)/.test(path))
+    return "collaboration";
+  if (/\/(workflows|workflow-events)(\/|$)/.test(path)) return "workflows";
+  if (/\/(projects|tasks|work)(\/|$)/.test(path)) return "work";
+  if (/\/(search|index)(\/|$)/.test(path)) return "search";
+  if (
+    /\/(snapshot|log|commits|files|trees|operations|bookmarks|workspaces|mutations|conflicts|evolution|compare|diff)(\/|$)/.test(
+      path,
+    )
+  )
+    return "code";
+  return "administration";
+}
 export function expectedReferences() {
   const data = JSON.parse(
     execFileSync(
@@ -119,6 +136,7 @@ export function expectedReferences() {
   const api = JSON.parse(readFileSync("schemas/openapi.json", "utf8"));
   const groups = {
     installation: ["Installation and device", []],
+    operator: ["Operator settings and access", []],
     code: ["Code browsing and mutations", []],
     collaboration: ["Agents, reviews and discussions", []],
     work: ["Projects and tasks", []],
@@ -127,22 +145,7 @@ export function expectedReferences() {
     administration: ["Repository administration and replication", []],
   };
   for (const [path, methods] of Object.entries(api.paths)) {
-    const group =
-      !path.startsWith("/v1/repos/") || path.includes("/local/")
-        ? "installation"
-        : /\/(agent|reviews|threads|reactions|emojis|collab)(\/|$)/.test(path)
-          ? "collaboration"
-          : /\/(workflows|workflow-events)(\/|$)/.test(path)
-            ? "workflows"
-            : /\/(projects|tasks|work)(\/|$)/.test(path)
-              ? "work"
-              : /\/(search|index)(\/|$)/.test(path)
-                ? "search"
-                : /\/(snapshot|log|commits|files|trees|operations|bookmarks|workspaces|mutations|conflicts|evolution|compare|diff)(\/|$)/.test(
-                      path,
-                    )
-                  ? "code"
-                  : "administration";
+    const group = apiGroup(path);
     for (const [verb, op] of Object.entries(methods)) {
       if (!["get", "head", "post", "put", "delete", "patch"].includes(verb))
         continue;

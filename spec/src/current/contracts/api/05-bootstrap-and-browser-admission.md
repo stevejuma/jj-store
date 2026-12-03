@@ -29,6 +29,18 @@ non-credential sentinel, WebSocket hello frames omit the token, and simultaneous
 Bearer and cookie authentication fails closed. OpenAPI declares both schemes
 without promising an unauthenticated public listener.
 
+Authenticated HTTPS deployments and authenticated `http://localhost` origins add
+WebAuthn passkeys without removing token login. Authentication start/finish is
+public within the existing exact Host/Origin/protocol/media admission;
+successful finish resolves the passkey's encrypted server-side bearer binding,
+re-runs current repository discovery and issues the same opaque session cookie.
+Registration start/finish, list and revoke require an existing browser session
+and are scoped to its token ID. Challenges are bounded, memory-only, single-use
+and expire after five minutes. Passkey records, labels and encrypted credential
+bindings are private installation state outside repositories; no passkey route
+returns bearer material. Non-secure non-localhost origins advertise passkeys as
+unavailable while retaining token login.
+
 Review thread summaries include optional root-pinned presentation with creation
 actor/time, last accepted event time and a nullable current-comment excerpt.
 Repository directory presentation composes existing snapshot, log, WorkStore

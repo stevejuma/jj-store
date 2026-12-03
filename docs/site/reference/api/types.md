@@ -535,6 +535,12 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
         "null"
       ]
     },
+    "local_capture_history_import": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "local_agent_execution": {
       "type": [
         "boolean",
@@ -853,14 +859,19 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
       "minimum": 0
     },
     "operation": {
-      "$ref": "#/components/schemas/OperationId"
+      "description": "Compatibility summary only; `heads` is the complete authority.",
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/OperationId"
+        }
+      ]
     },
     "heads": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
         "$ref": "#/components/schemas/OperationId"
-      },
-      "uniqueItems": true
+      }
     },
     "verified_at_millis": {
       "type": "integer",
@@ -15679,11 +15690,88 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
     },
     "authenticated": {
       "type": "boolean"
+    },
+    "passkeys": {
+      "type": "boolean"
     }
   },
   "required": [
     "version",
-    "authenticated"
+    "authenticated",
+    "passkeys"
+  ]
+}
+```
+
+## PasskeyChallenge
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "ceremony_id": {
+      "type": "string"
+    },
+    "public_key": true
+  },
+  "required": [
+    "ceremony_id",
+    "public_key"
+  ]
+}
+```
+
+## PasskeyList
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "supported": {
+      "type": "boolean"
+    },
+    "passkeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PasskeySummary"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "supported",
+    "passkeys"
+  ]
+}
+```
+
+## PasskeySummary
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "created_at"
   ]
 }
 ```
@@ -24184,6 +24272,249 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
 }
 ```
 
+## HistorySettings
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "enabled"
+  ]
+}
+```
+
+## HistorySourcePage
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/HistorySource"
+      },
+      "maxItems": 128
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "limited": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "sources",
+    "next",
+    "limited"
+  ]
+}
+```
+
+## HistorySource
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "selector": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "repository": {
+      "$ref": "#/components/schemas/RepositoryId"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "updated_at_millis": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "required": [
+    "selector",
+    "repository",
+    "title",
+    "updated_at_millis"
+  ]
+}
+```
+
+## HistoryPreviewHandle
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "preview": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    }
+  },
+  "required": [
+    "preview"
+  ]
+}
+```
+
+## HistoryPreviewPage
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "preview": {
+      "type": "string"
+    },
+    "repository": {
+      "$ref": "#/components/schemas/RepositoryId"
+    },
+    "offset": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0,
+      "maximum": 256
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/HistoryEntry"
+      },
+      "maxItems": 64
+    },
+    "next": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint",
+      "minimum": 0
+    },
+    "reading": {
+      "type": "boolean"
+    },
+    "ready_to_import": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "preview",
+    "repository",
+    "offset",
+    "entries",
+    "next",
+    "reading",
+    "ready_to_import"
+  ]
+}
+```
+
+## HistoryEntry
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "$ref": "#/components/schemas/HistoryEntryKind"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 65536
+    }
+  },
+  "required": [
+    "kind",
+    "text"
+  ]
+}
+```
+
+## HistoryEntryKind
+
+```text
+{
+  "type": "string",
+  "enum": [
+    "user",
+    "assistant",
+    "tool",
+    "omission"
+  ]
+}
+```
+
+## HistoryImportStatus
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "$ref": "#/components/schemas/RequestId"
+    },
+    "repository": {
+      "$ref": "#/components/schemas/RepositoryId"
+    },
+    "phase": {
+      "$ref": "#/components/schemas/HistoryImportPhase"
+    },
+    "session": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "request_id",
+    "repository",
+    "phase",
+    "session"
+  ]
+}
+```
+
+## HistoryImportPhase
+
+```text
+{
+  "type": "string",
+  "enum": [
+    "accepted",
+    "withheld",
+    "completed"
+  ]
+}
+```
+
 ## ThreadWorkspaceOutcome
 
 ```text
@@ -26655,12 +26986,16 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
     "agents": {
       "type": "boolean"
     },
+    "configuration": {
+      "type": "boolean"
+    },
     "identities": {
       "type": "boolean"
     }
   },
   "required": [
     "agents",
+    "configuration",
     "identities"
   ]
 }
@@ -26765,257 +27100,6 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
   "required": [
     "setup",
     "principals"
-  ]
-}
-```
-
-## AgentAccessSnapshot
-
-```text
-{
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "epoch": {
-      "$ref": "#/components/schemas/EpochId"
-    },
-    "position": {
-      "type": "integer",
-      "format": "uint64",
-      "minimum": 0
-    },
-    "code_state_version": {
-      "type": "integer",
-      "format": "uint64",
-      "minimum": 0,
-      "default": 0
-    },
-    "heads": {
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "$ref": "#/components/schemas/OperationId"
-      }
-    }
-  },
-  "required": [
-    "epoch",
-    "position",
-    "code_state_version",
-    "heads"
-  ]
-}
-```
-
-## AgentAccessOutcome
-
-```text
-{
-  "type": "object",
-  "properties": {
-    "request_id": {
-      "$ref": "#/components/schemas/RequestId"
-    },
-    "published": {
-      "type": "boolean"
-    }
-  },
-  "required": [
-    "request_id",
-    "published"
-  ]
-}
-```
-
-## RuntimeReloadStatus
-
-```text
-{
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "original": {
-      "anyOf": [
-        {
-          "$ref": "#/components/schemas/RuntimeReloadCommand"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "outcome": {
-      "anyOf": [
-        {
-          "$ref": "#/components/schemas/RuntimeReloadOutcome"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "saved_revision": {
-      "type": "string"
-    },
-    "supported": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/RuntimeReloadDomain"
-      }
-    },
-    "pending": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/RuntimeReloadDomain"
-      }
-    },
-    "generation": {
-      "type": "integer",
-      "format": "uint64",
-      "minimum": 0
-    }
-  },
-  "required": [
-    "original",
-    "outcome",
-    "saved_revision",
-    "supported",
-    "pending",
-    "generation"
-  ]
-}
-```
-
-## RuntimeReloadCommand
-
-```text
-{
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "version": {
-      "type": "integer",
-      "format": "uint32",
-      "minimum": 0
-    },
-    "request_id": {
-      "$ref": "#/components/schemas/RequestId"
-    },
-    "expected_revision": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
-    },
-    "domains": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/RuntimeReloadDomain"
-      },
-      "minItems": 1,
-      "maxItems": 8
-    }
-  },
-  "required": [
-    "version",
-    "request_id",
-    "expected_revision",
-    "domains"
-  ]
-}
-```
-
-## RuntimeReloadDomain
-
-```text
-{
-  "type": "string",
-  "enum": [
-    "workflows",
-    "service",
-    "protection",
-    "sync",
-    "capture",
-    "remote_agents",
-    "search",
-    "agents",
-    "compute"
-  ]
-}
-```
-
-## RuntimeReloadOutcome
-
-```text
-{
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "request_id": {
-      "$ref": "#/components/schemas/RequestId"
-    },
-    "generation": {
-      "type": "integer",
-      "format": "uint64",
-      "minimum": 0
-    },
-    "state": {
-      "$ref": "#/components/schemas/RuntimeReloadState"
-    },
-    "results": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/RuntimeReloadDomainResult"
-      }
-    }
-  },
-  "required": [
-    "request_id",
-    "generation",
-    "state",
-    "results"
-  ]
-}
-```
-
-## RuntimeReloadState
-
-```text
-{
-  "type": "string",
-  "enum": [
-    "running",
-    "applied",
-    "current",
-    "deferred",
-    "failed",
-    "unknown"
-  ]
-}
-```
-
-## RuntimeReloadDomainResult
-
-```text
-{
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "domain": {
-      "$ref": "#/components/schemas/RuntimeReloadDomain"
-    },
-    "state": {
-      "$ref": "#/components/schemas/RuntimeReloadState"
-    },
-    "reason": {
-      "type": [
-        "string",
-        "null"
-      ]
-    }
-  },
-  "required": [
-    "domain",
-    "state",
-    "reason"
   ]
 }
 ```
@@ -27805,6 +27889,257 @@ Generated from the application OpenAPI schemas. Exact identity widths, required 
     "running",
     "busy",
     "message"
+  ]
+}
+```
+
+## AgentAccessSnapshot
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "epoch": {
+      "$ref": "#/components/schemas/EpochId"
+    },
+    "position": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "code_state_version": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0,
+      "default": 0
+    },
+    "heads": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/components/schemas/OperationId"
+      }
+    }
+  },
+  "required": [
+    "epoch",
+    "position",
+    "code_state_version",
+    "heads"
+  ]
+}
+```
+
+## AgentAccessOutcome
+
+```text
+{
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "$ref": "#/components/schemas/RequestId"
+    },
+    "published": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request_id",
+    "published"
+  ]
+}
+```
+
+## RuntimeReloadStatus
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "original": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/RuntimeReloadCommand"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/RuntimeReloadOutcome"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "saved_revision": {
+      "type": "string"
+    },
+    "supported": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RuntimeReloadDomain"
+      }
+    },
+    "pending": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RuntimeReloadDomain"
+      }
+    },
+    "generation": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "original",
+    "outcome",
+    "saved_revision",
+    "supported",
+    "pending",
+    "generation"
+  ]
+}
+```
+
+## RuntimeReloadCommand
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "request_id": {
+      "$ref": "#/components/schemas/RequestId"
+    },
+    "expected_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RuntimeReloadDomain"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "version",
+    "request_id",
+    "expected_revision",
+    "domains"
+  ]
+}
+```
+
+## RuntimeReloadDomain
+
+```text
+{
+  "type": "string",
+  "enum": [
+    "workflows",
+    "service",
+    "protection",
+    "sync",
+    "capture",
+    "remote_agents",
+    "search",
+    "agents",
+    "compute"
+  ]
+}
+```
+
+## RuntimeReloadOutcome
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "$ref": "#/components/schemas/RequestId"
+    },
+    "generation": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "state": {
+      "$ref": "#/components/schemas/RuntimeReloadState"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RuntimeReloadDomainResult"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "generation",
+    "state",
+    "results"
+  ]
+}
+```
+
+## RuntimeReloadState
+
+```text
+{
+  "type": "string",
+  "enum": [
+    "running",
+    "applied",
+    "current",
+    "deferred",
+    "failed",
+    "unknown"
+  ]
+}
+```
+
+## RuntimeReloadDomainResult
+
+```text
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "$ref": "#/components/schemas/RuntimeReloadDomain"
+    },
+    "state": {
+      "$ref": "#/components/schemas/RuntimeReloadState"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "domain",
+    "state",
+    "reason"
   ]
 }
 ```

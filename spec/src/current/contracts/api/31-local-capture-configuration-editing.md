@@ -47,3 +47,15 @@ E-CI-CAPTURE-TAB-OVERFLOW-001 changes only browser-test navigation scaffolding
 when responsive fitting moves a tab into `More`. Capture requests, identities,
 receipts, settings revisions, error recovery and every JST-API-001 contract
 remain unchanged.
+
+## Independent local history
+
+The separate `local_capture_history_import` capability exposes the installation
+history manager through `/v1/local/capture/history`. A default-off settings
+command grants bounded read-only discovery independently of live capture.
+Discovery returns paged repository-bound source metadata and opaque selectors.
+Preview start, page and cancel use an installation-owned, expiring selection.
+Import requires the exact completed preview and a caller-retained request ID for
+a new intent. Inspection reads the original durable outcome. A retry may omit
+the expired preview handle for a previously accepted request. Every operation
+uses admitted LocalTrusted Admin and current native repository policy.

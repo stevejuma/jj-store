@@ -73,7 +73,7 @@ jobs:
           ref: ${{ inputs.source }}
       - uses: ./.github/actions/setup
       - name: Install embedded runtime protocol compiler
-        uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
         with:
           tool: protoc@3.36.2
       - name: Report embedded runtime protocol compiler
@@ -83,6 +83,7 @@ jobs:
           workspaces: |
             . -> target
             runtime/embedded-rustfs -> target
+            ../lapis-ai -> target
           key: release-${{ matrix.target }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -91,6 +92,9 @@ jobs:
       - run:
           pnpm dev:cargo -- build -p jj-store --bins --release --locked --target
           ${{ matrix.target }}
+      - run:
+          pnpm --dir ../lapis-ai dev:cargo -- build -p lapis-acp --release
+          --locked --target ${{ matrix.target }}
       - run:
           pnpm dev:cargo -- build --manifest-path
           runtime/embedded-rustfs/Cargo.toml --release --locked --target ${{
@@ -163,6 +167,8 @@ jobs:
           touch .release/image/data/.keep
           tar -xzf dist/*.tar.gz -C .release/extracted
           cp .release/extracted/*/bin/jj-store .release/image/jj-store
+          cp .release/extracted/*/bin/jj-store-jj .release/image/jj-store-jj
+          cp .release/extracted/*/bin/lapis-acp .release/image/lapis-acp
           cp .release/extracted/*/bin/jj-store-rustfs .release/image/jj-store-rustfs
           cp -R .release/extracted/*/web .release/image/web
           cp -R .release/extracted/*/licenses .release/image/licenses

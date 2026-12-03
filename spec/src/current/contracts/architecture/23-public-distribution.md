@@ -389,11 +389,12 @@ public package command and still requires every release/CI test plus package
 check. Affected backend closures add evidence-bound targeted checks without
 qualifying the complete heavy cohort, public artifacts or shadow UI skips.
 
-E-CONVERSATIONS-NPM-003 verifies the focused conversation source repair while
-retaining its M30 artifact and release gates. The verified-backup changeset
-separately declares a minor private-application release for the new server/CLI
-contract; protected CI, real R2/RustFS recovery, qualified image publication and
-production acceptance remain mandatory before that release is called complete.
+E-HOSTED-PARITY-001 patch-releases authenticated Server/Agents settings and adds
+`lapis-acp`/`jj-store-jj` to image and archive payloads. Protected CI, helper
+smoke, image publication and live acceptance remain mandatory. The opt-in
+history importer declares a minor release; verified backup separately retains
+its minor release and real R2/RustFS recovery gates. E-CONVERSATIONS-NPM-003
+retains its M30 artifact and release gates.
 
 [Docker validation governance](../../governance/09-catalog-validation.md)
 retains exact toolchain prerequisites, comparison pins and quarantine limits.

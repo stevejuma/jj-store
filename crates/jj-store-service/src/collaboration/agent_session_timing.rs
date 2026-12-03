@@ -9,6 +9,7 @@ pub(super) const MAX_TIMING_EVENTS: usize = 4_096;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) struct SessionTiming {
+    pub imported_snapshot: bool,
     pub first_activity_at_millis: Option<i64>,
     pub last_activity_at_millis: Option<i64>,
 }
@@ -25,6 +26,8 @@ pub(crate) async fn resolve(
         else {
             return Err(Error::Corrupt);
         };
+        timing.imported_snapshot |= batch.normalizer_version
+            == NormalizerProfileV1::history_snapshot(session.integration).identity();
         let AgentObjectV1::ObservationBatch(evidence) =
             store.read_object(batch.evidence).await.map_err(map_wal)?
         else {

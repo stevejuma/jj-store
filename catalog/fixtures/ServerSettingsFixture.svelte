@@ -23,6 +23,7 @@
     embedded = false,
     loading = false,
     lookupFailure,
+    operator = false,
   }: {
     inventorySection?: "service" | "storage";
     section?: Section;
@@ -31,6 +32,7 @@
     embedded?: boolean;
     loading?: boolean;
     lookupFailure?: "profiles";
+    operator?: boolean;
   } = $props();
   const controller = untrack(() =>
     workflowHostFixtureController(lookupFailure === "profiles"),
@@ -39,6 +41,7 @@
   let finishRead: (() => void) | undefined;
   const management = createServerSettings({
     available: () => supported,
+    operator: () => operator,
     client: {
       close() {},
       request: (async (_path: string, body?: SaveServerSettings) => {

@@ -42,7 +42,7 @@ jobs:
           capability: node
           native-dependencies: "false"
           build-tools: "false"
-      - uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
         with:
           tool: uv@0.9.28
       - name: Install Help reference build dependencies
@@ -87,7 +87,7 @@ jobs:
         with:
           build-tools: "false"
       - name: Install embedded runtime protocol compiler
-        uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
         with:
           tool: protoc@3.36.2
       - name: Report embedded runtime protocol compiler
@@ -97,13 +97,16 @@ jobs:
           workspaces: |
             . -> target
             runtime/embedded-rustfs -> target
+            ../lapis-ai -> target
           key: main-image-${{ matrix.arch }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: main-image-web-${{ github.run_attempt }}
           path: web/dist
+      - run: pnpm dev:cargo -- build -p jj-store --bins --release --locked
       - run:
-          pnpm dev:cargo -- build -p jj-store --bin jj-store --release --locked
+          pnpm --dir ../lapis-ai dev:cargo -- build -p lapis-acp --release
+          --locked
       - run:
           pnpm dev:cargo -- build --manifest-path
           runtime/embedded-rustfs/Cargo.toml --release --locked
@@ -112,6 +115,8 @@ jobs:
           mkdir -p .release/image/licenses .release/image/data
           touch .release/image/data/.keep
           cp target/release/jj-store .release/image/jj-store
+          cp target/release/jj-store-jj .release/image/jj-store-jj
+          cp ../lapis-ai/target/release/lapis-acp .release/image/lapis-acp
           cp runtime/embedded-rustfs/target/release/jj-store-rustfs .release/image/jj-store-rustfs
           cp -R web/dist .release/image/web
           cp -R docs/licenses/. .release/image/licenses/

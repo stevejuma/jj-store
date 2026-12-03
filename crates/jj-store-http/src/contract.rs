@@ -225,7 +225,9 @@ impl Document {
             operation["tags"] = json!(["administration"]);
             operation["security"] = json!([{"repositoryBearer":[]}]);
             operation["description"] = json!(if path == "/operator/access" {
-                "Requires an enrolled installation identity. Reports independent manage-agents and manage-identities operator capabilities; grants no execution or repository authority."
+                "Requires a current operator credential. Reports independent manage-agents, manage-configuration and manage-identities capabilities without requiring directory enrollment; grants no execution or repository authority."
+            } else if path == "/operator/settings" {
+                "Requires fresh manage-configuration operator permission on an authenticated deployment. Reads and conditionally saves bounded service, protection and replication settings while workflow hosts and launch-owned infrastructure remain local-only. Saved changes require an explicit supported reload or restart."
             } else if path.starts_with("/operator/") {
                 "Requires fresh manage-agents operator permission on an authenticated native deployment. Reads saved and effective definitions and enrolled principals. Conditional saves replace only remote_agents in the private TOML file; activation requires a server restart. Unknown saves must be checked by reading saved state, never blindly replayed."
             } else {
@@ -370,7 +372,11 @@ impl Document {
         } {
             let operation = item.get_mut(verb).unwrap();
             operation["tags"] = json!(["sessions"]);
-            operation["security"] = if method == "post" && path == "/session" {
+            let public_passkey = matches!(
+                path,
+                "/session/passkeys/authenticate/start" | "/session/passkeys/authenticate/finish"
+            );
+            operation["security"] = if method == "post" && (path == "/session" || public_passkey) {
                 json!([{}, {"browserSession":[]}])
             } else {
                 json!([{"browserSession":[]}])
@@ -382,14 +388,27 @@ impl Document {
                     "Exchanges one repository Bearer credential for a new opaque first-party browser session after proving repository access. An existing browser session is rotated. The credential is accepted only in this bounded JSON body and is not retained by the web client.",
                 ("post", "/session/logout") =>
                     "Revokes the presented opaque first-party browser session and expires its Secure, HttpOnly cookie. Repository Bearer credentials remain independently revocable.",
+                ("post", "/session/passkeys/authenticate/start") =>
+                    "Starts a bounded, single-use WebAuthn ceremony for a registered passkey. Available only for an HTTPS public origin or http://localhost development origin; no browser session is required.",
+                ("post", "/session/passkeys/authenticate/finish") =>
+                    "Finishes one WebAuthn ceremony, reauthorizes the passkey's encrypted bearer credential through current repository discovery, rotates any presented browser session and sets the ordinary opaque session cookie.",
+                ("get", "/session/passkeys") =>
+                    "Lists bounded labels and creation times for passkeys bound to the current browser session credential. Public keys and bearer material are never returned.",
+                ("post", "/session/passkeys/register/start") =>
+                    "Starts passkey registration for the current authenticated browser session. The bounded single-use ceremony remains only in server memory.",
+                ("post", "/session/passkeys/register/finish") =>
+                    "Finishes passkey registration and stores the public key plus an encrypted binding to the current bearer credential in private installation state outside repositories.",
+                ("post", "/session/passkeys/revoke") =>
+                    "Revokes one passkey owned by the current browser session credential without revoking that underlying bearer credential or other sessions.",
                 _ => unreachable!("unknown browser-session contract"),
             });
-            operation["responses"]["401"]["description"] =
-                json!(if method == "post" && path == "/session" {
-                    "The supplied repository credential is missing, invalid, expired or revoked."
-                } else {
-                    "The opaque browser session is missing, expired or revoked."
-                });
+            operation["responses"]["401"]["description"] = json!(if method == "post"
+                && matches!(path, "/session" | "/session/passkeys/authenticate/finish")
+            {
+                "The supplied repository credential is missing, invalid, expired or revoked."
+            } else {
+                "The opaque browser session is missing, expired or revoked."
+            });
         }
     }
     pub(crate) fn local_endpoint<Q: JsonSchema, R: JsonSchema>(
@@ -527,6 +546,7 @@ pub fn openapi() -> Value {
     crate::connections::document(&mut document);
     crate::remote_agents::document(&mut document);
     crate::agent_administration::document(&mut document);
+    crate::operator_settings::document(&mut document);
     crate::agent_access::document(&mut document);
     crate::runtime_reload::document(&mut document);
     crate::server_settings::document(&mut document);

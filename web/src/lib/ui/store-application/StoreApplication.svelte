@@ -222,7 +222,7 @@
     edgeRevealLabel="Preview repository navigation sidebar"
   >
     {#if settingsOpen}<StoreSettingsNavigation
-        installationManagement={controller.state.accessMode === "local_trusted"}
+        accessMode={controller.state.accessMode}
         section={current.globalSettings?.section ?? "service"}
         {compact}
         onSelect={selectSettings}

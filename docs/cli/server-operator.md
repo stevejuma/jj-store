@@ -4,9 +4,13 @@ The local operator policy authorizes repository creation or installation
 identity management through separate capabilities.
 `--permission manage-identities` selects identity management; the default is
 `create-repository`. It never grants access to repository contents.
-`operator init` creates a policy; an identical retry is safe. `operator grant`
-adds an explicitly selected credential. `operator list` shows public grant
-metadata, and `operator revoke` removes one token ID.
+`--permission admin` explicitly aggregates repository creation, identity, agent
+and runtime-configuration management for one remote server administrator. It
+remains operator-scoped and grants neither repository access nor LocalTrusted
+filesystem or host authority. `operator init` creates a policy; an identical
+retry is safe. `operator grant` adds an explicitly selected credential.
+`operator list` shows public grant metadata, and `operator revoke` removes one
+token ID.
 
 Provision with a canonical `--endpoint`, an explicit `--principal` identity, and
 `--policy PATH` outside checkouts. `JJ_STORE_OPERATOR_TOKEN` supplies an
@@ -41,8 +45,9 @@ independent of `manage-identities`, `create-repository` and repository Admin.
 Enroll the operator token in the installation directory before using the app's
 capability discovery and configuration editor. Existing policies need no
 migration; older servers cannot parse the new permission and must be upgraded
-before receiving it. Each operator token has one role; use separate credentials
-for identity enrollment and agent configuration when both are needed.
+before receiving it. Narrow operator tokens retain one role; use separate
+credentials for identity enrollment and agent configuration when both are
+needed, or explicitly grant operator Admin to aggregate every remote role.
 
 Runtime configuration activation uses `--permission manage-configuration`. An
 enrolled token with this role can use **Reload saved settings** for service
@@ -50,4 +55,6 @@ limits, protection, sync, search and remote agents. A `manage-agents` operator
 may activate only remote-agent configuration. Neither role grants repository
 access or agent execution, and reload does not provision credentials or change
 listener/storage identity. Existing one-role tokens keep their role; issue and
-enroll a separately authorized credential when another role is needed.
+enroll a separately authorized credential when another narrow role is needed, or
+explicitly grant operator Admin when one credential should administer every
+remote server capability.

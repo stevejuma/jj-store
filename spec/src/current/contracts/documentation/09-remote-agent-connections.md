@@ -28,6 +28,23 @@ provider installation, credential copy or development reset is required.
 Evidence must distinguish a passed operator UI from actual provider
 prompt/publication, restart/revocation, Linux and desktop qualification.
 
+E-HOSTED-PARITY-DOCS-001 updates that guidance for the first-party authenticated
+Settings surface. The manual names the Server Overview, Limits, Launch,
+Protection and Storage tabs and the Agents Configuration and sharing and Access
+onboarding tabs. It distinguishes `manage-configuration`, `manage-agents`,
+`manage-identities` and repository Admin; documents bundled ACP, paired JJ and
+RustFS resources; and keeps workflow hosts, filesystem selection, integrations,
+device compute and process configuration LocalTrusted-only. Governed source
+reviews cover the service, configuration, CLI, HTTP, application and generated
+contract topics. Documentation acceptance does not qualify the candidate image
+or deployed server.
+
+Generated HTTP documentation keeps installation/device routes and operator
+settings/access routes on separate source-derived pages. Both remain linked from
+the complete HTTP API index and retain their exact OpenAPI bodies. This split
+preserves JST-DOC-002 comparison and JST-DOC-004's unchanged 8-MiB per-asset
+bound instead of relaxing Help admission as operator contracts grow.
+
 E-APP-RELOAD-001 documents **Reload saved settings**, supported domains,
 independent reload permission, unchanged listener/storage identity, per-domain
 results and recovery of the original unknown request. Agent launch and Compute

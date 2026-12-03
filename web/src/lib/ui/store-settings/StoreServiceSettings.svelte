@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import StoreWorkflowHostSettings from "./StoreWorkflowHostSettings.svelte";
   import StoreSettingsCard from "./StoreSettingsCard.svelte";
   import SectionIcon from "@lucide/svelte/icons/server";
@@ -12,7 +13,20 @@
   let {
     controller,
     active = $bindable("overview"),
-  }: { controller: StoreController; active?: string } = $props();
+    remote = false,
+  }: {
+    controller: StoreController;
+    active?: string;
+    remote?: boolean;
+  } = $props();
+  $effect(() => {
+    if (!remote || !controller.agentAdministration?.available()) return;
+    untrack(async () => {
+      await controller.agentAdministration?.discover();
+      if (controller.configuration?.available())
+        await controller.configuration.observe();
+    });
+  });
   $effect(() => {
     if (
       (active === "protection" ||
@@ -29,6 +43,7 @@
 
 <StoreSettingsPage
   section="service"
+  pageTitle={remote ? "Server" : undefined}
   bind:value={active}
   tabs={[
     { value: "overview", label: "Overview" },
@@ -36,7 +51,7 @@
     { value: "launch", label: "Launch" },
     ...(controller.configuration?.available()
       ? [
-          { value: "workflows", label: "Workflows" },
+          ...(remote ? [] : [{ value: "workflows", label: "Workflows" }]),
           { value: "protection", label: "Protection" },
           { value: "storage", label: "Storage" },
         ]
@@ -55,7 +70,7 @@
           label="Access mode"
           value={view.accessMode === "local_trusted"
             ? "Local trusted"
-            : "Repository token"}
+            : "Authenticated server"}
         />
         <StoreReadOnlyRow
           label="Authoritative storage"

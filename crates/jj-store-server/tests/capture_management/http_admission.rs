@@ -54,6 +54,8 @@ async fn installation_management_enforces_transport_admin_and_bounded_input() {
         for (method, path) in [
             (Method::GET, "/v1/local/capture"),
             (Method::GET, "/v1/local/capture/sources"),
+            (Method::GET, "/v1/local/capture/history/settings"),
+            (Method::POST, "/v1/local/capture/history/settings"),
             (Method::POST, "/v1/local/capture/control"),
             (Method::POST, "/v1/local/capture/rescan"),
         ] {

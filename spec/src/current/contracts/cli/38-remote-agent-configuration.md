@@ -9,15 +9,24 @@ remote administration remain outside this profile. Device connection metadata
 lives outside checkouts; secret sessions are memory-only and must be reacquired
 after restart.
 
+The first-party hosted image supplies verified `lapis-acp` and the paired custom
+`jj-store-jj` through an all-or-nothing process environment overlay. Preparation
+accepts an empty definitions list so a new server can start with the tooling
+installed but no shared agents. The overlay never modifies mounted
+`server.toml`; operator saves still own definitions, principal allowlists and
+restart activation. Rolling and versioned container payloads and native release
+archives carry the same executables for their target architecture.
+
 Operator agent administration is a separate authenticated API, requiring the
 independent `manage-agents` operator capability. Repository Admin,
 `create-repository`, execution allowlists and `manage-identities` do not imply
-it. Its bounded editor conditionally updates only `remote_agents` in the
-existing private server configuration, preserving other sections. Saved
-definitions and allowlists take effect at restart; the editor shows saved and
-running state and never restarts the server or installs tools. Executable paths
-and provider credential references are operator input, never execution-caller
-input.
+it. An explicit operator Admin grant aggregates all remote server capabilities
+without implying repository or LocalTrusted authority. Its bounded editor
+conditionally updates only `remote_agents` in the existing private server
+configuration, preserving other sections. Saved definitions and allowlists take
+effect at restart; the editor shows saved and running state and never restarts
+the server or installs tools. Executable paths and provider credential
+references are operator input, never execution-caller input.
 
 Access onboarding uses existing identity and repository token administration.
 Enrollment requires `manage-identities`; a repository grant requires its

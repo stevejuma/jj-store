@@ -1,12 +1,15 @@
 # Credentials and access
 
-Authenticated native servers distinguish `manage-agents` from
-`manage-identities`, repository Admin and agent execution permission. An
-enrolled operator uses **Agents → Manage server access** to save restart-bound
-agent definitions and principal allowlists. Identity enrollment and repository
-Write grants remain separate actions. The gateway forwards those bounded
-authorized APIs; it does not expose LocalTrusted runtime management. See
-[agent sessions](../guides/agent-execution.md).
+Authenticated native servers distinguish `manage-agents` and
+`manage-configuration` from `manage-identities`, repository Admin and agent
+execution permission. The global **Agents** page saves agent definitions and
+principal allowlists with `manage-agents`; global **Server** conditionally saves
+bounded service and protection settings with `manage-configuration`, while each
+repository's Sync settings save its replication entry under the same authority.
+Identity enrollment and repository Write grants remain separate actions. The
+gateway forwards those bounded authorized APIs; it does not expose LocalTrusted
+workflow hosts, filesystem selection, integrations, device compute or process
+management. See [agent sessions](../guides/agent-execution.md).
 
 ## LocalTrusted
 
@@ -46,6 +49,16 @@ stores no bearer material; reload checks `GET /v1/session`, REST and WebSocket
 reads resolve the cookie server-side, and sign-out revokes it through
 `POST /v1/session/logout`. Supplying both cookie and Authorization credentials
 is denied. Bearer CLI and API clients remain independent.
+
+On the exact HTTPS public origin, an admitted browser session can register and
+name passkeys under **Settings → Security**. The server stores only the WebAuthn
+public credential plus an encrypted binding to the original bearer token in
+owner-only installation state. Authentication challenges are bounded,
+memory-only, single-use and expire after five minutes. Successful passkey proof
+re-runs current repository discovery before the normal session cookie is
+created, so token expiry, revocation and permission changes remain
+authoritative. Token login remains the bootstrap and recovery path. Plain remote
+HTTP does not enable passkeys; `http://localhost` is the development exception.
 
 ## Authorization during long-lived work
 
@@ -127,3 +140,9 @@ and `identity status --request PATH` manage and recover bindings. Repository
 creation grants do not grant identity management. LocalTrusted profiles use the
 installation principal without a token; operator enrollment is for authenticated
 serving.
+
+For a first-party administrator, `jj-store operator grant --permission admin`
+aggregates repository creation, identity, agent and runtime-configuration
+management in the operator policy. Grant the same credential repository Admin
+separately wherever it also needs repository content access. Operator Admin does
+not expose LocalTrusted filesystem or host-management routes remotely.

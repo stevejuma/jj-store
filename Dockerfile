@@ -32,6 +32,8 @@ LABEL org.opencontainers.image.source="https://github.com/stevejuma/jj-store" \
       org.opencontainers.image.description="Authenticated native JJ server with embedded RustFS" \
       org.opencontainers.image.licenses="Apache-2.0"
 COPY --from=qualified-payload /payload/jj-store /usr/local/bin/jj-store
+COPY --from=qualified-payload /payload/jj-store-jj /usr/local/bin/jj-store-jj
+COPY --from=qualified-payload /payload/lapis-acp /usr/local/bin/lapis-acp
 COPY --from=qualified-payload /payload/jj-store-rustfs /usr/local/bin/jj-store-rustfs
 COPY --from=qualified-payload /payload/web/ /usr/share/jj-store/web/
 COPY --from=qualified-payload /payload/licenses/ /usr/share/licenses/jj-store/
@@ -40,6 +42,8 @@ COPY --from=runtime-libs /runtime-libs/ /
 COPY --chown=65532:65532 --from=qualified-payload /payload/data/ /data/
 USER 65532:65532
 WORKDIR /data
+ENV JJ_STORE_ACP_EXECUTABLE=/usr/local/bin/lapis-acp \
+    JJ_STORE_AGENT_JJ_EXECUTABLE=/usr/local/bin/jj-store-jj
 VOLUME ["/data"]
 EXPOSE 8080
 STOPSIGNAL SIGTERM

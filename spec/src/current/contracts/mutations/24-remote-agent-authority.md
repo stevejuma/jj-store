@@ -5,6 +5,10 @@ repository mutation authority. Fresh `manage-agents` permission guards
 conditional replacement of private `remote_agents` configuration; effective
 execution definitions change only on restart. Identity enrollment still requires
 `manage-identities`. Neither role grants repository or agent execution access.
+An explicitly granted operator `admin` permission satisfies `manage-agents`,
+`manage-identities`, `manage-configuration` and `create-repository` checks for
+the same authenticated server. It remains independent of repository Admin and
+never substitutes for LocalTrusted filesystem, device or process authority.
 
 Explicit repository Write onboarding delegates to native token administration:
 current repository Admin, an enrolled matching principal/token, an exact
@@ -21,6 +25,12 @@ does not enter storage, model or WAL. Native repository mutations and
 publication use the initiating caller's current authority, never a LocalTrusted
 administrator fallback. Bound read/stream continuation and receipt recovery also
 reauthorize.
+
+E-HOSTED-PARITY-001 adds no repository mutation shortcut. Operator server
+settings conditionally replace only service, protection or replication fields;
+operator agent settings conditionally replace only private runtime definitions.
+Every repository grant, execution launch and native publication still requires
+its independent current authority and original request identity.
 
 JST-MUT-001 configuration reload retains native manifest CAS as publication
 authority. A shared publication lease serializes protection-policy replacement

@@ -6,6 +6,7 @@ mod controller;
 mod cursor;
 mod cursor_tool;
 mod cursor_transcript;
+mod history;
 mod native_capture;
 mod opencode;
 mod opencode_snapshot;
@@ -22,6 +23,9 @@ pub(crate) fn normalize(
     output: &mut NormalizationBatchV1,
     tool_results: &mut Vec<ToolResultObservation>,
 ) -> Result<()> {
+    if profile.product_version == NormalizerProfileV1::HISTORY_SNAPSHOT_VERSION {
+        return history::normalize(batch, output);
+    }
     match profile.integration {
         crate::IntegrationId::Codex => codex::normalize(profile, batch, output, tool_results),
         crate::IntegrationId::Cursor => cursor::normalize(profile, batch, output),

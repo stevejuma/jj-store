@@ -14,6 +14,8 @@
   import StoreSettingsPage from "./StoreSettingsPage.svelte";
   import StoreServiceSettings from "./StoreServiceSettings.svelte";
   import StoreIntegrations from "./StoreIntegrations.svelte";
+  import StorePasskeySettings from "./StorePasskeySettings.svelte";
+  import StoreRemoteAgentSettings from "./StoreRemoteAgentSettings.svelte";
   import type { StoreSettingsSection } from "./model.js";
 
   let {
@@ -57,6 +59,7 @@
         "agents",
         "compute",
         "profile",
+        "security",
         "custom-emoji",
         "integrations",
       ].includes(selected)
@@ -94,15 +97,25 @@
       >
         <StoreCustomEmojiSettings management={controller.directory} />
       </StoreSettingsPage>
+    {:else if section === "security"}
+      <StoreSettingsPage section="security">
+        <StorePasskeySettings management={controller.passkeys} />
+      </StoreSettingsPage>
     {:else if section === "appearance"}
       <StoreAppearance bind:active={() => selectedTab ?? "theme", selectTab} />
     {:else if section === "service"}
       <StoreServiceSettings
         {controller}
+        remote={controller.state.accessMode === "authenticated"}
         bind:active={() => selectedTab ?? "overview", selectTab}
       />
     {:else if section === "integrations"}
       <StoreIntegrations {controller} />
+    {:else if section === "agents" && controller.state.accessMode === "authenticated"}
+      <StoreRemoteAgentSettings
+        {controller}
+        bind:active={() => selectedTab ?? "configuration", selectTab}
+      />
     {:else if section === "agents"}
       <StoreNotice
         noticeKey="capture-repository"

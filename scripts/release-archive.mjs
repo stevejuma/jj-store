@@ -23,6 +23,7 @@ try {
   for (const [source, destination] of [
     [`target/${target}/release/jj-store`, "bin/jj-store"],
     [`target/${target}/release/jj-store-jj`, "bin/jj-store-jj"],
+    [`../lapis-ai/target/${target}/release/lapis-acp`, "bin/lapis-acp"],
     [
       `runtime/embedded-rustfs/target/${target}/release/jj-store-rustfs`,
       "bin/jj-store-rustfs",
@@ -33,7 +34,12 @@ try {
     ["docs/licenses", "licenses"],
   ])
     cpSync(source, join(stage, destination), { recursive: true });
-  for (const name of ["jj-store", "jj-store-jj", "jj-store-rustfs"])
+  for (const name of [
+    "jj-store",
+    "jj-store-jj",
+    "jj-store-rustfs",
+    "lapis-acp",
+  ])
     chmodSync(join(stage, "bin", name), 0o755);
   if (
     execFileSync(join(stage, "bin/jj-store"), ["--version"], {
@@ -42,6 +48,7 @@ try {
   )
     throw Error("wrong server version");
   execFileSync(join(stage, "bin/jj-store-jj"), ["store", "--help"]);
+  execFileSync(join(stage, "bin/lapis-acp"), ["--help"]);
   if (
     !readFileSync(join(stage, "web/index.html")).length ||
     !readFileSync(join(stage, "web/help/index.html")).length

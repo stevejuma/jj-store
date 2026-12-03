@@ -67,7 +67,6 @@ fn tokens_are_secret_scope_bound_revocable_and_expiring() {
 #[test]
 fn operator_capability_never_implies_repository_access() {
     let mut operator = TokenPolicy::new(Scope::Operator);
-    assert!(operator.issue(ADMIN, Permission::Admin, None).is_err());
     let token = operator
         .issue(ADMIN, Permission::CreateRepository, None)
         .unwrap();
@@ -153,6 +152,32 @@ fn configuration_management_is_an_independent_operator_capability() {
             .issue(ADMIN, Permission::ManageConfiguration, None)
             .is_err()
     );
+}
+#[test]
+fn operator_admin_aggregates_remote_operator_capabilities_without_repository_access() {
+    let mut operator = TokenPolicy::new(Scope::Operator);
+    let token = operator.issue(ADMIN, Permission::Admin, None).unwrap();
+    for permission in [
+        Permission::CreateRepository,
+        Permission::ManageIdentities,
+        Permission::ManageAgents,
+        Permission::ManageConfiguration,
+    ] {
+        assert!(operator.authorize(&token, permission, 0).is_ok());
+    }
+    for permission in [Permission::Read, Permission::Write] {
+        assert!(operator.authorize(&token, permission, 0).is_err());
+    }
+
+    let mut repository = TokenPolicy::new(Scope::Repository(REPO));
+    assert!(repository.authorize(&token, Permission::Admin, 0).is_err());
+    assert!(
+        repository
+            .grant(&token, ADMIN, Permission::Admin, None)
+            .is_ok()
+    );
+    assert!(repository.authorize(&token, Permission::Admin, 0).is_ok());
+    assert!(operator.authorize(&token, Permission::Admin, 0).is_ok());
 }
 #[test]
 fn malformed_credentials_policies_and_limits_fail_closed() {

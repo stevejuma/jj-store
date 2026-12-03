@@ -1,3 +1,4 @@
+import { applyCaptureCapabilities } from "./production-capture-management.js";
 import { repositoryReaders } from "./repository-sources.js";
 import { ApplicationFreshness } from "./application-freshness.js";
 import { createLocalConfiguration } from "./production-local-configuration.js";
@@ -145,8 +146,7 @@ export async function initializeProductionStore(options: {
       bootstrap.capabilities.installation_directory === true;
     options.data.settingsSupported =
       bootstrap.capabilities.local_settings_management === true;
-    options.data.captureSupported =
-      bootstrap.capabilities.local_capture_management === true;
+    applyCaptureCapabilities(options.data, bootstrap.capabilities);
     options.data.executionSupported =
       bootstrap.capabilities.local_agent_execution === true ||
       bootstrap.capabilities.authenticated_agent_execution === true;

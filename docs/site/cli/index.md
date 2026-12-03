@@ -1,14 +1,20 @@
 # CLI reference
 
 `jj-store operator grant --permission manage-agents` assigns the independent
-restart-bound agent configuration role. Enroll that token separately before
-using **Agents → Manage server access**. Identity enrollment uses
-`manage-identities`; repository Write onboarding requires repository Admin.
+agent configuration role, while `--permission manage-configuration` assigns the
+server-safe limits, protection, replication and reload role.
+`--permission admin` aggregates those roles with identity and
+repository-creation management, but repository content still requires a separate
+repository grant. Enroll the same credential as an identity only when Access
+onboarding is also needed.
 
 The custom `jj` executable registers application-owned extensions alongside
 upstream JJ commands. `jj-store` provides the paired server and server-free
 local Stacks commands. This reference is generated from their actual parsers,
 including nested commands, inherited arguments, defaults and enumerated values.
+Full releases and the hosted image bundle this paired `jj` with `jj-store`,
+`lapis-acp` and `jj-store-rustfs`; an unrelated upstream `jj` does not provide
+the application-owned command families.
 
 | Family                         | Purpose                                                                     |
 | ------------------------------ | --------------------------------------------------------------------------- |

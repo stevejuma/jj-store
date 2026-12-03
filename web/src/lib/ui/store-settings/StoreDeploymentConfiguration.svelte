@@ -200,7 +200,8 @@
       )}
     />
   {:else}<p>
-      Configuration inventory requires a local service with administrator
-      access.
+      Configuration inventory requires {management?.operator()
+        ? "a server administrator credential"
+        : "a local service with administrator access"}.
     </p>{/if}
 </StoreSettingsCard>

@@ -32,20 +32,26 @@ and existing connection actions remain unchanged. Appearance and native window
 preferences are device-scoped. Repository, project, agent, profile, emoji and
 supported server Settings actions target selection. Unsupported local terminals,
 folder picking and machine management are hidden. Remote Settings navigation
-contains Profile, Custom emoji and device Appearance; Local service, Agents
-administration and Compute remain LocalTrusted management. Default remote
+contains Profile, Security, Custom emoji and device Appearance plus a Server
+group with Server and Agents. Server presents authenticated deployment overview
+and launch-owned inventory to signed-in users, then exposes service, protection,
+storage/replication and explicit reload controls only after
+`manage-configuration` discovery. Agents presents bounded server
+configuration/sharing and access onboarding under independent operator
+capabilities. Local filesystem selection, Integrations, workflow-host
+configuration and device Compute remain LocalTrusted-only. Default remote
 Settings entry opens Profile, preserving explicit section links.
 
-On an authenticated server, Agents exposes a separate Manage server access
-dialog only after operator capability discovery. Its configuration and sharing
-forms follow JST-UI-016, with retained per-connection drafts, an enrolled
+On an authenticated server, Agents is a first-class Settings page even before
+capability discovery. Its configuration and sharing tab appears only for
+`manage-agents`; access onboarding exposes identity enrollment/revocation only
+for `manage-identities` and repository Write grants only for current repository
+Admin. Forms follow JST-UI-016 with retained per-connection drafts, an enrolled
 principal picker and one save footer. Existing execution controls remain
 caller-scoped. Execution modes use exact IDs advertised by the installed
 harness; new Codex definitions seed `read-only`, without inventing a generic
-cross-harness mode alias. Access onboarding exposes identity
-enrollment/revocation only for `manage-identities` and repository Write grants
-only for current repository Admin, using the same principal and explicit
-memory-only credential. It explains independent grants and pre-existing native
+cross-harness mode alias. Onboarding uses the same principal and explicit
+memory-only credential, explains independent grants and pre-existing native
 WorkStore/code requirements. Hidden views pause reads; stale responses cannot
 replace selected-server state. Unknown saves/enrollments/grants block switching
 and keep their exact recovery intent.

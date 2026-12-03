@@ -71,3 +71,9 @@ manifest, WAL, capture and agent journals are unchanged. Legacy
 configuration they indicate a saved/loaded mismatch, cleared after successful
 activation. The private principal-bound reload receipt journal retains exact
 commands and unknown outcomes; it never replays interrupted activation.
+
+Local history import adds an optional bootstrap capability and separate v1
+history routes. Clients gate requests on that capability. Existing live capture
+controls, source selectors and receipt shapes retain their existing versioned
+contracts. The OpenAPI schema and generated client share the new history
+settings, preview and snapshot receipt shapes.

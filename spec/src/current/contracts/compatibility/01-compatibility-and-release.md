@@ -1,5 +1,15 @@
 # Compatibility and release
 
+E-PASSKEY-AUTH-001 adds six WebAuthn HTTP routes without replacing token login,
+the existing session cookie or browser-session record version 1. Private passkey
+record version 1 contains WebAuthn public credential state plus an encrypted
+bearer binding; it is installation state rather than a repository, RustFS, WAL,
+manifest, receipt or verified-backup format. Older clients retain token
+bootstrap/recovery, and non-secure non-localhost origins retain token login with
+passkeys unavailable. Generated OpenAPI/TypeScript and actual route tests
+qualify the additive wire boundary; hardware authenticator and published image
+acceptance remain separate deployment gates.
+
 E-CONVERSATIONS-NPM-004 confirms the unchanged compatibility boundary for the
 regenerated OpenAPI and TypeScript projections. Parsed schema contents remain
 identical across all 204 paths, with actual HTTP/SSE response validation
@@ -260,3 +270,10 @@ and backend credentials remain unchanged. No native persistence format changes.
 E-CLI-GIT-CRATES-001 keeps crates.io publication to the jj-store command and the
 crates it links. jj-history-service, jj-vault, tauri-plugin-jj-store, and
 jj-store-embedded-rustfs stay git-only.
+
+E-HOSTED-PARITY-001 adds authenticated operator settings routes and the
+`configuration` operator capability in the coordinated server/web contract.
+Existing repository, execution, storage, WAL, manifest and session formats are
+unchanged. LocalTrusted routes and behavior remain available; older deployments
+continue to omit the hosted-only surfaces until their server and web payload are
+updated together.

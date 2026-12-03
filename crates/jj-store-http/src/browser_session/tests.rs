@@ -176,6 +176,52 @@ impl Sessions for TestSessions {
     }
 }
 
+struct TestPasskeys {
+    sessions: TestSessions,
+    token: BearerToken,
+    ceremony: Mutex<bool>,
+}
+
+#[async_trait::async_trait]
+impl Sessions for TestPasskeys {
+    async fn create(&self, token: BearerToken) -> std::result::Result<String, ()> {
+        self.sessions.create(token).await
+    }
+
+    async fn resolve(&self, id: &str) -> Option<BearerToken> {
+        self.sessions.resolve(id).await
+    }
+
+    async fn revoke(&self, id: &str) {
+        self.sessions.revoke(id).await;
+    }
+
+    fn passkeys_supported(&self) -> bool {
+        true
+    }
+
+    async fn start_passkey_authentication(
+        &self,
+    ) -> std::result::Result<PasskeyChallenge, PasskeyError> {
+        *self.ceremony.lock().unwrap() = true;
+        Ok(PasskeyChallenge {
+            ceremony_id: "12".repeat(32),
+            public_key: serde_json::json!({"publicKey":{"challenge":"example"}}),
+        })
+    }
+
+    async fn finish_passkey_authentication(
+        &self,
+        ceremony_id: String,
+        _: serde_json::Value,
+    ) -> std::result::Result<BearerToken, PasskeyError> {
+        if ceremony_id != "12".repeat(32) || !std::mem::take(&mut *self.ceremony.lock().unwrap()) {
+            return Err(PasskeyError::Invalid);
+        }
+        Ok(self.token.clone())
+    }
+}
+
 fn request(method: &str, path: &str, content_length: usize) -> axum::http::request::Builder {
     axum::http::Request::builder()
         .method(method)
@@ -336,6 +382,74 @@ async fn login_cookie_authenticates_reads_conflicts_with_bearer_and_logout_revok
     assert_eq!(
         api.router().oneshot(stale).await.unwrap().status(),
         StatusCode::UNAUTHORIZED
+    );
+}
+
+#[tokio::test]
+async fn passkey_login_is_public_reauthorizes_and_issues_the_normal_session_cookie() {
+    let root = tempfile::tempdir().unwrap();
+    let token = BearerToken::generate().unwrap();
+    let sessions = Arc::new(TestPasskeys {
+        sessions: TestSessions::default(),
+        token: token.clone(),
+        ceremony: Mutex::new(false),
+    });
+    let api = HttpApi::with_search(
+        None,
+        root.path().into(),
+        Config {
+            origin: "https://jj.ju.ma".into(),
+            registry: Some(Arc::new(Registry)),
+            directory: Some(Arc::new(TestDirectory {
+                token: token.id(),
+                principal: m::PrincipalId::new([7; 16]),
+            })),
+            browser_sessions: Some(sessions.clone()),
+            ..Default::default()
+        },
+        BTreeMap::new(),
+    )
+    .unwrap();
+    let start = request("POST", "/v1/session/passkeys/authenticate/start", 2)
+        .body(Body::from("{}"))
+        .unwrap();
+    let response = api.router().oneshot(start).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+
+    let body = serde_json::json!({
+        "ceremony_id": "12".repeat(32),
+        "credential": {"id":"credential"}
+    })
+    .to_string();
+    let finish = request(
+        "POST",
+        "/v1/session/passkeys/authenticate/finish",
+        body.len(),
+    )
+    .body(Body::from(body))
+    .unwrap();
+    let response = api.router().oneshot(finish).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let cookie = response.headers()[header::SET_COOKIE]
+        .to_str()
+        .unwrap()
+        .split(';')
+        .next()
+        .unwrap()
+        .to_owned();
+    assert_eq!(sessions.sessions.records.lock().unwrap().len(), 1);
+
+    let repositories = axum::http::Request::builder()
+        .uri("/v1/repositories")
+        .header(header::HOST, "jj.ju.ma")
+        .header(header::ORIGIN, "https://jj.ju.ma")
+        .header(PROTOCOL_HEADER, "1")
+        .header(header::COOKIE, cookie)
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        api.router().oneshot(repositories).await.unwrap().status(),
+        StatusCode::OK
     );
 }
 

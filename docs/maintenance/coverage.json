@@ -31,8 +31,8 @@
       "docs/site/concepts/collaboration.md"
     ],
     "review": {
-      "reason": "Reviewed d824a18f..4d660d4c shared settings image normalization: 20 MiB source/decode bounds, aspect ratio and orientation, 512-pixel and 2 MiB retained assets. Collaboration manual now describes the same host-owned admission and publication boundary.",
-      "fingerprint": "c61a57f8c13a7d02368e4bab692114b6dc580813c9326b3ac0dc91585b099f61"
+      "reason": "Documented imported evidence as a distinct read-only AgentStore snapshot with its stable identity.",
+      "fingerprint": "a739ac2441f26b13a4573dd09de99c1475bb4f6acc75ed456f9707ba5fc9e260"
     }
   },
   {
@@ -44,7 +44,7 @@
     ],
     "pages": ["docs/site/guides/capture.md", "docs/site/technical/capture.md"],
     "review": {
-      "reason": "Reviewed the digest 0.11 pending-hook filename. It stays the lowercase hex of the same SHA-256 key, and the capture guides still describe spool, receipts, and source admission without that encoding.",
+      "reason": "Documented the separate snapshot browser, its repository checks and bounds, and the retained receipt workflow.",
       "fingerprint": "0267da2ef4f0b4b95dbe0103bb78b4f644a94586824ec5f95c2eb947f7afb45e"
     }
   },
@@ -70,8 +70,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Documented verified backup orchestration and service-authoritative offline restore behavior.",
-      "fingerprint": "f5dce889d3bc8d04c4ae69eb24599aa7e6a97f4fb76f1698648d64d6189dc8b7"
+      "reason": "Reviewed LocalTrusted history admission and native receipt inspection for exact snapshot recovery. Documented independent hosted agent and server-settings administration, exact revision saves, reload visibility, aggregate operator Admin, and retained local-only workflow, filesystem, integration, device and process boundaries.",
+      "fingerprint": "aaaaac507521e166dca8b4134378e034a2000538d071d26f28b440b8964e06d6"
     }
   },
   {
@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Documented offline verified backup creation for legacy external-S3 migration, including installation locking, configured target credentials and fresh RustFS restore.",
-      "fingerprint": "a30c1ee87c3ad435cb7309843a79166c8b86a75530678fc051bf3a5ba2256818"
+      "reason": "Documented private passkey custody, authenticated localhost development, HTTPS reverse-proxy enablement, and the default-off LocalTrusted snapshot import setting with independent live capture. Documented hosted Server and Agents settings parity, bundled ACP, paired JJ and RustFS resources, supported reload domains, and retained restart-managed infrastructure boundaries.",
+      "fingerprint": "e3be8bdd819a50319b21d7e51885e6e2d37b74c7a2144730e550b83df2a04d6d"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Documented the offline backup create command, bounded repository and target inputs, migration output fields and paired restore workflow.",
-      "fingerprint": "0020f02eb3baa1a5fd8e82499a58d7a2ff0a6224c6eb73eea73e38c03db1d7cd"
+      "reason": "Documented independent manage-agents and manage-configuration grants, aggregate operator Admin, separate repository authority and bundled application-owned CLI resources.",
+      "fingerprint": "a1274ac217715fa7aa0eda9d193360e60ac9a44c363dcdeceb7400c12f3a6bc8"
     }
   },
   {
@@ -127,8 +127,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the conventional backup-status companion and bootstrap regression plus the offline-only backup create path; it starts no listener and changes no HTTP route, payload, authentication, browser or proxy behavior.",
-      "fingerprint": "719f086a057fdfc8d8babbdf2cdc0bde658dbe1ed7ab4143b3afdc767ca440c5"
+      "reason": "Correct aggregate OpenAPI route counts after hosted operator settings admission; production HTTP contract and generated references remain unchanged.",
+      "fingerprint": "71791826ec4d9b39f5fe3f57dd668981f70538e2a4058c90886f8fd71b460163"
     }
   },
   {
@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the generated full-head backup status client types; existing browsing, editing, settings and conversion behavior remains accurate.",
-      "fingerprint": "f269c372f659842ee8c0c86433e574bfd6813f22f614b9023be709afd27aff0a"
+      "reason": "Reviewed padded icon-led passkey settings rows, removal of the orphaned remote Agents Unknown status, Capture settings import, exact request recovery, and open-session navigation. Documented access-mode-specific Settings navigation, hosted Server inventory and configuration tabs, agent sharing, and access onboarding with independent capabilities.",
+      "fingerprint": "94a032038cc848869cb2c75fc895010c6321d662faf662a70c3c09c9f0d3b0f7"
     }
   },
   {
@@ -159,8 +159,8 @@
     "sources": ["schemas/openapi.json", "docs/cli"],
     "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
     "review": {
-      "reason": "Regenerated OpenAPI and CLI references for full-head backup status and the offline verified restore command.",
-      "fingerprint": "5f32f564d8df0909c0a7db3cab61507b4d1a65d51d4560bebaae2cb2e966cfc0"
+      "reason": "Regenerated OpenAPI and HTTP references for all six passkey routes and the history routes with their independent capability and generated shapes. Reviewed generated OpenAPI and CLI references for operator server settings, manage-configuration, and aggregate Admin while preserving separate repository and execution grants.",
+      "fingerprint": "9345192e701407500491280d4ebb4925ed89b769e58b497844cc59ed756c5993"
     }
   },
   {

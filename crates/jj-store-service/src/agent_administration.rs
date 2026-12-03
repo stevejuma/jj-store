@@ -42,6 +42,7 @@ pub struct Save {
 #[schemars(rename = "OperatorAccess")]
 pub struct Access {
     pub agents: bool,
+    pub configuration: bool,
     pub identities: bool,
 }
 #[async_trait::async_trait]

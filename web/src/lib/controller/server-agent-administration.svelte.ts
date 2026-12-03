@@ -25,6 +25,7 @@ export class ServerAgentAdministration {
   profiles = $state<Record<string, string>>({});
   onboarding = $state({ principal: "", credential: "", repository: "" });
   open = $state(false);
+  settingsOpen = false;
   directoryOpen = false;
   busy = $state(false);
   error = $state("");
@@ -41,7 +42,7 @@ export class ServerAgentAdministration {
     this.client = new ServerAdministrationClient(available, token, fetcher);
     this.timer = setInterval(() => {
       if (!this.available() || this.busy) return;
-      if (this.open) void this.refresh();
+      if (this.open || this.settingsOpen) void this.refresh();
       else if (this.directoryOpen) void this.discover();
     }, 5000);
   }
@@ -293,8 +294,7 @@ export class ServerAgentAdministration {
     this.identities = [];
     this.onboarding = { principal: "", credential: "", repository: "" };
     this.profiles = {};
-    this.open = false;
-    this.directoryOpen = false;
+    this.open = this.settingsOpen = this.directoryOpen = false;
     this.error = "";
     this.notice = "";
   }

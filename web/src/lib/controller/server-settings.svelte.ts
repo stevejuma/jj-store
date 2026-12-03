@@ -44,6 +44,7 @@ const empty = (): ConfigurationDraft => ({
 });
 export function createServerSettings(options: {
   available(): boolean;
+  operator?: () => boolean;
   client?: Pick<LocalClient, "request" | "close">;
 }) {
   const client = options.client ?? new LocalClient("");
@@ -244,6 +245,7 @@ export function createServerSettings(options: {
   return {
     state,
     available,
+    operator: options.operator ?? (() => false),
     observe,
     configure,
     cancel,

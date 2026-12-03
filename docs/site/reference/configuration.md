@@ -54,6 +54,18 @@ and native attachments; runtime configuration stays operator-owned. See
 configuration shape. M27 retains separate installed-runtime, storage and
 platform gates.
 
+On an authenticated first-party browser, global **Server** settings presents
+Overview, Limits, Launch, Protection and Storage. A `manage-configuration`
+operator can conditionally save the server-safe limits, protection and
+protection sections there; a repository's **Sync → Configuration** page saves
+its matching replication entry under the same authority. Launch and Storage
+inventory effective deployment values without making launch-owned paths or
+storage migration remotely editable. Global **Agents** separately presents
+Configuration and sharing plus Access onboarding according to the caller's
+agent, identity and repository permissions. Workflow hosts, filesystem
+selection, integrations and device compute remain LocalTrusted controls even
+when their effective state contributes read-only inventory.
+
 ## Top-level fields
 
 | Key                                  | Meaning                                                                                    |
@@ -84,7 +96,9 @@ an HTTPS `public_url`. The proxy must preserve the public `Host` and browser
 `Origin`, pass WebSocket upgrades and keep the application port private.
 jj-store ignores `Forwarded` and `X-Forwarded-*`; those headers never replace
 the configured public authority. Coolify/Traefik can therefore own certificate
-issuance and renewal while the image listens on ordinary HTTP.
+issuance and renewal while the image listens on ordinary HTTP. An exact HTTPS
+`public_url` also enables first-party passkey registration and authentication;
+the application listener itself does not need a certificate behind that proxy.
 
 ## Access and storage
 
@@ -94,7 +108,12 @@ access names installation/catalog files and uses repository-scoped credentials
 at request time. Browser login exchanges one validated credential for an opaque
 seven-day session under `state_dir/browser-sessions`; its key and encrypted
 records are owner-only private installation state, not repository objects.
-Changing a mode is not a supported implicit state migration.
+Registered passkeys use the same private directory. They retain a WebAuthn
+public credential and an encrypted binding to the original token so live token
+expiry, revocation and repository grants remain authoritative at login. Passkey
+records are installation state and are not included in repository/R2 backups;
+retain a recovery token when rebuilding an installation. Changing a mode is not
+a supported implicit state migration.
 
 `[storage]` uses `mode = "embedded-rustfs"`, `"filesystem"`, or the retained
 `"external-s3"` schema. Managed RustFS names its runtime executable, persistent

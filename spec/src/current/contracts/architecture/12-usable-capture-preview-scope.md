@@ -15,3 +15,8 @@ Capture retains startup-resolved harness directories beside the cached Copy
 observation, so admitted settings reads expose configuration without directory
 inspection. The four Agents settings tabs share one mounted observation owner
 and retain request drafts and exact pending commands across tab changes.
+
+The independent history browser reuses the existing Lapis AI source acquisition
+pin with its read-only OpenCode SQLite feature. The LocalTrusted server owns
+workspace admission, redaction policy, retained request state and publication.
+The shared reader neither selects repository state nor manages consent.

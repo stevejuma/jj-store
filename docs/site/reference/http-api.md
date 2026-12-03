@@ -5,6 +5,7 @@ Generated from the application OpenAPI contract. Read [transport semantics](tran
 Each operation retains its exact parameters, bodies, response variants and schema references. Resolve `#/components/schemas/NAME` in the [data types](api/types.md) reference.
 
 - [Installation and device](api/installation.md)
+- [Operator settings and access](api/operator.md)
 - [Code browsing and mutations](api/code.md)
 - [Agents, reviews and discussions](api/collaboration.md)
 - [Projects and tasks](api/work.md)

@@ -7,7 +7,9 @@ mod application_events;
 pub mod assets;
 mod body;
 mod browser_session;
-pub use browser_session::Sessions as BrowserSessions;
+pub use browser_session::{
+    PasskeyChallenge, PasskeyError, PasskeySummary, Sessions as BrowserSessions,
+};
 mod capture_management;
 mod collab;
 mod collaboration;
@@ -20,6 +22,7 @@ mod error;
 mod local_browser;
 mod local_management;
 mod mutations;
+mod operator_settings;
 mod remote_agents;
 mod repositories;
 mod review_mutations;
@@ -532,6 +535,7 @@ impl HttpApi {
                 .merge(connections::router())
                 .merge(remote_agents::router())
                 .merge(agent_administration::router())
+                .merge(operator_settings::router())
                 .merge(agent_access::router())
                 .with_state(self.0.clone())
                 .layer(middleware::from_fn_with_state(self.0.clone(), admit)),
