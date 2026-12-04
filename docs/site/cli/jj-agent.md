@@ -371,7 +371,7 @@ Usage: jj agent history [OPTIONS] <COMMAND>
 
 ## jj agent history preview
 
-Upload one selected source file and display its sanitized preview.
+Upload one selected source file and display its sanitized preview
 
 ```text
 Usage: jj agent history preview [OPTIONS] --server <SERVER> --repo <REPOSITORY> --harness <HARNESS> --file <FILE>
@@ -379,11 +379,11 @@ Usage: jj agent history preview [OPTIONS] --server <SERVER> --repo <REPOSITORY> 
 
 | Argument or option | Meaning | Default / values |
 | --- | --- | --- |
-| `--server <SERVER>` | Hosted JJ Store HTTPS origin. Required. |  |
-| `--repo <REPOSITORY>` | Full destination repository identity. Required. |  |
-| `--ca-certificate <CA_CERTIFICATE>` | Optional trusted CA certificate for this endpoint. |  |
-| `--harness <HARNESS>` | Source format. Required. | Values: codex, cursor, opencode |
-| `--file <FILE>` | File to send to the selected server. Required. |  |
+| `--server <SERVER>` | Hosted JJ Store HTTPS origin Required. |  |
+| `--repo <REPOSITORY>` | Full destination repository identity Required. |  |
+| `--ca-certificate <CA_CERTIFICATE>` | Optional trusted CA certificate for this endpoint |  |
+| `--harness <HARNESS>` | Source format Required. | Values: codex, cursor, opencode |
+| `--file <FILE>` | File to send to the selected server Required. |  |
 | `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
 | `--state-dir <STATE_DIR>` | Override device-local state; intended for isolated qualification Inherited by subcommands. |  |
 | `-R, --repository <REPOSITORY>` | Path to repository to operate on  By default, Jujutsu searches for the closest .jj/ directory in an ancestor of the current working directory. Inherited by subcommands. |  |
@@ -401,7 +401,7 @@ Usage: jj agent history preview [OPTIONS] --server <SERVER> --repo <REPOSITORY> 
 
 ## jj agent history import
 
-Confirm a preview or retry a previously accepted request.
+Confirm a preview or retry a previously accepted request
 
 ```text
 Usage: jj agent history import [OPTIONS] --server <SERVER> --repo <REPOSITORY> --request-id <REQUEST_ID>
@@ -409,11 +409,11 @@ Usage: jj agent history import [OPTIONS] --server <SERVER> --repo <REPOSITORY> -
 
 | Argument or option | Meaning | Default / values |
 | --- | --- | --- |
-| `--server <SERVER>` | Hosted JJ Store HTTPS origin. Required. |  |
-| `--repo <REPOSITORY>` | Full destination repository identity. Required. |  |
-| `--ca-certificate <CA_CERTIFICATE>` | Optional trusted CA certificate for this endpoint. |  |
-| `--request-id <REQUEST_ID>` | Original caller-generated, nonzero request identity. Required. |  |
-| `--preview <PREVIEW>` | Exact preview identity. Omit only when retrying an accepted request. |  |
+| `--server <SERVER>` | Hosted JJ Store HTTPS origin Required. |  |
+| `--repo <REPOSITORY>` | Full destination repository identity Required. |  |
+| `--ca-certificate <CA_CERTIFICATE>` | Optional trusted CA certificate for this endpoint |  |
+| `--request-id <REQUEST_ID>` | Original caller-generated, nonzero request identity Required. |  |
+| `--preview <PREVIEW>` | Exact preview identity. Omit only when retrying an accepted request |  |
 | `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
 | `--state-dir <STATE_DIR>` | Override device-local state; intended for isolated qualification Inherited by subcommands. |  |
 | `-R, --repository <REPOSITORY>` | Path to repository to operate on  By default, Jujutsu searches for the closest .jj/ directory in an ancestor of the current working directory. Inherited by subcommands. |  |
@@ -431,7 +431,7 @@ Usage: jj agent history import [OPTIONS] --server <SERVER> --repo <REPOSITORY> -
 
 ## jj agent history status
 
-Inspect one original import request without replaying it.
+Inspect one original import request without replaying it
 
 ```text
 Usage: jj agent history status [OPTIONS] --server <SERVER> --repo <REPOSITORY> --request-id <REQUEST_ID>
@@ -439,10 +439,10 @@ Usage: jj agent history status [OPTIONS] --server <SERVER> --repo <REPOSITORY> -
 
 | Argument or option | Meaning | Default / values |
 | --- | --- | --- |
-| `--server <SERVER>` | Hosted JJ Store HTTPS origin. Required. |  |
-| `--repo <REPOSITORY>` | Full destination repository identity. Required. |  |
-| `--ca-certificate <CA_CERTIFICATE>` | Optional trusted CA certificate for this endpoint. |  |
-| `--request-id <REQUEST_ID>` | Original request identity. Required. |  |
+| `--server <SERVER>` | Hosted JJ Store HTTPS origin Required. |  |
+| `--repo <REPOSITORY>` | Full destination repository identity Required. |  |
+| `--ca-certificate <CA_CERTIFICATE>` | Optional trusted CA certificate for this endpoint |  |
+| `--request-id <REQUEST_ID>` | Original request identity Required. |  |
 | `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
 | `--state-dir <STATE_DIR>` | Override device-local state; intended for isolated qualification Inherited by subcommands. |  |
 | `-R, --repository <REPOSITORY>` | Path to repository to operate on  By default, Jujutsu searches for the closest .jj/ directory in an ancestor of the current working directory. Inherited by subcommands. |  |
@@ -460,7 +460,7 @@ Usage: jj agent history status [OPTIONS] --server <SERVER> --repo <REPOSITORY> -
 
 ## jj agent history export-opencode
 
-Read one OpenCode session and write a private portable JSONL export.
+Read one OpenCode session and write a private portable JSONL export
 
 ```text
 Usage: jj agent history export-opencode [OPTIONS] --database <DATABASE> --session <SESSION> --output <OUTPUT>
@@ -468,9 +468,9 @@ Usage: jj agent history export-opencode [OPTIONS] --database <DATABASE> --sessio
 
 | Argument or option | Meaning | Default / values |
 | --- | --- | --- |
-| `--database <DATABASE>` | Local OpenCode SQLite database. Required. |  |
-| `--session <SESSION>` | Exact OpenCode session ID. Required. |  |
-| `--output <OUTPUT>` | New file to create for the export. Required. |  |
+| `--database <DATABASE>` | Local OpenCode SQLite database Required. |  |
+| `--session <SESSION>` | Exact OpenCode session ID Required. |  |
+| `--output <OUTPUT>` | New file to create for the export Required. |  |
 | `--format <FORMAT>` | Output presentation. JSON retains full identities, versions and response variants for automation. Inherited by subcommands. | Default: text; Values: text, json |
 | `--state-dir <STATE_DIR>` | Override device-local state; intended for isolated qualification Inherited by subcommands. |  |
 | `-R, --repository <REPOSITORY>` | Path to repository to operate on  By default, Jujutsu searches for the closest .jj/ directory in an ancestor of the current working directory. Inherited by subcommands. |  |
