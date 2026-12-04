@@ -4,7 +4,12 @@
   let {
     entries,
     reading,
-  }: { entries: readonly HistoryEntry[]; reading: boolean } = $props();
+    plain = false,
+  }: {
+    entries: readonly HistoryEntry[];
+    reading: boolean;
+    plain?: boolean;
+  } = $props();
   const roles = {
     user: "You",
     assistant: "Assistant",
@@ -17,7 +22,7 @@
   {#each entries as entry, index (index)}
     <li>
       <strong>{roles[entry.kind]}</strong>
-      {#if entry.kind === "user" || entry.kind === "assistant"}
+      {#if !plain && (entry.kind === "user" || entry.kind === "assistant")}
         <CommunityMarkdownContent content={entry.text} fullWidth />
       {:else}
         <p>{entry.text}</p>

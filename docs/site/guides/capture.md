@@ -142,3 +142,36 @@ Unknown publication keeps the exact original pending request. See the
 Seeded sample sessions or a recognized harness name are not proof of capture
 support for another version. Explicit provenance associations/checkpoints remain
 distinct from automatic hook attribution.
+
+## Import into a hosted repository
+
+In an authenticated hosted repository, writers can open **Agents → Import local
+sessions**. Choose a source format and a file or directory. Select one file,
+then choose **Upload and preview**. This sends the original selected file to the
+server for sanitization. Review the destination and transcript, then choose
+**Import snapshot**.
+
+The CLI can perform the same upload outside a JJ checkout. Replace the server,
+repository, source path and request identity with your own values. Use a
+repository Write token through `jj store login` or `JJ_STORE_TOKEN`.
+
+```shell
+jj agent history preview --server https://store.example --repo REPOSITORY_ID \
+  --harness codex --file session.jsonl
+jj agent history import --server https://store.example --repo REPOSITORY_ID \
+  --preview PREVIEW_ID --request-id REQUEST_ID
+jj agent history status --server https://store.example --repo REPOSITORY_ID \
+  --request-id REQUEST_ID
+```
+
+Use a new nonzero 32-character hexadecimal request ID for each confirmation.
+Keep it if the outcome is unconfirmed. If the server accepted the request, a
+retry can omit the preview ID after the preview expires.
+
+To import OpenCode history, make a local export of one selected session and pick
+its JSONL file with the **OpenCode** source format.
+
+```shell
+jj agent history export-opencode --database opencode.db \
+  --session SESSION_ID --output session.jsonl
+```

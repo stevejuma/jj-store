@@ -9,6 +9,7 @@
   import CommunityProjectsColumnAlert from "../community-projects/CommunityProjectsColumnAlert.svelte";
   import CommunityProjectsVirtualRows from "../community-projects/CommunityProjectsVirtualRows.svelte";
   import StoreCollaborationSkeleton from "./StoreCollaborationSkeleton.svelte";
+  import StoreHostedHistoryImport from "./StoreHostedHistoryImport.svelte";
   import StoreAgentSessionRow from "./StoreAgentSessionRow.svelte";
   import StoreAgentExecutionDirectory from "../store-agent-execution/StoreAgentExecutionDirectory.svelte";
   import { managedRecordedAgent } from "../../collaboration/managed-agent.js";
@@ -27,6 +28,33 @@
       : 0,
   );
   let search = $state("");
+  let importOpen = $state(false);
+  let sourceLimit = $state(0);
+  const history = $derived(
+    view.accessMode === "authenticated" &&
+      (view.repository.permission === "write" ||
+        view.repository.permission === "admin") &&
+      controller.hostedHistory?.repository === view.repository.id
+      ? controller.hostedHistory
+      : undefined,
+  );
+  $effect(() => {
+    const port = history;
+    const controller = new AbortController();
+    sourceLimit = 0;
+    importOpen = false;
+    void port
+      ?.capability(controller.signal)
+      .then((value) => {
+        if (
+          !controller.signal.aborted &&
+          Number.isSafeInteger(value.max_source_bytes)
+        )
+          sourceLimit = value.max_source_bytes;
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  });
   const filtered = $derived(
     view.agentSessions.filter((session) =>
       [
@@ -53,6 +81,24 @@
       count={view.agentSessions.length + liveCount}
       Icon={BotIcon}
     >
+      {#if history && sourceLimit > 0}
+        <Button variant="outline" onclick={() => (importOpen = true)}
+          >Import local sessions</Button
+        >
+        {#if importOpen}
+          <StoreHostedHistoryImport
+            port={history}
+            maxSourceBytes={sourceLimit}
+            name={view.repository.name}
+            principal={view.repository.principal ?? ""}
+            onClose={() => (importOpen = false)}
+            onOpenSession={(id) => {
+              importOpen = false;
+              void controller.actions.selectAgentSession(id);
+            }}
+          />
+        {/if}
+      {/if}
       <StoreAgentExecutionDirectory
         manager={controller.execution}
         context={{ repository: view.repository.id }}

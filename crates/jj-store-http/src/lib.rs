@@ -19,6 +19,7 @@ pub mod contract;
 mod directory;
 mod dto;
 mod error;
+mod hosted_history;
 mod local_browser;
 mod local_management;
 mod mutations;
@@ -176,6 +177,7 @@ pub struct Config {
     pub local_sync: Option<Arc<dyn jj_store_service::sync_management::SyncManager>>,
     pub local_settings: Option<Arc<dyn jj_store_service::server_settings::ServerSettingsManager>>,
     pub local_capture: Option<Arc<dyn jj_store_service::capture_management::CaptureManager>>,
+    pub hosted_history: Option<Arc<dyn jj_store_service::capture_management::HostedHistory>>,
     pub local_agents: Option<jj_store_service::agent_execution::AgentManager>,
     pub local_workspaces: Option<Arc<dyn jj_store_service::local_management::WorkspaceManager>>,
     pub local_folder_picker: Option<Arc<dyn jj_store_service::local_management::FolderPicker>>,
@@ -218,6 +220,7 @@ impl Default for Config {
             local_storage: None,
             local_sync: None,
             local_capture: None,
+            hosted_history: None,
             local_agents: None,
             local_settings: None,
             local_search: None,
@@ -528,6 +531,7 @@ impl HttpApi {
                 .merge(browser_session::router())
                 .merge(local_browser::router())
                 .merge(capture_management::router())
+                .merge(hosted_history::router())
                 .merge(agent_execution::router())
                 .merge(server_settings::router())
                 .merge(runtime_reload::router())
@@ -719,6 +723,7 @@ async fn admit(
                         .is_some_and(|p| {
                             p.as_str() == "/v1/repos/{repo}/reaction-emojis/{emoji_id}"
                                 || p.as_str() == "/v1/directory/image-uploads/{request_id}"
+                                || p.as_str() == "/v1/repos/{repo}/agent/history-imports/preview"
                         }) {
                     "application/octet-stream"
                 } else {

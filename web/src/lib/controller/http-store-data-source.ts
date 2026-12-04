@@ -22,6 +22,7 @@ import type {
 } from "./native-data-source.js";
 import type { StoreMutationRequest } from "./store-mutation-types.js";
 import { storeQueryKeys, type StoreQueryScope } from "./store-query-keys.js";
+import { hostedHistory } from "./hosted-history.js";
 import { HttpCollaborationDataSource } from "./http-collaboration-data-source.js";
 
 import { HttpThreadsDataSource } from "./http-threads-data-source.js";
@@ -35,6 +36,7 @@ export class HttpStoreDataSource
   implements StoreDataSource
 {
   readonly profile = "native" as const;
+  readonly hostedHistory: ReturnType<typeof hostedHistory>;
   readonly #client: Client;
   readonly #scope: StoreQueryScope;
   readonly #collaboration: HttpCollaborationDataSource;
@@ -56,6 +58,7 @@ export class HttpStoreDataSource
     const client = new Client(repository, token, denied, fetcher);
     super(client);
     this.#client = client;
+    this.hostedHistory = hostedHistory(client);
     this.#scope = { repository, session, profile: this.profile };
     this.#blame = createNativeBlame(
       client,

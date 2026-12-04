@@ -77,3 +77,7 @@ history routes. Clients gate requests on that capability. Existing live capture
 controls, source selectors and receipt shapes retain their existing versioned
 contracts. The OpenAPI schema and generated client share the new history
 settings, preview and snapshot receipt shapes.
+
+Hosted history upload is additive. Older servers may omit the capability. Raw
+OpenCode SQLite is not a hosted wire format. Export one session using the
+version-1 JSONL stream and upload that file.

@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 mod backend;
 mod capture;
 mod collab;
+mod history;
 mod provenance;
 mod types;
 use backend::{Backend, default_state, workspace_root};
@@ -32,6 +33,12 @@ pub async fn run(ui: &mut Ui, helper: &CommandHelper, args: AgentArgs) -> Result
             ));
         }
         return capture::run(ui, helper, args.format, command).await;
+    }
+    if let AgentCommand::History(command) = &command {
+        if args.state_dir.is_some() {
+            return Err(error("history commands do not accept --state-dir"));
+        }
+        return history::run(ui, helper, args.format, command).await;
     }
     let backend = Backend::open(helper)?;
     let workspace = workspace_root(helper.cwd()).map_err(error)?;
@@ -121,7 +128,9 @@ pub async fn run(ui: &mut Ui, helper: &CommandHelper, args: AgentArgs) -> Result
     registry.refresh_environment().map_err(error)?;
     audit_installations(&mut registry).map_err(error)?;
     let (status, action) = match command {
-        AgentCommand::Capture(_) => return Err(error("capture command dispatch failed")),
+        AgentCommand::Capture(_) | AgentCommand::History(_) => {
+            return Err(error("agent management dispatch failed"));
+        }
         AgentCommand::Status => (registry.status().clone(), "probed"),
         AgentCommand::Enable {
             agents,

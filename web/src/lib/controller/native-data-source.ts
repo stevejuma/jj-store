@@ -169,6 +169,7 @@ export interface StoreDataSource {
   ): Promise<Model<"ConflictUpload">>;
   search(query: SearchQuery): Promise<Model<"SearchPage">>;
   searchStatus(fresh?: boolean): Promise<Model<"SearchStatus">>;
+  readonly hostedHistory?: import("./hosted-history.js").HostedHistory;
   agentSessions(cursor?: string): Promise<Browse.AgentPage>;
   agentSession(id: string, fresh?: boolean): Promise<Browse.AgentDetail>;
   agentRelations(

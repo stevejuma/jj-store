@@ -1,5 +1,14 @@
 # Explicit inactive-history import
 
+Hosted imports are a separate JST-COLLAB-018 path. A repository writer chooses
+the destination and submits one supported transcript or a single OpenCode
+session export. Uploaded paths and native session keys confer no authority. Only
+the server-sanitized preview may be confirmed. The server initializes redaction
+with distinct server-owned path scopes and redacts private server state paths in
+transcript content. The resulting read-only AgentStore session records
+imported-archive provenance. Exact upload deduplication is repository-scoped and
+does not join a live session.
+
 JST-COLLAB-018 also defines a separate, default-disabled LocalTrusted history
 browser for verified Codex CLI JSONL, Cursor transcripts and OpenCode SQLite
 sources. It does not require the live capture runtime. Discovery is bounded and

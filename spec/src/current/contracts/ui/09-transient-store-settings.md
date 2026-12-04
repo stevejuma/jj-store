@@ -306,3 +306,8 @@ Appearance and Custom emoji under Personal, and Local service, Agents and
 Compute under App. Its package version stays at the bottom while long navigation
 content scrolls. Compact navigation retains labelled actions and the version;
 routes, drafts and action guards are unchanged.
+
+JST-UI-016 hosted repository Agents lists **Import local sessions** when
+authenticated Write and server capability permit it. Picker and file input
+fallback preserve explicit file selection, destination, sanitized preview,
+separate confirmation and exact receipt recovery.

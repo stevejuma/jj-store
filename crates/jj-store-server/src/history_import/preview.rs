@@ -237,3 +237,87 @@ impl<'a> Entries<'a> {
         Ok(())
     }
 }
+
+/// Parse an already bounded upload. Client metadata is never used as a path.
+pub(super) fn read_upload(
+    file: std::fs::File,
+    harness: jj_store_service::capture_management::HistoryHarness,
+    privacy: &TranscriptSanitizer,
+    canceled: &std::sync::atomic::AtomicBool,
+) -> CaptureResult<([u8; 32], Vec<HistoryEntry>)> {
+    use jj_store_service::capture_management::{
+        HistoryHarness as Harness, OPENCODE_HISTORY_EXPORT,
+    };
+    use sha2::{Digest, Sha256};
+    use std::io::{BufRead as _, Read as _};
+
+    const MAX_RECORD: u64 = 4 * 1024 * 1024;
+    let mut input = std::io::BufReader::new(file);
+    let mut entries = Entries::new(privacy);
+    let mut line = Vec::new();
+    let mut hash = Sha256::new();
+    let mut first = true;
+    loop {
+        if canceled.load(std::sync::atomic::Ordering::Acquire) {
+            return Err("preview canceled".into());
+        }
+        line.clear();
+        if input
+            .by_ref()
+            .take(MAX_RECORD + 1)
+            .read_until(b'\n', &mut line)?
+            == 0
+        {
+            break;
+        }
+        if line.len() as u64 > MAX_RECORD || !line.ends_with(b"\n") {
+            return Err("invalid or incomplete history record".into());
+        }
+        hash.update(&line);
+        let record: Value = serde_json::from_slice(&line)?;
+        if !record.is_object() {
+            return Err("invalid history record".into());
+        }
+        match harness {
+            Harness::Codex if first => {
+                if record["type"] != "session_meta"
+                    || record["payload"]["id"].as_str().is_none_or(str::is_empty)
+                {
+                    return Err("invalid Codex session header".into());
+                }
+            }
+            Harness::Codex => {
+                if record["type"] == "session_meta" {
+                    return Err("multiple Codex sessions".into());
+                }
+                entries.codex(&record)?;
+            }
+            Harness::Cursor => {
+                if !matches!(record["role"].as_str(), Some("user" | "assistant"))
+                    || !record["message"]["content"].is_array()
+                {
+                    return Err("invalid Cursor transcript record".into());
+                }
+                entries.parts(record["role"].as_str(), &record["message"]["content"])?;
+            }
+            Harness::OpenCode if first => {
+                if record != serde_json::json!({"format": OPENCODE_HISTORY_EXPORT}) {
+                    return Err("invalid OpenCode export header".into());
+                }
+            }
+            Harness::OpenCode => {
+                if !matches!(record["role"].as_str(), Some("user" | "assistant"))
+                    || !record["parts"].is_array()
+                {
+                    return Err("invalid OpenCode export record".into());
+                }
+                entries.parts(record["role"].as_str(), &record["parts"])?;
+            }
+        }
+        first = false;
+    }
+    if entries.values.is_empty() {
+        return Err("no supported history content".into());
+    }
+    Ok((hash.finalize().into(), entries.values))
+}

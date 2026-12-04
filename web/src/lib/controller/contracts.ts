@@ -153,6 +153,7 @@ export interface StoreControllerState {
 }
 /** Community's state/actions contract shape, scoped to local JJ presentation. */
 export interface StoreController {
+  readonly hostedHistory?: import("./hosted-history.js").HostedHistory;
   readonly passkeys?: import("./passkey-management.js").PasskeyManagement;
   readonly integrations?: import("./integrations.svelte.js").Integrations;
   readonly reload?: import("./runtime-reload.svelte.js").RuntimeReload;

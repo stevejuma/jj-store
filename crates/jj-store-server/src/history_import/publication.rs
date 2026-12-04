@@ -25,11 +25,39 @@ pub(super) fn prepare_batch(
     hash.update(candidate.source_identity);
     hash.update(source_digest);
     hash.update(profile.identity().as_bytes());
-    let mut observations = Vec::with_capacity(entries.len());
-    for (index, entry) in entries.iter().enumerate() {
+    for entry in &entries {
         let bytes = serde_json::to_vec(entry).map_err(|_| Error::Invalid)?;
         hash.update((bytes.len() as u64).to_be_bytes());
         hash.update(&bytes);
+    }
+    let identity = hash.finalize().into();
+    let (batch, session) = snapshot_batch(
+        candidate.harness,
+        &profile,
+        identity,
+        source_digest,
+        &entries,
+    )?;
+    Ok(Prepared {
+        identity,
+        entries,
+        proofs,
+        session,
+        profile,
+        batch,
+    })
+}
+
+pub(super) fn snapshot_batch(
+    harness: HistoryHarness,
+    profile: &jj_agent::NormalizerProfileV1,
+    identity: [u8; 32],
+    source_digest: [u8; 32],
+    entries: &[HistoryEntry],
+) -> Result<(SanitizedObservationBatchV1, jj_agent::AgentSessionId)> {
+    let mut observations = Vec::with_capacity(entries.len());
+    for (index, entry) in entries.iter().enumerate() {
+        let bytes = serde_json::to_vec(entry).map_err(|_| Error::Invalid)?;
         observations.push(SanitizedObservationV1 {
             observation_id: ObservationId::new(digest_id(
                 &source_digest,
@@ -43,17 +71,20 @@ pub(super) fn prepare_batch(
                 .map_err(|_| Error::Invalid)?,
         });
     }
-    let identity = hash.finalize().into();
     let batch = SanitizedObservationBatchV1 {
         schema_version: 1,
         batch_id: CaptureBatchId::new(digest_id(&identity, b"capture")),
-        integration,
+        integration: match harness {
+            HistoryHarness::Codex => IntegrationId::Codex,
+            HistoryHarness::Cursor => IntegrationId::Cursor,
+            HistoryHarness::OpenCode => IntegrationId::OpenCode,
+        },
         source_instance_id: SourceInstanceId::new(digest_id(&identity, b"source")),
         sanitizer_version: jj_store_capture::transcript_sanitization::TRANSCRIPT_POLICY.to_owned(),
         representation: SanitizedRepresentation::SanitizedNative,
         observations,
     };
-    let normalized = normalize_batch(&profile, &batch).map_err(|_| Error::Invalid)?;
+    let normalized = normalize_batch(profile, &batch).map_err(|_| Error::Invalid)?;
     let session = normalized
         .aliases
         .iter()
@@ -62,17 +93,10 @@ pub(super) fn prepare_batch(
             _ => None,
         })
         .ok_or(Error::Invalid)?;
-    Ok(Prepared {
-        identity,
-        entries,
-        proofs,
-        session,
-        profile,
-        batch,
-    })
+    Ok((batch, session))
 }
 
-fn digest_id(snapshot: &[u8; 32], kind: &[u8]) -> [u8; 16] {
+pub(super) fn digest_id(snapshot: &[u8; 32], kind: &[u8]) -> [u8; 16] {
     let mut hash = Sha256::new_with_prefix(b"jj-store/local-history-id/v1\0");
     hash.update(snapshot);
     hash.update(kind);

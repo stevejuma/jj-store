@@ -306,6 +306,24 @@ impl Document {
             );
             operation["requestBody"] = json!({"required":true,"description":"At most 20 MiB of source bytes; at most 8192 pixels per dimension and 16 megapixels decoded. Retained output remains at most 2 MiB and 512 by 512 pixels.","content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}});
         }
+        if path.starts_with("/repos/{repo}/agent/history-imports") {
+            operation["tags"] = json!(["agent-history"]);
+            operation["security"] = json!([{"repositoryBearer":[]},{"browserSession":[]}]);
+            operation["description"] = json!(
+                "Authenticated native repository Write is required for every request. Source uploads are bounded and temporary. Only exact confirmed sanitized previews can publish imported AgentStore snapshots."
+            );
+            operation["responses"]["404"]["description"] = json!(
+                "The preview expired or is inaccessible, or the request is not known. Unknown status does not prove non-publication."
+            );
+            operation["responses"]["409"]["description"] =
+                json!("hosted_history_intent_conflict or hosted_history_busy.");
+            operation["responses"]["503"]["description"] = json!(
+                "Import unavailable or outcome unknown. Preserve the original request identity."
+            );
+            if method == "post" && path.ends_with("/preview") {
+                operation["requestBody"] = json!({"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}});
+            }
+        }
         if path.ends_with("/conflict-uploads") {
             operation["tags"] = json!(["mutations"]);
             operation["description"] = json!(
@@ -542,6 +560,7 @@ pub fn openapi() -> Value {
     crate::application_events::document(&mut document);
     crate::local_browser::document(&mut document);
     crate::capture_management::document(&mut document);
+    crate::hosted_history::document(&mut document);
     crate::agent_execution::document(&mut document);
     crate::connections::document(&mut document);
     crate::remote_agents::document(&mut document);

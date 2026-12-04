@@ -19,6 +19,8 @@ pub struct AgentArgs {
 pub enum AgentCommand {
     /// Manage one explicitly selected local server's automatic transcript capture
     Capture(super::capture::CaptureArgs),
+    /// Import a local transcript into a selected hosted repository
+    History(super::history::HistoryArgs),
     /// Persistent repository Threads; execution remains separate
     Thread {
         #[command(subcommand)]

@@ -5920,6 +5920,7 @@ dependencies = [
  "jj-store-wal",
  "jj-workflow",
  "keyring",
+ "lapis-ai-capture",
  "rcgen",
  "reqwest 0.12.28",
  "rustix",
