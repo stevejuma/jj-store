@@ -67,16 +67,18 @@ async fn page(
 async fn hosted_uploads_are_scoped_sanitized_and_receipt_backed() {
     let fixture = Fixture::new(8 * 1024 * 1024).await;
     let manager = Manager::new(fixture.root.path(), "test-installation".into());
-    fixture.message("upload", &format!("Reviewed {SECRET}"));
+    let state = fixture.root.path().to_str().unwrap();
+    let message = format!("Reviewed {SECRET} in {state}");
+    fixture.message("upload", &message);
     let codex = std::fs::read_to_string(&fixture.transcript).unwrap();
     let cursor = format!(
         "{}\n",
-        serde_json::json!({"role":"user","message":{"content":[{"type":"text","text":format!("Reviewed {SECRET}")}]}})
+        serde_json::json!({"role":"user","message":{"content":[{"type":"text","text":message}]}})
     );
     let opencode = format!(
         "{}\n{}\n",
         serde_json::json!({"format":OPENCODE_HISTORY_EXPORT}),
-        serde_json::json!({"role":"assistant","parts":[{"type":"text","text":format!("Reviewed {SECRET}")}]})
+        serde_json::json!({"role":"assistant","parts":[{"type":"text","text":message}]})
     );
     for (index, (harness, source)) in [
         (HistoryHarness::Codex, codex),
@@ -100,7 +102,9 @@ async fn hosted_uploads_are_scoped_sanitized_and_receipt_backed() {
         let displayed = page(&manager, &fixture, &handle).await;
         assert!(displayed.ready_to_import);
         let text = serde_json::to_string(&displayed).unwrap();
-        assert!(text.contains("Reviewed") && !text.contains(SECRET));
+        assert!(text.contains("Reviewed"));
+        assert!(!text.contains(SECRET));
+        assert!(!text.contains(state));
         let id = RequestId::new([index as u8 + 1; 16]);
         let receipt = manager
             .confirm(

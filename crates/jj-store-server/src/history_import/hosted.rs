@@ -222,13 +222,17 @@ impl HostedHistory for Manager {
         tokio::spawn(async move {
             let content = tokio::task::spawn_blocking(move || {
                 let _permit = permit;
-                let privacy = TranscriptSanitizer::new(
-                    &state,
-                    &state,
-                    &std::env::temp_dir(),
-                    &state.join("hosted-history-redaction"),
-                )
-                .map_err(|_| Error::Unavailable)?;
+                let receipts = state.join("hosted-history");
+                let cache = state.join("hosted-history-redaction");
+                let temporary = std::env::temp_dir();
+                // Broader state redaction covers temporary files when the scopes overlap.
+                let temporary = if temporary == state || temporary == receipts {
+                    &cache
+                } else {
+                    &temporary
+                };
+                let privacy = TranscriptSanitizer::new(&receipts, &state, temporary, &cache)
+                    .map_err(|_| Error::Unavailable)?;
                 let (digest, entries) = preview::read_upload(scratch, harness, &privacy, &canceled)
                     .map_err(|_| Error::Invalid)?;
                 Ok(Content { digest, entries })
