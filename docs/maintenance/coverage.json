@@ -42,7 +42,10 @@
       "scripts/ci-redaction-source.mjs",
       "scripts/agent-redaction-source.json"
     ],
-    "pages": ["docs/site/guides/capture.md", "docs/site/technical/capture.md"],
+    "pages": [
+      "docs/site/guides/capture.md",
+      "docs/site/technical/capture.md"
+    ],
     "review": {
       "reason": "Documented the separate snapshot browser, its repository checks and bounds, and the retained receipt workflow.",
       "fingerprint": "0267da2ef4f0b4b95dbe0103bb78b4f644a94586824ec5f95c2eb947f7afb45e"
@@ -50,7 +53,10 @@
   },
   {
     "id": "local",
-    "sources": ["crates/jj-store-jj/src", "crates/jj-vault/src"],
+    "sources": [
+      "crates/jj-store-jj/src",
+      "crates/jj-vault/src"
+    ],
     "pages": [
       "docs/site/technical/local.md",
       "docs/site/guides/git.md",
@@ -63,7 +69,10 @@
   },
   {
     "id": "services",
-    "sources": ["crates/jj-store-service/src", "crates/jj-store-rpc/src"],
+    "sources": [
+      "crates/jj-store-service/src",
+      "crates/jj-store-rpc/src"
+    ],
     "pages": [
       "docs/site/technical/architecture.md",
       "docs/site/reference/transport.md",
@@ -76,8 +85,14 @@
   },
   {
     "id": "search",
-    "sources": ["crates/jj-store-adapters/src", "crates/jj-store-tantivy/src"],
-    "pages": ["docs/site/technical/reads.md", "docs/site/guides/search.md"],
+    "sources": [
+      "crates/jj-store-adapters/src",
+      "crates/jj-store-tantivy/src"
+    ],
+    "pages": [
+      "docs/site/technical/reads.md",
+      "docs/site/guides/search.md"
+    ],
     "review": {
       "reason": "Reviewed verified backups as authority-only native closures; rebuildable Tantivy indexes remain excluded and the search guides remain accurate.",
       "fingerprint": "bb941597d72e0f378c0b1478918fe852411fe6de198b409a26f6ed09474219ed"
@@ -85,8 +100,13 @@
   },
   {
     "id": "replication",
-    "sources": ["crates/jj-store-replication/src"],
-    "pages": ["docs/site/technical/replication.md", "docs/site/guides/sync.md"],
+    "sources": [
+      "crates/jj-store-replication/src"
+    ],
+    "pages": [
+      "docs/site/technical/replication.md",
+      "docs/site/guides/sync.md"
+    ],
     "review": {
       "reason": "Reviewed sync semantic projection suppressing idle scheduler churn while preserving checkpoint, pause and fault notices; replication authority is unchanged.",
       "fingerprint": "1be4dc1693d106f6387bb8812c8b998ffae097aa5e4acdc04e88f0ccf7eb3ed2"
@@ -94,7 +114,9 @@
   },
   {
     "id": "configuration",
-    "sources": ["crates/jj-store-server/src"],
+    "sources": [
+      "crates/jj-store-server/src"
+    ],
     "pages": [
       "docs/site/reference/configuration.md",
       "docs/site/reference/environment.md",
@@ -107,20 +129,24 @@
   },
   {
     "id": "cli",
-    "sources": ["crates/jj-store-cli/src"],
+    "sources": [
+      "crates/jj-store-cli/src"
+    ],
     "pages": [
       "docs/site/cli/index.md",
       "docs/site/getting-started/install.md",
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted destination argument separately from the inherited Jujutsu working-copy option. The generated command inventory carries both flags.",
-      "fingerprint": "0745d84eb29b21941e6ca8d8efc23906776aa4e6c11331aa623c6e6ad039c688"
+      "reason": "Reviewed the hosted history parser regression imports. The command definitions, arguments and generated reference are unchanged.",
+      "fingerprint": "7f1f862645df54b599e6501bd9f46d3adf4722a71d6a030b67b9d6c12adfb71d"
     }
   },
   {
     "id": "http",
-    "sources": ["crates/jj-store-http/src"],
+    "sources": [
+      "crates/jj-store-http/src"
+    ],
     "pages": [
       "docs/site/reference/transport.md",
       "docs/site/reference/security.md",
@@ -133,7 +159,9 @@
   },
   {
     "id": "application",
-    "sources": ["web/src"],
+    "sources": [
+      "web/src"
+    ],
     "pages": [
       "docs/site/guides/browsing.md",
       "docs/site/guides/editing.md",
@@ -147,8 +175,13 @@
   },
   {
     "id": "desktop",
-    "sources": ["desktop/src", "desktop/crates/terminal-engine/src"],
-    "pages": ["docs/site/technical/lifecycle.md"],
+    "sources": [
+      "desktop/src",
+      "desktop/crates/terminal-engine/src"
+    ],
+    "pages": [
+      "docs/site/technical/lifecycle.md"
+    ],
     "review": {
       "reason": "Reviewed shared native resource verification, complete Lapis helper staging and unchanged service ownership and paired JJ lifecycle.",
       "fingerprint": "ad916d5efa57aa8b06d1b31cb9cffb9382ee0043f4f9ca345c5b0527fbb9cfc2"
@@ -156,8 +189,14 @@
   },
   {
     "id": "contracts",
-    "sources": ["schemas/openapi.json", "docs/cli"],
-    "pages": ["docs/site/reference/transport.md", "docs/site/cli/index.md"],
+    "sources": [
+      "schemas/openapi.json",
+      "docs/cli"
+    ],
+    "pages": [
+      "docs/site/reference/transport.md",
+      "docs/site/cli/index.md"
+    ],
     "review": {
       "reason": "Regenerated hosted history OpenAPI response descriptions for expired previews and unknown exact-request outcomes.",
       "fingerprint": "8018f7c2192ae1d1095056813aa9a7143947c05482b1c04848841768bc293004"
@@ -186,7 +225,9 @@
   },
   {
     "id": "custom-data-indexes",
-    "sources": ["crates/jj-store-read-index/src"],
+    "sources": [
+      "crates/jj-store-read-index/src"
+    ],
     "pages": [
       "docs/site/reference/configuration.md",
       "docs/site/technical/reads.md",
@@ -199,8 +240,13 @@
   },
   {
     "id": "forge-stacks",
-    "sources": ["crates/jj-forge/src"],
-    "pages": ["docs/site/guides/git.md", "docs/site/reference/transport.md"],
+    "sources": [
+      "crates/jj-forge/src"
+    ],
+    "pages": [
+      "docs/site/guides/git.md",
+      "docs/site/reference/transport.md"
+    ],
     "review": {
       "reason": "Document identity-checked native token replacement, endpoint and opaque-reference preservation, revision and credential freshness guards, and embedding-host admission/holds.",
       "fingerprint": "c03141b45b1dd2fec36b3eb6c0cc445cf06c8d3c41a176668d54879208514b65"
@@ -224,8 +270,12 @@
   },
   {
     "id": "conversations",
-    "sources": ["crates/jj-store-conversations/src"],
-    "pages": ["docs/site/technical/conversations.md"],
+    "sources": [
+      "crates/jj-store-conversations/src"
+    ],
+    "pages": [
+      "docs/site/technical/conversations.md"
+    ],
     "review": {
       "reason": "Reviewed optional selected Agent/Thread capture, journal-before-IO ordering, retained native preparation, request-aware read-only recovery, exact receipt comparison and host ownership against Git and native-provider fixtures.",
       "fingerprint": "f976bab65db2953857af4998ddcc6dfa60350db0d42af55f56c2646dc551fa0b"
@@ -242,7 +292,9 @@
       "scripts/conversations-npm.mjs",
       "scripts/conversations-provenance.mjs"
     ],
-    "pages": ["docs/site/technical/conversations.md"],
+    "pages": [
+      "docs/site/technical/conversations.md"
+    ],
     "review": {
       "reason": "Reviewed the separately retryable consumer notification after successful npm verification; package identity, tarball, provenance, release approval and idempotent publication are unchanged.",
       "fingerprint": "6c874ac14e9cb04eb4f0c4f37940e5c7bea7955fd37fefc19d9e1aaed747b522"
@@ -256,7 +308,9 @@
       "crates/tauri-plugin-jj-store/permissions/default.toml",
       "crates/jj-history-service/src"
     ],
-    "pages": ["docs/site/technical/local.md"],
+    "pages": [
+      "docs/site/technical/local.md"
+    ],
     "review": {
       "reason": "Document cancellation publication before handle removal becomes observable; the existing worker join, reader drain, host admission, operation pins and cache formats remain intact.",
       "fingerprint": "ee7adee0c59f7d2bbb1d5cd76dd753fe461d1c712133163eb2f673f096819b66"
@@ -270,7 +324,9 @@
       "scripts/history-contracts.mjs",
       "crates/tauri-plugin-jj-store/schema.json"
     ],
-    "pages": ["docs/site/technical/local.md"],
+    "pages": [
+      "docs/site/technical/local.md"
+    ],
     "review": {
       "reason": "Confirmed lossless-json 4.3.4 preserves the published jj-history exports, native schema handling, admitted history operations, and explicit handle closure.",
       "fingerprint": "f6dfbf6f27f889647cd46a202bb1022582fdb3e399dafc53ed891fc53b52b0cf"

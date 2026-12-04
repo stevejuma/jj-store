@@ -1,5 +1,5 @@
-use super::*;
 use clap::Subcommand as _;
+use jj_store_model::RepositoryId;
 
 #[test]
 fn hosted_history_keeps_jj_global_repository_separate() {
