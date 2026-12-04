@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted history commands against the existing repository token resolution and HTTPS transport. The command inventory, generated help and capture guide remain accurate.",
-      "fingerprint": "6da2fc0e26fd073394ea36ae4180fa92f0a40e196b2cba5501263cf2dd9337df"
+      "reason": "Reviewed the hosted destination argument separately from the inherited Jujutsu working-copy option. The generated command inventory carries both flags.",
+      "fingerprint": "0745d84eb29b21941e6ca8d8efc23906776aa4e6c11331aa623c6e6ad039c688"
     }
   },
   {

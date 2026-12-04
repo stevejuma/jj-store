@@ -23,7 +23,7 @@ struct Target {
     #[arg(long)]
     server: String,
     /// Full destination repository identity.
-    #[arg(long = "repo")]
+    #[arg(long = "repo", id = "hosted-repository", value_name = "REPOSITORY")]
     repository: RepositoryId,
     /// Optional trusted CA certificate for this endpoint.
     #[arg(long)]
@@ -374,3 +374,6 @@ fn export(
     file.persist_noclobber(output).map_err(error)?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests;
