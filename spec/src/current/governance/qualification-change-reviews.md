@@ -76,3 +76,9 @@ E-CI-CONSUMED-RELEASE-INPUTS-001 applies unchanged JST-GOV-004 to the five
 release notes consumed by the 0.3.0 candidate. Exact bytes and SHA-256 digests
 remain readable through the existing archive map without changing historical
 evidence payloads, task gates, release intent or publication authority.
+
+E-CI-CONSUMED-RELEASE-INPUTS-002 applies the same JST-GOV-004 archive contract
+to the hosted history-import note consumed by the 0.4.0 candidate. Its exact
+bytes and SHA-256 digest remain readable through the existing archive map; no
+Changeset is restored, so release intent and publication authority are
+unchanged.
