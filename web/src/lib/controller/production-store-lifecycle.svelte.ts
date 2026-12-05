@@ -8,11 +8,10 @@ import {
   clearProductionStoreView,
   initialStatus,
 } from "./production-store-state.svelte.js";
-import { bootstrap as loadBootstrap } from "../api/bootstrap.js";
-import { revokeBrowserSession } from "../api/browser-session.js";
 import { repositories as loadRepositories } from "../api/repositories.js";
 import { ApiError } from "../api/client.js";
 import type { StoreDataSource } from "./native-data-source.js";
+import { loadProductionBootstrap } from "./production-store-bootstrap.js";
 import type { createProductionStoreReader } from "./production-store-reader.svelte.js";
 import type { ProductionStoreState } from "./production-store-state.svelte.js";
 import { storeErrorMessage } from "./http-store-data-source.js";
@@ -21,25 +20,6 @@ import { initializeAuthenticatedBrowserStore } from "./production-browser-sessio
 
 type History = ReturnType<typeof createStoreRouteHistory>;
 type Reader = ReturnType<typeof createProductionStoreReader>;
-
-async function loadProductionBootstrap(
-  fetcher: typeof fetch | undefined,
-  signal: AbortSignal,
-) {
-  try {
-    return await loadBootstrap(fetcher, signal);
-  } catch (cause) {
-    if (!(cause instanceof ApiError) || cause.code !== "session_expired")
-      throw cause;
-    await revokeBrowserSession(fetcher, signal);
-    return loadBootstrap(fetcher, signal);
-  }
-}
-
-export function requireProductionSource(source: StoreDataSource | null) {
-  if (!source) throw new ApiError("not_connected");
-  return source;
-}
 
 export function reportProductionStoreError(
   data: ProductionStoreState,

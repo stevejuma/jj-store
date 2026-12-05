@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed stale hosted-session bootstrap recovery against the browsing and settings guides; existing login guidance remains accurate because the client reuses the documented token and passkey entry surfaces.",
-      "fingerprint": "0ea0a8f167e346f2ec872b98f9d526dc83ccc8c09edf966824c2a7e22663944c"
+      "reason": "Reviewed the extracted hosted stale-session bootstrap helper and unchanged token/passkey recovery guidance after satisfying the production module size boundary.",
+      "fingerprint": "8cdbe4cd00babc6b15631b9027250e3d965b5211d81db33785c1433514c4b3b8"
     }
   },
   {
