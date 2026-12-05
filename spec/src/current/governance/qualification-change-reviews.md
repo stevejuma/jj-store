@@ -23,6 +23,13 @@ main binaries and timed out during its separate embedded RustFS build. Parsed
 workflow regression pins the new ceiling; every platform, archive assertion,
 failure rule, dependent publication gate and M30 status remains unchanged.
 
+E-CI-RELEASE-ARCHIVE-TIMEOUT-002 extends that ceiling from four to eight hours
+after the exact v0.4.0 release source completed every qualification lane and
+three native archives, but macOS Intel reached 240 minutes while compiling its
+embedded RustFS runtime. The parsed regression pins the new ceiling; source
+admission, platform matrix, archive assertions, fail-closed publication gates
+and M30 status remain unchanged.
+
 E-CI-MAIN-IMAGE-PROTOC-001 applies the same pinned compiler prerequisite to both
 development-image architecture lanes after a real two-architecture failure. The
 parsed workflow regression preserves ordering; source admission, container

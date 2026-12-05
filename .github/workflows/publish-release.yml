@@ -49,7 +49,7 @@ jobs:
   archives:
     needs: qualify
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 240
+    timeout-minutes: 480
     strategy:
       fail-fast: false
       matrix:
