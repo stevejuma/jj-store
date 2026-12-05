@@ -228,5 +228,9 @@
   ".changeset/hosted-agent-settings-parity.md": {
     "archive": "spec/archive/2026-12-03/changesets/hosted-agent-settings-parity.source",
     "sha256": "0ec4e39a6156d7d27f3e4a5d9f2f60572e5962b6722f6e9e25cb64d41d521f6a"
+  },
+  ".changeset/hosted-agent-history-import.md": {
+    "archive": "spec/archive/2026-12-05/changesets/hosted-agent-history-import.source",
+    "sha256": "19a0cd5fb249fb851d9df2a4780be389c7893555de428d74227db496da69b361"
   }
 }
