@@ -1,5 +1,16 @@
 # jj-store
 
+## 0.4.0
+
+### Minor Changes
+
+- [#134](https://github.com/stevejuma/jj-store/pull/134)
+  [`0e6e9c0`](https://github.com/stevejuma/jj-store/commit/0e6e9c0811e5270755147ae945ee8d509a634ca2)
+  Thanks [@stevejuma](https://github.com/stevejuma)! - Import Codex CLI, Cursor,
+  and single-session OpenCode transcripts into hosted repositories through the
+  JJ CLI or the repository Agents view. Review the sanitized preview before
+  confirming the read-only snapshot.
+
 ## 0.3.0
 
 ### Minor Changes
