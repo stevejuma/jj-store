@@ -248,6 +248,13 @@ architecture producer. Each Linux lane MUST install and report pinned protoc
 protocol bindings at build time. A missing compiler must block that architecture
 before candidate acceptance, registry push, signing or index publication.
 
+Development-image lanes MAY reuse an embedded RustFS executable only from an
+exact cache key covering its complete tracked source tree, architecture,
+compiler and image build recipe. Reuse MUST check executable bytes against the
+retained checksum. Missing or invalid cache contents MUST fall back to the
+locked build. Every candidate still runs container acceptance before publishing;
+qualified-release archives continue to build from the qualified source.
+
 E-DEPENDENCY-AUTOMATION-015 updates the pinned cosign installer without changing
 this admission order, immutable tag scheme, per-architecture signing, source
 index signing, scanning or provenance requirements.

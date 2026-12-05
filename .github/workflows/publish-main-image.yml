@@ -92,6 +92,27 @@ jobs:
           tool: protoc@3.36.2
       - name: Report embedded runtime protocol compiler
         run: protoc --version
+      - name: Fingerprint embedded runtime build inputs
+        id: rustfs-inputs
+        run: |
+          set -euo pipefail
+          inputs=$(git rev-parse HEAD:runtime/embedded-rustfs)
+          recipe=$(git hash-object rust-toolchain.toml .github/workflows/publish-main-image.yml .github/actions/setup/action.yml scripts/managed-cargo.mjs)
+          compiler=$(rustc -vV)
+          cargo_version=$(cargo --version)
+          protoc_version=$(protoc --version)
+          system_compiler=$(cc --version)
+          digest=$(printf '%s\n' "$inputs" "$recipe" "$compiler" "$cargo_version" \
+            "$protoc_version" "$system_compiler" "${ImageOS:-}" "${ImageVersion:-}" \
+            "${RUSTFLAGS:-}" "${CARGO_ENCODED_RUSTFLAGS:-}" | sha256sum | cut -d ' ' -f 1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        id: rustfs-binary-cache
+        with:
+          path: .release/rustfs-runtime
+          key:
+            embedded-rustfs-v1-${{ matrix.arch }}-${{
+            steps.rustfs-inputs.outputs.digest }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
           workspaces: |
@@ -107,9 +128,25 @@ jobs:
       - run:
           pnpm --dir ../lapis-ai dev:cargo -- build -p lapis-acp --release
           --locked
-      - run:
-          pnpm dev:cargo -- build --manifest-path
-          runtime/embedded-rustfs/Cargo.toml --release --locked
+      - name: Build or reuse embedded RustFS
+        env:
+          CACHE_HIT: ${{ steps.rustfs-binary-cache.outputs.cache-hit }}
+        run: |
+          runtime=.release/rustfs-runtime
+          intact() (
+            cd "$runtime" && test -x jj-store-rustfs && test -f jj-store-rustfs.sha256 &&
+              test "$(sha256sum jj-store-rustfs)" = "$(<jj-store-rustfs.sha256)"
+          )
+          if [ "$CACHE_HIT" = true ] && intact; then
+            echo 'Reused checksum-verified embedded RustFS binary'
+          else
+            pnpm dev:cargo -- build --manifest-path runtime/embedded-rustfs/Cargo.toml --release --locked
+            mkdir -p "$runtime"
+            install -m 0755 runtime/embedded-rustfs/target/release/jj-store-rustfs "$runtime/jj-store-rustfs"
+            (cd "$runtime" && sha256sum jj-store-rustfs > jj-store-rustfs.sha256)
+            echo 'Built embedded RustFS binary from locked source'
+          fi
+          intact
       - name: Prepare source-bound payload
         run: |
           mkdir -p .release/image/licenses .release/image/data
@@ -117,7 +154,7 @@ jobs:
           cp target/release/jj-store .release/image/jj-store
           cp target/release/jj-store-jj .release/image/jj-store-jj
           cp ../lapis-ai/target/release/lapis-acp .release/image/lapis-acp
-          cp runtime/embedded-rustfs/target/release/jj-store-rustfs .release/image/jj-store-rustfs
+          cp .release/rustfs-runtime/jj-store-rustfs .release/image/jj-store-rustfs
           cp -R web/dist .release/image/web
           cp -R docs/licenses/. .release/image/licenses/
           cp LICENSE.md .release/image/LICENSE.md
