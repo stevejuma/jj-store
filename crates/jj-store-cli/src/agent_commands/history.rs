@@ -11,6 +11,8 @@ use serde::de::DeserializeOwned;
 use std::{io::Write as _, path::PathBuf, time::Duration};
 use tokio::io::AsyncReadExt as _;
 
+const PREVIEW_CANCEL_TIMEOUT: Duration = Duration::from_secs(2);
+
 #[derive(Clone, Debug, Args)]
 pub struct HistoryArgs {
     #[command(subcommand)]
@@ -159,6 +161,77 @@ impl Client {
         }
         serde_json::from_slice(&body).map_err(error)
     }
+
+    async fn cancel_preview(&self, handle: &HistoryPreviewHandle) {
+        let _: Result<HistorySettings, CommandError> = self
+            .send(
+                self.request(reqwest::Method::POST, "/preview/cancel")
+                    .timeout(PREVIEW_CANCEL_TIMEOUT)
+                    .query(handle),
+            )
+            .await;
+    }
+}
+
+async fn preview_entries(
+    client: &Client,
+    repository: &RepositoryId,
+    handle: &HistoryPreviewHandle,
+    timeout: Duration,
+) -> Result<Vec<HistoryEntry>, CommandError> {
+    let result = preview_entries_inner(client, repository, handle, timeout).await;
+    if result.is_err() {
+        client.cancel_preview(handle).await;
+    }
+    result
+}
+
+async fn preview_entries_inner(
+    client: &Client,
+    repository: &RepositoryId,
+    handle: &HistoryPreviewHandle,
+    timeout: Duration,
+) -> Result<Vec<HistoryEntry>, CommandError> {
+    let expires = tokio::time::Instant::now() + timeout;
+    let mut offset = 0;
+    let mut entries = Vec::new();
+    loop {
+        let mut page: HistoryPreviewPage =
+            client
+                .send(client.request(reqwest::Method::GET, "/preview").query(
+                    &HistoryPreviewQuery {
+                        preview: handle.preview.clone(),
+                        offset,
+                    },
+                ))
+                .await?;
+        if page.reading
+            && &page.repository == repository
+            && page.preview == handle.preview
+            && page.offset == 0
+            && offset == 0
+        {
+            if tokio::time::Instant::now() >= expires {
+                return Err(error("history preview did not finish before the deadline"));
+            }
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            continue;
+        }
+        if &page.repository != repository
+            || page.preview != handle.preview
+            || page.offset != offset
+            || page.entries.is_empty()
+            || entries.len() + page.entries.len() > 256
+        {
+            return Err(error("history preview identity or bounds changed"));
+        }
+        entries.append(&mut page.entries);
+        match page.next {
+            Some(next) if next == entries.len() => offset = next,
+            None if page.ready_to_import => return Ok(entries),
+            _ => return Err(error("history preview is incomplete")),
+        }
+    }
 }
 
 pub(super) async fn run(
@@ -208,47 +281,13 @@ pub(super) async fn run(
                         .body(reqwest::Body::wrap_stream(stream)),
                 )
                 .await?;
-            let expires = tokio::time::Instant::now() + Duration::from_secs(180);
-            let mut offset = 0;
-            let mut entries = Vec::new();
-            loop {
-                let mut page: HistoryPreviewPage = client
-                    .send(
-                        client
-                            .request(Method::GET, "/preview")
-                            .query(&HistoryPreviewQuery {
-                                preview: handle.preview.clone(),
-                                offset,
-                            }),
-                    )
-                    .await?;
-                if page.reading
-                    && page.repository == target.repository
-                    && page.preview == handle.preview
-                    && page.offset == 0
-                    && offset == 0
-                {
-                    if tokio::time::Instant::now() >= expires {
-                        return Err(error("history preview did not finish before the deadline"));
-                    }
-                    tokio::time::sleep(Duration::from_millis(300)).await;
-                    continue;
-                }
-                if page.repository != target.repository
-                    || page.preview != handle.preview
-                    || page.offset != offset
-                    || page.entries.is_empty()
-                    || entries.len() + page.entries.len() > 256
-                {
-                    return Err(error("history preview identity or bounds changed"));
-                }
-                entries.append(&mut page.entries);
-                match page.next {
-                    Some(next) if next == entries.len() => offset = next,
-                    None if page.ready_to_import => break,
-                    _ => return Err(error("history preview is incomplete")),
-                }
-            }
+            let entries = preview_entries(
+                &client,
+                &target.repository,
+                &handle,
+                Duration::from_secs(180),
+            )
+            .await?;
             let mut text = format!(
                 "Destination {} at {}\nPreview {}\n",
                 target.repository, client.connection.endpoint, handle.preview

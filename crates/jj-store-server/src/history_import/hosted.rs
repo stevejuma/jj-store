@@ -42,6 +42,13 @@ struct Content {
     digest: [u8; 32],
     entries: Vec<HistoryEntry>,
 }
+
+struct FailedPreview {
+    actor: PrincipalId,
+    repository: RepositoryId,
+    error: Error,
+    expires: Instant,
+}
 impl Drop for Preview {
     fn drop(&mut self) {
         self.canceled.store(true, Ordering::Release);
@@ -52,6 +59,7 @@ pub(crate) struct Manager {
     state: PathBuf,
     installation: String,
     previews: Arc<Mutex<HashMap<String, Preview>>>,
+    failed_previews: Arc<Mutex<HashMap<String, FailedPreview>>>,
     confirm: Mutex<()>,
     upload_slots: Arc<Semaphore>,
 }
@@ -62,6 +70,7 @@ impl Manager {
             state: state.to_owned(),
             installation,
             previews: Arc::default(),
+            failed_previews: Arc::default(),
             confirm: Mutex::default(),
             upload_slots: Arc::new(Semaphore::new(2)),
         }
@@ -86,6 +95,14 @@ impl Manager {
 
     async fn available_previews(&self) -> tokio::sync::MutexGuard<'_, HashMap<String, Preview>> {
         let mut previews = self.previews.lock().await;
+        previews.retain(|_, value| value.expires > Instant::now());
+        previews
+    }
+
+    async fn available_failed_previews(
+        &self,
+    ) -> tokio::sync::MutexGuard<'_, HashMap<String, FailedPreview>> {
+        let mut previews = self.failed_previews.lock().await;
         previews.retain(|_, value| value.expires > Instant::now());
         previews
     }
@@ -218,6 +235,7 @@ impl HostedHistory for Manager {
         }
         let state = self.state.clone();
         let previews = self.previews.clone();
+        let failed_previews = self.failed_previews.clone();
         let handle = preview.clone();
         tokio::spawn(async move {
             let content = tokio::task::spawn_blocking(move || {
@@ -239,8 +257,37 @@ impl HostedHistory for Manager {
             })
             .await
             .unwrap_or(Err(Error::Unavailable));
-            if let Some(slot) = previews.lock().await.get_mut(&handle) {
-                slot.content = Some(content);
+            let mut previews = previews.lock().await;
+            match content {
+                Ok(content) => {
+                    if let Some(slot) = previews.get_mut(&handle) {
+                        slot.content = Some(Ok(content));
+                    }
+                }
+                Err(error) => {
+                    if let Some(preview) = previews.get(&handle) {
+                        let mut failed = failed_previews.lock().await;
+                        failed.retain(|_, value| value.expires > Instant::now());
+                        if failed.len() >= super::MAX_RESIDENT_PREVIEWS
+                            && let Some(oldest) = failed
+                                .iter()
+                                .min_by_key(|(_, value)| value.expires)
+                                .map(|(id, _)| id.clone())
+                        {
+                            failed.remove(&oldest);
+                        }
+                        failed.insert(
+                            handle.clone(),
+                            FailedPreview {
+                                actor: preview.actor,
+                                repository: preview.repository,
+                                error,
+                                expires: preview.expires,
+                            },
+                        );
+                        previews.remove(&handle);
+                    }
+                }
             }
         });
         Ok(HistoryPreviewHandle { preview })
@@ -253,10 +300,21 @@ impl HostedHistory for Manager {
     ) -> Result<HistoryPreviewPage> {
         let actor = Self::principal(&destination).await?;
         let mut previews = self.available_previews().await;
-        let preview = previews
+        let Some(preview) = previews
             .get_mut(&query.preview)
             .filter(|entry| entry.actor == actor && entry.repository == destination.repository)
-            .ok_or(Error::SourceStale)?;
+        else {
+            drop(previews);
+            let mut failed = self.available_failed_previews().await;
+            let error = failed
+                .get(&query.preview)
+                .filter(|entry| entry.actor == actor && entry.repository == destination.repository)
+                .map(|entry| entry.error);
+            if error.is_some() {
+                failed.remove(&query.preview);
+            }
+            return Err(error.unwrap_or(Error::SourceStale));
+        };
         let mut page = HistoryPreviewPage {
             preview: query.preview,
             repository: destination.repository,
@@ -298,6 +356,14 @@ impl HostedHistory for Manager {
             .is_some_and(|entry| entry.actor == actor && entry.repository == destination.repository)
         {
             previews.remove(&query.preview);
+        }
+        drop(previews);
+        let mut failed = self.available_failed_previews().await;
+        if failed
+            .get(&query.preview)
+            .is_some_and(|entry| entry.actor == actor && entry.repository == destination.repository)
+        {
+            failed.remove(&query.preview);
         }
         Ok(HistorySettings { enabled: true })
     }

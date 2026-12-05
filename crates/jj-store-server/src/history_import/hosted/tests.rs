@@ -64,6 +64,43 @@ async fn page(
 }
 
 #[tokio::test]
+async fn failed_hosted_preview_is_evicted_without_client_cancel() {
+    let fixture = Fixture::new(8 * 1024 * 1024).await;
+    let manager = Manager::new(fixture.root.path(), "test-installation".into());
+    let handle = stage(&manager, &fixture, HistoryHarness::Cursor, "not-json\n").await;
+
+    tokio::time::timeout(Duration::from_secs(180), async {
+        loop {
+            if manager.previews.lock().await.is_empty() {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    })
+    .await
+    .unwrap();
+    assert!(manager.previews.lock().await.is_empty());
+    assert_eq!(manager.failed_previews.lock().await.len(), 1);
+    let query = HistoryPreviewQuery {
+        preview: handle.preview,
+        offset: 0,
+    };
+    assert!(matches!(
+        manager
+            .page(destination(&fixture, A, Permission::Write), query.clone())
+            .await,
+        Err(Error::Invalid)
+    ));
+    assert!(matches!(
+        manager
+            .page(destination(&fixture, A, Permission::Write), query)
+            .await,
+        Err(Error::SourceStale)
+    ));
+    assert!(manager.failed_previews.lock().await.is_empty());
+}
+
+#[tokio::test]
 async fn hosted_uploads_are_scoped_sanitized_and_receipt_backed() {
     let fixture = Fixture::new(8 * 1024 * 1024).await;
     let manager = Manager::new(fixture.root.path(), "test-installation".into());

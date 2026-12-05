@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed hosted import sanitization. Distinct redaction scopes are derived from server process state; installation and capture configuration are unchanged.",
-      "fingerprint": "a515e6ebc9672c5f880d61445c2b3ce06ad005ad262241eb1e0172dcd6971ee5"
+      "reason": "Reviewed the hosted eviction regression polling bound; server configuration, environment, and lifecycle guidance remain unchanged.",
+      "fingerprint": "13f351f34f8b850dbcc922707f383f6de8cbe964fad233c4a8b164c32d99d204"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted history parser regression imports. The command definitions, arguments and generated reference are unchanged.",
-      "fingerprint": "7f1f862645df54b599e6501bd9f46d3adf4722a71d6a030b67b9d6c12adfb71d"
+      "reason": "Reviewed explicit test-module imports for hosted preview cleanup; public CLI syntax, installation, and working guides remain unchanged.",
+      "fingerprint": "ecf87a32f63883497cf65e6294022b04c0c8e56b8d6b07a9c7221e33adb4e51c"
     }
   },
   {

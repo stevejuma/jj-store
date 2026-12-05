@@ -69,4 +69,15 @@ Upload and preview authorize no write. The server bounds upload and preview
 size, deletes raw bytes after processing, and retains only sanitized entries and
 opaque handles. A lost confirmation retains the original request identity.
 Unknown status does not prove rejection. On an unavailable or timed-out
-confirmation, retain the original request identity and inspect its receipt.
+confirmation, retain the original request identity and inspect its receipt. The
+server MUST evict a resident preview immediately when asynchronous parsing
+finishes with a definitive error, releasing upload capacity even when the client
+disconnects. A separate bounded set of at most four expiring error tombstones
+preserves the original error for the first authorized page request; that request
+consumes the tombstone and later use of the opaque handle is stale. After
+receiving a preview handle, the CLI MUST best-effort cancel that exact handle
+before returning any definitive page rejection, identity or bounds failure,
+incomplete pagination or local preview deadline. Cancellation failure does not
+replace the original preview error, and the cleanup request uses a separate
+two-second bound below the normal request timeout. Unknown confirmation outcomes
+keep their request identity and are not treated as abandoned previews.
