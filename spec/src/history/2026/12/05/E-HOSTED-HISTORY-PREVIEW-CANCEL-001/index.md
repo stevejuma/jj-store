@@ -43,6 +43,7 @@ verification
 - crates/jj-store-cli/src/agent_commands/history/tests.rs
 - crates/jj-store-server/src/history_import/hosted.rs
 - crates/jj-store-server/src/history_import/hosted/tests.rs
+- docs/maintenance/coverage.json
 - spec/src/current/contracts/api/31-local-capture-configuration-editing.md
 - spec/src/current/contracts/cli/18-m18-automatic-capture-configuration-and-controls-continued-2.md
 - spec/src/current/progress/M18/index.md
@@ -102,6 +103,49 @@ pnpm dev:disk
 The governed storage report completed and showed only 0.3 GiB free. Local Rust
 compilation was therefore not started. Both focused tests are retained and
 hosted affected-Rust CI is the compilation and execution gate.
+<!-- /run -->
+
+<!-- run -->
+### Run 3
+
+```yaml
+result: fail
+failures: 1
+hasNote: true
+noteEncoding: markdown
+```
+
+```shell
+pnpm docs:review configuration "Reviewed hosted preview failure eviction; server configuration defaults, environment variables, and lifecycle guidance are unchanged."
+pnpm docs:review
+```
+
+**Notes**
+
+The scoped configuration review passed. The complete review then identified the
+separately changed CLI source fingerprint and required its own acknowledgement.
+<!-- /run -->
+
+<!-- run -->
+### Run 4
+
+```yaml
+result: pass
+failures: 0
+hasNote: true
+noteEncoding: markdown
+```
+
+```shell
+pnpm docs:review cli "Reviewed hosted history preview cleanup; best-effort cancellation changes failure resource handling without changing public CLI syntax, installation, or working guides."
+pnpm docs:review
+```
+
+**Notes**
+
+The scoped CLI review updated the source fingerprint after confirming that the
+existing public CLI, installation and working guides remain accurate. The
+complete mapped-source documentation review then passed.
 <!-- /run -->
 <!-- /evidence-field -->
 
