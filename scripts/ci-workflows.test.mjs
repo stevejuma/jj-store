@@ -349,6 +349,7 @@ test("manual and release qualification pin one source and require every lane", (
   });
   assert.deepEqual(release.jobs.qualify.with, { ref: "${{ inputs.source }}" });
   assert.equal(release.jobs.archives.needs, "qualify");
+  assert.equal(release.jobs.archives["timeout-minutes"], 240);
   const archiveSteps = release.jobs.archives.steps,
     protoc = archiveSteps.findIndex(
       (step) => step.with?.tool === "protoc@3.36.2",

@@ -17,6 +17,12 @@ to every qualified native archive lane. The cross-platform installer is pinned,
 reported before compilation and covered by parsed workflow regression. Source
 admission, full qualification, package/image authority and M30 gates remain.
 
+E-CI-RELEASE-ARCHIVE-TIMEOUT-001 extends only the qualified archive job ceiling
+from two to four hours after a cold macOS Intel build spent 103 minutes on the
+main binaries and timed out during its separate embedded RustFS build. Parsed
+workflow regression pins the new ceiling; every platform, archive assertion,
+failure rule, dependent publication gate and M30 status remains unchanged.
+
 E-CI-MAIN-IMAGE-PROTOC-001 applies the same pinned compiler prerequisite to both
 development-image architecture lanes after a real two-architecture failure. The
 parsed workflow regression preserves ordering; source admission, container
