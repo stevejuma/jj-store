@@ -9,6 +9,7 @@ import {
   initialStatus,
 } from "./production-store-state.svelte.js";
 import { bootstrap as loadBootstrap } from "../api/bootstrap.js";
+import { revokeBrowserSession } from "../api/browser-session.js";
 import { repositories as loadRepositories } from "../api/repositories.js";
 import { ApiError } from "../api/client.js";
 import type { StoreDataSource } from "./native-data-source.js";
@@ -20,6 +21,20 @@ import { initializeAuthenticatedBrowserStore } from "./production-browser-sessio
 
 type History = ReturnType<typeof createStoreRouteHistory>;
 type Reader = ReturnType<typeof createProductionStoreReader>;
+
+async function loadProductionBootstrap(
+  fetcher: typeof fetch | undefined,
+  signal: AbortSignal,
+) {
+  try {
+    return await loadBootstrap(fetcher, signal);
+  } catch (cause) {
+    if (!(cause instanceof ApiError) || cause.code !== "session_expired")
+      throw cause;
+    await revokeBrowserSession(fetcher, signal);
+    return loadBootstrap(fetcher, signal);
+  }
+}
 
 export function requireProductionSource(source: StoreDataSource | null) {
   if (!source) throw new ApiError("not_connected");
@@ -132,7 +147,10 @@ export async function initializeProductionStore(options: {
 }) {
   options.data.status.connection = "connecting";
   try {
-    const bootstrap = await loadBootstrap(options.fetcher, options.signal);
+    const bootstrap = await loadProductionBootstrap(
+      options.fetcher,
+      options.signal,
+    );
     if (options.signal.aborted) return;
     options.data.accessMode = bootstrap.access_mode;
     options.data.storageReady = bootstrap.storage.ready;

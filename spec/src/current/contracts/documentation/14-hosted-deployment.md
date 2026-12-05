@@ -16,6 +16,12 @@ session. Non-HTTPS public origins retain token login but do not advertise
 passkeys; Coolify remains responsible for public TLS while the image accepts
 private HTTP from its proxy.
 
+Browser reload guidance MUST describe an expired HttpOnly session cookie as a
+recoverable login transition. An exact `session_expired` bootstrap response
+expires the cookie through the same-origin logout route, retries bootstrap once
+and then presents token/passkey login without a bearer header. Other bootstrap
+errors remain fail closed and MUST NOT trigger an unbounded retry loop.
+
 Hosted operator guidance MAY use one explicitly granted operator Admin bearer
 for repository creation, identity, agent and runtime-configuration management.
 It MUST still grant repository Admin separately and describe that neither server

@@ -57,8 +57,11 @@ export async function createBrowserSession(
     throw new ApiError(value.code ?? "invalid_credential");
 }
 
-export async function revokeBrowserSession(fetcher: typeof fetch = fetch) {
-  const { response, value } = await request("POST", fetcher);
+export async function revokeBrowserSession(
+  fetcher: typeof fetch = fetch,
+  signal?: AbortSignal,
+) {
+  const { response, value } = await request("POST", fetcher, undefined, signal);
   if (!response.ok || value.authenticated !== false)
     throw new ApiError(value.code ?? "session_logout_failed");
 }
