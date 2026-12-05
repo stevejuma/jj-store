@@ -206,6 +206,11 @@ publisher/image failures explicitly accepted by the user remain separately
 visible. No collector, assertion, quarantine, credential scope, release
 authority or advisory gate is relaxed.
 
+The registry closure verifier permits third-party peer context refresh while
+retaining every direct version and first-party peer identity after admitted
+package normalization. Unknown first-party edges and unselected first-party
+metadata changes remain rejected (E-DEPENDENCY-PEER-CONTEXT-001).
+
 <!-- dependency-intake:framework-registry:start -->
 
 Current registry dependency coordinates; qualification remains separate.
