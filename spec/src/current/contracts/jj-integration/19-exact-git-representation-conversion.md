@@ -7,6 +7,13 @@ remain native durable dependencies. Imported metadata is validated before the
 pinned decoder can normalize or replace it. Cache removal must not reidentify
 accepted imported commits or their exported children.
 
+The default complete conversion closure admits at most 100,000 retained records,
+three GiB of aggregate raw Git object bytes, 32 MiB for any one object and a
+dependency or ancestry depth of 512. Aggregate accounting is invocation-owned;
+it is not a retained-memory allowance. Exhaustion rejects the complete
+conversion rather than truncating its native evidence, and callers cannot weaken
+these fixed defaults through repository or remote configuration.
+
 The native Git RPC accepts typed records and optional native head transitions,
 never an arbitrary Git command, endpoint, selected principal or raw manifest.
 The service verifies conversion evidence using the pinned integration crate and
