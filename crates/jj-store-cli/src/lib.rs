@@ -31,6 +31,7 @@ pub mod review_commands;
 mod review_presentation;
 pub mod server_commands;
 pub mod server_desktop;
+mod server_healthcheck;
 mod server_process;
 pub mod stack_commands;
 mod state_lease;

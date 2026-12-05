@@ -56,7 +56,7 @@ GNU/Linux/macOS ARM64/x86-64 bundles include server, client, RustFS, Help and a
 checksummed standalone server. Main-image web installs uv 0.9.28, pkg-config and
 libdbus-1-dev before `web:build`; release pins Python 3.12 for TOML. Main
 publishes bounded source/`main` images after
-[hosted-image acceptance](33-hosted-rustfs-image.md). Development builds can
+[image health acceptance](33-hosted-rustfs-image.md). Development builds can
 [reuse exact RustFS inputs](31-ci-execution.md); their scans stay advisory while
 qualified Git/`latest` scans block. Linux uses Debian 12 with D-Bus; registry
 state MUST remain an absent writable-volume child until explicit init. Rust 1.99
