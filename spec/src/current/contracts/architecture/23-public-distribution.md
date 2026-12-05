@@ -53,16 +53,16 @@ republish an artifact. No dependency automation merges PRs, signs artifacts,
 publishes packages or deploys applications.
 
 GNU/Linux/macOS ARM64/x86-64 bundles include server, client, RustFS, Help and a
-checksummed standalone server. Main-image web installs pinned uv 0.9.28,
-pkg-config and libdbus-1-dev before `web:build` for staged docs/locked MkDocs;
-release pins Python 3.12 for TOML. Every main push publishes bounded
-source/`main` images after the
-[hosted-image acceptance](33-hosted-rustfs-image.md); their scans stay advisory
-while qualified Git/`latest` scans block. Linux images pin Debian 12 with D-Bus;
-registry state MUST remain an absent writable-volume child until explicit init.
-Rust 1.99 and released Kingfisher libraries replace checkout-only dependencies.
-Privacy policy and compiled cache identities distinguish the released rule set.
-Source admission, immutable identities, manifest CAS and WAL receipts remain
+checksummed standalone server. Main-image web installs uv 0.9.28, pkg-config and
+libdbus-1-dev before `web:build`; release pins Python 3.12 for TOML. Main
+publishes bounded source/`main` images after
+[hosted-image acceptance](33-hosted-rustfs-image.md). Development builds can
+[reuse exact RustFS inputs](31-ci-execution.md); their scans stay advisory while
+qualified Git/`latest` scans block. Linux uses Debian 12 with D-Bus; registry
+state MUST remain an absent writable-volume child until explicit init. Rust 1.99
+and released Kingfisher libraries replace checkout-only dependencies. Privacy
+policy and compiled cache identities distinguish the released rule set. Source
+admission, immutable identities, manifest CAS and WAL receipts remain
 authoritative; distribution and derived caches cannot publish repository state.
 
 E-CI-TARGETED-SHARDS-001 retains the affected-backend heavy cohort at two hash

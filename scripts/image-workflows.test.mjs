@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 
 import { parse as parseYaml } from "yaml";
@@ -54,6 +57,68 @@ test("main image installs protoc before the embedded runtime build", () => {
     step.run?.includes("runtime/embedded-rustfs/Cargo.toml"),
   );
   assert.ok(install >= 0 && install < report && report < build);
+});
+
+test("main image reuses only the exact checksum-verified RustFS runtime", () => {
+  const steps = parseYaml(
+    readFileSync(".github/workflows/publish-main-image.yml", "utf8"),
+  ).jobs.architecture.steps;
+  const input = steps.find((step) => step.id === "rustfs-inputs");
+  const cache = steps.find((step) => step.id === "rustfs-binary-cache");
+  const build = steps.find(
+    (step) => step.name === "Build or reuse embedded RustFS",
+  );
+  assert.match(input.run, /HEAD:runtime\/embedded-rustfs/);
+  assert.match(input.run, /rustc -vV/);
+  assert.match(input.run, /protoc --version/);
+  assert.match(
+    cache.with.key,
+    /matrix\.arch.*steps\.rustfs-inputs\.outputs\.digest/,
+  );
+  assert.equal(cache.with["restore-keys"], undefined);
+  assert.equal(
+    build.env.CACHE_HIT,
+    "${{ steps.rustfs-binary-cache.outputs.cache-hit }}",
+  );
+  const acceptance = steps.findIndex((step) =>
+    step.run?.includes("container-acceptance.py"),
+  );
+  assert.ok(acceptance > steps.indexOf(build));
+  assert.equal(steps[acceptance].if, undefined);
+
+  const fixture = mkdtempSync(join(tmpdir(), "jj-fs-binary-test-"));
+  try {
+    const payload = join(fixture, ".release/rustfs-runtime/jj-store-rustfs");
+    const run = (hit) =>
+      execFileSync(
+        "bash",
+        [
+          "-ec",
+          `
+      pnpm() {
+        mkdir -p runtime/embedded-rustfs/target/release
+        printf 'built runtime' > runtime/embedded-rustfs/target/release/jj-store-rustfs
+        printf 'build\\n' >> build.log
+      }
+      ${build.run}
+    `,
+        ],
+        { cwd: fixture, env: { ...process.env, CACHE_HIT: hit } },
+      );
+    run("false");
+    assert.equal(readFileSync(payload, "utf8"), "built runtime");
+    run("true");
+    assert.equal(readFileSync(join(fixture, "build.log"), "utf8"), "build\n");
+    writeFileSync(payload, "corrupt runtime");
+    run("true");
+    assert.equal(readFileSync(payload, "utf8"), "built runtime");
+    assert.equal(
+      readFileSync(join(fixture, "build.log"), "utf8"),
+      "build\nbuild\n",
+    );
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });
 
 test("server container installs its runtime D-Bus library before dropping privileges", () => {

@@ -56,6 +56,10 @@ E-CI-DOC-REVIEW-SCOPE-001 recognizes the single documentation review manifest as
 policy metadata. Verify metadata-only, mixed server/CLI, shared manifest and
 explicit full selections. Pages continues checking review fingerprints.
 
+E-CI-RUSTFS-IMAGE-CACHE-001 verifies a miss, checksum-valid exact hit and
+corrupt payload fallback. Local workflow tests do not qualify a published image
+or prove a hosted speedup. Both architectures still run container acceptance.
+
 E-CI-MAIN-IMAGE-SCAN-001 keeps the qualified release image's HIGH/CRITICAL scan
 blocking while making the every-main development scan advisory. The scan still
 runs and reports findings after container acceptance; only successful acceptance
