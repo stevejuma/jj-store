@@ -43,6 +43,12 @@ primary and backup credentials through the environment, never command arguments.
 Rollback reattaches the untouched legacy volume and image rather than rewriting
 either volume in place.
 
+E-HOSTED-HISTORY-PREVIEW-CANCEL-001/002 apply JST-DOC-002 to failed-preview
+eviction and its regression timing. Server configuration, environment,
+lifecycle, public CLI syntax and deployment guidance remain unchanged. This
+documentation review does not replace the retained rebuilt-CLI and restarted
+native-service qualification against real RustFS.
+
 Documentation closure requires the complete offline Mermaid render, generated
 command references and strict link/anchor build. Passing documentation does not
 qualify either image architecture, live Coolify routing or an R2 recovery point.

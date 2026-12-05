@@ -1,3 +1,4 @@
+use super::{Client, Connection, Duration, HistoryPreviewHandle, preview_entries};
 use clap::Subcommand as _;
 use jj_store_model::RepositoryId;
 

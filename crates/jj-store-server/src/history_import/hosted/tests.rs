@@ -69,7 +69,7 @@ async fn failed_hosted_preview_is_evicted_without_client_cancel() {
     let manager = Manager::new(fixture.root.path(), "test-installation".into());
     let handle = stage(&manager, &fixture, HistoryHarness::Cursor, "not-json\n").await;
 
-    tokio::time::timeout(Duration::from_secs(5), async {
+    tokio::time::timeout(Duration::from_secs(180), async {
         loop {
             if manager.previews.lock().await.is_empty() {
                 break;

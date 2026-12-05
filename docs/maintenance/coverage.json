@@ -101,8 +101,8 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed hosted preview failure eviction; server configuration defaults, environment variables, and lifecycle guidance are unchanged.",
-      "fingerprint": "d5892fdc162fd1f1977b105e6a2d72c48fcd6e808f8308464e682a3942bf28b7"
+      "reason": "Reviewed the hosted eviction regression polling bound; server configuration, environment, and lifecycle guidance remain unchanged.",
+      "fingerprint": "13f351f34f8b850dbcc922707f383f6de8cbe964fad233c4a8b164c32d99d204"
     }
   },
   {
@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed hosted history preview cleanup; best-effort cancellation changes failure resource handling without changing public CLI syntax, installation, or working guides.",
-      "fingerprint": "b8b76563566aa986dfbe24f50d165ef6c27696fb586bcfee0c1a4f0e6b731b8c"
+      "reason": "Reviewed explicit test-module imports for hosted preview cleanup; public CLI syntax, installation, and working guides remain unchanged.",
+      "fingerprint": "ecf87a32f63883497cf65e6294022b04c0c8e56b8d6b07a9c7221e33adb4e51c"
     }
   },
   {
