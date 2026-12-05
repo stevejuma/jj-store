@@ -52,6 +52,10 @@ selects them. The selector's exact regression suite is its required product-lane
 proof. Unknown scripts and explicit full/main/qualification execution remain
 broad; this optimization is not container or release qualification evidence.
 
+E-CI-DOC-REVIEW-SCOPE-001 recognizes the single documentation review manifest as
+policy metadata. Verify metadata-only, mixed server/CLI, shared manifest and
+explicit full selections. Pages continues checking review fingerprints.
+
 E-CI-MAIN-IMAGE-SCAN-001 keeps the qualified release image's HIGH/CRITICAL scan
 blocking while making the every-main development scan advisory. The scan still
 runs and reports findings after container acceptance; only successful acceptance

@@ -97,6 +97,12 @@ Unclassified scripts, shared build/test inputs, `all_checks`, main and
 qualification remain fail-closed and broad; a light PR plan does not qualify or
 publish an image or release.
 
+`docs/maintenance/coverage.json` records documentation review and is an explicit
+policy input. It MUST retain documentation review and Pages validation without
+expanding PR product selection. Mixed source and review changes retain the
+source's complete affected domains. Unknown paths, shared Cargo inputs and
+explicit full checks continue to select the broad plan.
+
 E-CI-STORYBOOK-LIFETIME-001 retains the three required source Storybook jobs
 while dividing each job's declared shard into four disjoint twelve-way segments.
 Each segment MUST start a fresh browser process, run without retries and emit a

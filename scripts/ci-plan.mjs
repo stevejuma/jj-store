@@ -11,7 +11,9 @@ import {
 
 const policyToolingInputs = new Set([
   ".github/workflows/publish-main-image.yml",
+  "docs/maintenance/coverage.json",
   "scripts/changeset-check.mjs",
+  "scripts/ci-doc-review-scope.test.mjs",
   "scripts/ci-plan.mjs",
   "scripts/ci-selection.test.mjs",
   "scripts/container-acceptance.py",
