@@ -136,3 +136,11 @@ credentials and accepts text or JSON output. OpenCode export reads one selected
 SQLite session locally and writes the owned version-1 session stream. The
 history subcommands use `--repo` for the hosted destination. Jujutsu’s inherited
 `--repository` selects working-copy context independently.
+
+After preview upload returns an opaque handle, the CLI polls only that exact
+repository/handle/offset sequence. A page rejection, identity or bounds change,
+incomplete pagination or local deadline performs a best-effort cancel of the
+exact handle with a separate two-second timeout before returning the original
+error. Cleanup failure cannot replace that error or turn an unknown confirmation
+outcome into a rejected request. Successful previews retain their handle for
+explicit confirmation.
