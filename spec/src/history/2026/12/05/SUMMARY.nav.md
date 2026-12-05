@@ -12,3 +12,5 @@
   {{#include E-HOSTED-SESSION-RECOVERY-002/SUMMARY.nav.md}}
 - [E-M12-011](E-M12-011/index.md)
   {{#include E-M12-011/SUMMARY.nav.md}}
+- [E-M12-012](E-M12-012/index.md)
+  {{#include E-M12-012/SUMMARY.nav.md}}
