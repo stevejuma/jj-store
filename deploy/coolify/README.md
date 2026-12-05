@@ -22,6 +22,10 @@ starts reuse the same state, browser sessions and RustFS data. Back up the named
 `jj_store_data` volume; the separately configured verified R2 backup is an
 additional recovery path, not a replacement for this persistent volume.
 
+The image healthcheck loads that retained configuration and probes the private
+listener over loopback. Coolify should use the image-defined healthcheck; no
+custom `curl`, public HTTPS probe or container-side certificate is required.
+
 Create the private backup bucket with the current Cloudflare CLI:
 
 ```sh

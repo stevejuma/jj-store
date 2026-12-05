@@ -47,5 +47,7 @@ ENV JJ_STORE_ACP_EXECUTABLE=/usr/local/bin/lapis-acp \
 VOLUME ["/data"]
 EXPOSE 8080
 STOPSIGNAL SIGTERM
+HEALTHCHECK --interval=10s --timeout=5s --start-period=120s --retries=6 \
+  CMD ["/usr/local/bin/jj-store", "healthcheck", "--config", "/data/jj-store/server.toml"]
 ENTRYPOINT ["/usr/local/bin/jj-store"]
 CMD ["serve-hosted"]

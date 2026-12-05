@@ -114,8 +114,8 @@
       "docs/site/getting-started/work.md"
     ],
     "review": {
-      "reason": "Reviewed explicit test-module imports for hosted preview cleanup; public CLI syntax, installation, and working guides remain unchanged.",
-      "fingerprint": "ecf87a32f63883497cf65e6294022b04c0c8e56b8d6b07a9c7221e33adb4e51c"
+      "reason": "Reviewed the hidden container health probe together with the hosted preview cleanup. Public command syntax, installation and working guides remain accurate.",
+      "fingerprint": "0f97484fefc7d8a7e4bda43250a26341e91e9b0bd9bd3ddc3033a14d30f31694"
     }
   },
   {

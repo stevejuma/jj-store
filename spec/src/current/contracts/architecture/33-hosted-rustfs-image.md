@@ -21,6 +21,15 @@ without making forwarded headers an authority. Container publication requires
 both linux/amd64 and linux/arm64 builds plus the numeric-non-root,
 read-only-root, persistent-volume restart acceptance.
 
+The image owns an exec-form healthcheck implemented by the bundled `jj-store`
+binary, without a shell or auxiliary HTTP client. It loads the retained hosted
+configuration, connects only to the listener's loopback address and supplies the
+configured public Host and Origin plus the current protocol header. The bounded
+probe succeeds only when the admitted bootstrap response reports the
+authenticated profile and ready storage; it sends no credential and follows no
+redirect. Image acceptance requires Docker to report healthy on both the first
+initialization and the retained-volume cold restart.
+
 The same installation volume owns private browser-session and passkey records.
 Passkeys therefore survive image replacement without entering RustFS repository
 objects or external backup authority. The image does not terminate TLS or

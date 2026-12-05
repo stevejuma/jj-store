@@ -65,6 +65,22 @@ def wait_ready(name):
     )
 
 
+def wait_healthy(name):
+    for _ in range(300):
+        state = json.loads(docker("inspect", name).stdout)[0]["State"]
+        health = state.get("Health", {})
+        if health.get("Status") == "healthy":
+            return
+        if health.get("Status") == "unhealthy" or not state.get("Running", False):
+            break
+        time.sleep(0.5)
+    raise RuntimeError(
+        "hosted image did not become healthy: "
+        + docker("inspect", name).stdout[-4000:]
+        + docker("logs", name).stderr[-4000:]
+    )
+
+
 def run(name, include_operator):
     args = [
         "run",
@@ -96,6 +112,18 @@ try:
     assert metadata["Config"]["User"] == "65532:65532"
     assert metadata["Config"]["Entrypoint"] == ["/usr/local/bin/jj-store"]
     assert metadata["Config"]["Cmd"] == ["serve-hosted"]
+    healthcheck = metadata["Config"]["Healthcheck"]
+    assert healthcheck["Test"] == [
+        "CMD",
+        "/usr/local/bin/jj-store",
+        "healthcheck",
+        "--config",
+        "/data/jj-store/server.toml",
+    ]
+    assert healthcheck["Interval"] == 10_000_000_000
+    assert healthcheck["Timeout"] == 5_000_000_000
+    assert healthcheck["StartPeriod"] == 120_000_000_000
+    assert healthcheck["Retries"] == 6
     assert "8080/tcp" in metadata["Config"]["ExposedPorts"]
     assert "7443/tcp" not in metadata["Config"]["ExposedPorts"]
     environment = dict(
@@ -129,6 +157,7 @@ try:
 
     docker("volume", "create", volume)
     run(first, True)
+    wait_healthy(first)
     port = wait_ready(first)
     assert get(port, "/help/")[0] == 200
     try:
@@ -171,6 +200,7 @@ print(text)
     assert json.loads(docker("inspect", first).stdout)[0]["State"]["ExitCode"] == 0
     docker("rm", first)
     run(second, False)
+    wait_healthy(second)
     port = wait_ready(second)
     assert get(port, "/")[0] == 200
     second_config = docker(

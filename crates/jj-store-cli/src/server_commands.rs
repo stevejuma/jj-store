@@ -78,6 +78,13 @@ pub enum ServerCommand {
         #[arg(long, default_value = "/usr/share/jj-store/web")]
         web_root: PathBuf,
     },
+    /// Probe the private hosted listener for the container runtime.
+    #[command(hide = true)]
+    Healthcheck {
+        /// Hosted server configuration retained on the persistent volume.
+        #[arg(long, default_value = "/data/jj-store/server.toml")]
+        config: PathBuf,
+    },
     /// Create or restore one verified repository point while the service is offline
     Backup {
         #[command(subcommand)]
@@ -497,6 +504,10 @@ async fn run(ui: &Ui, cli: ServerCli) -> AuthorityResult<()> {
                 Default::default(),
             )
             .await
+        }
+        ServerCommand::Healthcheck { config } => {
+            let config = Config::load(&config)?;
+            crate::server_healthcheck::check(&config).await
         }
         ServerCommand::Backup {
             command:

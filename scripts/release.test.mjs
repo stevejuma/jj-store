@@ -96,6 +96,14 @@ test("container images retain the paired embedded RustFS runtime", () => {
   assert.match(dockerfile, /CMD \["serve-hosted"\]/);
   assert.match(
     dockerfile,
+    /HEALTHCHECK --interval=10s --timeout=5s --start-period=120s --retries=6/,
+  );
+  assert.match(
+    dockerfile,
+    /CMD \["\/usr\/local\/bin\/jj-store", "healthcheck", "--config", "\/data\/jj-store\/server\.toml"\]/,
+  );
+  assert.match(
+    dockerfile,
     /COPY --from=qualified-payload \/payload\/jj-store-jj \/usr\/local\/bin\/jj-store-jj/,
   );
   assert.match(

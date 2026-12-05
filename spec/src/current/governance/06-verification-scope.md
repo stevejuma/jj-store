@@ -24,6 +24,12 @@ application browser lane remain required; no Axe rule or assertion is waived.
 Freshness evidence from a manual main run requires a successful complete gate
 and confirmation of the dispatch SHA in the same run attempt.
 
+E-HOSTED-HEALTHCHECK-001 starts at the Dockerfile metadata regression and the
+private CLI probe test, then widens to release tooling and the existing hosted
+image acceptance. Image qualification verifies exact exec-form metadata and
+waits for Docker health on both cold starts; source tests alone do not establish
+the amd64/arm64 candidate-image or live Coolify deployment gates.
+
 E-CI-SELECTION-001 keeps broad standard checks while recording a versioned
 shadow domain plan. Affected CLI, server and capture package closures add
 blocking targeted backend coverage with exact two-shard execution evidence.

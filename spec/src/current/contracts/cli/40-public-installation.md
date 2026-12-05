@@ -20,6 +20,13 @@ reuses a complete installation without the plaintext operator credential. These
 commands do not provision certificates, publish the RustFS port or treat an
 unverified remote object copy as primary storage.
 
+The container's private hidden healthcheck command loads the retained hosted
+configuration and probes its configured listener through loopback with the
+public Host, Origin and protocol header. It follows no redirect, sends no
+credential, bounds the bootstrap response and succeeds only for authenticated
+mode with ready storage. It is an image-runtime implementation detail and does
+not expand the documented public administration command surface.
+
 M32 persistence extraction preserves JST-CLI-002/JST-CLI-004 command and paired
 executable contracts. CLI and server source-evidence consumers use the shared
 full-reference JJ decoder; structural Git admission alone cannot qualify source
