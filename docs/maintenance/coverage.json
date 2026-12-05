@@ -57,8 +57,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Confirmed redb 5 changes only disposable prepared scratch internals; local, Git, and conversion guide behavior remains unchanged.",
-      "fingerprint": "4d5c5357953813a3b64882f9fec3c6067e98af00eae78be5c48901d6a2bb1943"
+      "reason": "Reviewed the larger fixed local Git conversion closure bound on the combined hosted session-recovery and preview-cleanup tree. Conversion remains explicit and bounded; per-object, record-count and depth guards, hosted storage authority and repository-controlled configuration remain unchanged.",
+      "fingerprint": "7ceaefdf195bd9791a7a3872df277115ac85166b6c334d3011a724a1ec29d733"
     }
   },
   {
@@ -101,7 +101,7 @@
       "docs/site/technical/lifecycle.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted eviction regression polling bound; server configuration, environment, and lifecycle guidance remain unchanged.",
+      "reason": "Reviewed the fixed three-GiB aggregate raw-object closure admission against the combined hosted session-recovery and preview-cleanup tree. The 100,000-record, 32-MiB per-object and depth-512 guards remain unchanged, and no repository-controlled setting or credential surface is added.",
       "fingerprint": "13f351f34f8b850dbcc922707f383f6de8cbe964fad233c4a8b164c32d99d204"
     }
   },

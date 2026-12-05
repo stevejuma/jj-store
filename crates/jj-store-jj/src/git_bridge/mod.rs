@@ -34,7 +34,7 @@ impl Default for Limits {
     fn default() -> Self {
         Self {
             objects: 100_000,
-            bytes: 256 * 1024 * 1024,
+            bytes: 3 * 1024 * 1024 * 1024,
             object_bytes: 32 * 1024 * 1024,
             depth: 512,
         }

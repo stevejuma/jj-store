@@ -10,3 +10,9 @@
   {{#include E-HOSTED-SESSION-RECOVERY-001/SUMMARY.nav.md}}
 - [E-HOSTED-SESSION-RECOVERY-002](E-HOSTED-SESSION-RECOVERY-002/index.md)
   {{#include E-HOSTED-SESSION-RECOVERY-002/SUMMARY.nav.md}}
+- [E-M12-011](E-M12-011/index.md)
+  {{#include E-M12-011/SUMMARY.nav.md}}
+- [E-M12-012](E-M12-012/index.md)
+  {{#include E-M12-012/SUMMARY.nav.md}}
+- [E-M12-013](E-M12-013/index.md)
+  {{#include E-M12-013/SUMMARY.nav.md}}

@@ -82,6 +82,10 @@ name = "git_bridge"
 required-features = ["native"]
 
 [[test]]
+name = "git_bridge_limits"
+required-features = ["native"]
+
+[[test]]
 name = "local_history"
 required-features = ["local-history"]
 
