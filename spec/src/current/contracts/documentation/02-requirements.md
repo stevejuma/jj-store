@@ -24,3 +24,11 @@ source and archive evidence do not establish public package availability.
 E-DEPENDENCY-AUTOMATION-006 keeps version-independent topics fingerprinted on
 implementation sources so ordinary Dependabot Cargo pin bumps do not fail
 review.
+
+E-M12-013 preserves JST-DOC-001/002/003 documentation ownership and delivery
+gates while acknowledging the native Git aggregate-bound source change. The
+configuration and local reviews record the fixed three-GiB aggregate ceiling,
+unchanged per-object, record-count and depth guards, explicit local conversion,
+unchanged hosted storage authority and absence of a repository-controlled
+setting. Review receipts do not qualify the pending CLI release or live hosted
+repository publication.

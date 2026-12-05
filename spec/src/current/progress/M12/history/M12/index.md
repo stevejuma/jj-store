@@ -17,6 +17,7 @@ not a completion gate selection.
 | [E-M12-010](../../../../../history/2026/10/01/E-M12-010/index.md) | 2026-10-01 | pass            | Original outcome     |
 | [E-M12-011](../../../../../history/2026/12/05/E-M12-011/index.md) | 2026-12-05 | pending         | Capacity maintenance |
 | [E-M12-012](../../../../../history/2026/12/05/E-M12-012/index.md) | 2026-12-05 | pass            | Test inventory fix   |
+| [E-M12-013](../../../../../history/2026/12/05/E-M12-013/index.md) | 2026-12-05 | pass            | Docs review fix      |
 
 <!-- generated-navigation -->
 
