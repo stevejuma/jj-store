@@ -29,6 +29,14 @@ non-credential sentinel, WebSocket hello frames omit the token, and simultaneous
 Bearer and cookie authentication fails closed. OpenAPI declares both schemes
 without promising an unauthenticated public listener.
 
+When authenticated bootstrap rejects a presented opaque session as expired or
+revoked with `session_expired`, the first-party browser issues the existing
+logout request to expire that HttpOnly cookie, retries bootstrap exactly once
+and continues through the ordinary unauthenticated session check to the token
+and passkey login presentation. It never asks the user to delete browser data,
+never sends bearer material during recovery and never retries another bootstrap
+failure or loops when the bounded retry fails.
+
 Authenticated HTTPS deployments and authenticated `http://localhost` origins add
 WebAuthn passkeys without removing token login. Authentication start/finish is
 public within the existing exact Host/Origin/protocol/media admission;

@@ -292,3 +292,57 @@ test("authenticated bootstrap restores its secure browser session after a cold r
     expect(request.init?.credentials).toBe("same-origin");
   }
 });
+
+test("authenticated bootstrap expires a stale cookie and returns to login", async () => {
+  let bootstrapAttempts = 0;
+  const seen: { method: string; path: string; init?: RequestInit }[] = [];
+  const controller = createProductionStoreController({
+    fetcher: async (input, init) => {
+      const path = String(input);
+      const method = init?.method ?? "GET";
+      seen.push({ method, path, init });
+      if (path === "/v1/bootstrap") {
+        bootstrapAttempts += 1;
+        if (bootstrapAttempts === 1)
+          return new Response(JSON.stringify({ code: "session_expired" }), {
+            status: 401,
+            headers: { "content-type": "application/json" },
+          });
+        return response({
+          version: 1,
+          access_mode: "authenticated",
+          storage: { ready: true },
+          backups: [],
+          capabilities: {},
+        });
+      }
+      if (path === "/v1/session/logout" && method === "POST")
+        return response({ version: 1, authenticated: false });
+      if (path === "/v1/session" && method === "GET")
+        return new Response(JSON.stringify({ code: "session_required" }), {
+          status: 401,
+          headers: { "content-type": "application/json" },
+        });
+      throw new Error(`unexpected request ${method} ${path}`);
+    },
+  });
+  await ready(() => controller.state.status.connection !== "connecting");
+
+  expect(controller.state.accessMode).toBe("authenticated");
+  expect(controller.state.status.connection).toBe("disconnected");
+  expect(controller.state.status.error).toBe("");
+  expect(controller.state.authenticated).toBe(false);
+  expect(controller.state.repositories).toEqual([]);
+  expect(seen.map(({ method, path }) => `${method} ${path}`)).toEqual([
+    "GET /v1/bootstrap",
+    "POST /v1/session/logout",
+    "GET /v1/bootstrap",
+    "GET /v1/session",
+  ]);
+  for (const { init } of seen) {
+    const headers = new Headers(init?.headers);
+    expect(headers.has("authorization")).toBe(false);
+    expect(init?.credentials).toBe("same-origin");
+  }
+  controller.actions.destroy();
+});

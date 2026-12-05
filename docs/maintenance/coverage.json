@@ -141,8 +141,8 @@
       "docs/site/guides/conversion.md"
     ],
     "review": {
-      "reason": "Reviewed the hosted Agents picker and client types with the clarified hosted history response descriptions.",
-      "fingerprint": "c1433a2a41d3c491ec602f367e1afc9eb98de04f53f1071f661ff821adaa888c"
+      "reason": "Reviewed the extracted hosted stale-session bootstrap helper and unchanged token/passkey recovery guidance after satisfying the production module size boundary.",
+      "fingerprint": "8cdbe4cd00babc6b15631b9027250e3d965b5211d81db33785c1433514c4b3b8"
     }
   },
   {

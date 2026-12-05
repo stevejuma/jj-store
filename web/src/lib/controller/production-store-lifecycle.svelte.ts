@@ -8,10 +8,10 @@ import {
   clearProductionStoreView,
   initialStatus,
 } from "./production-store-state.svelte.js";
-import { bootstrap as loadBootstrap } from "../api/bootstrap.js";
 import { repositories as loadRepositories } from "../api/repositories.js";
 import { ApiError } from "../api/client.js";
 import type { StoreDataSource } from "./native-data-source.js";
+import { loadProductionBootstrap } from "./production-store-bootstrap.js";
 import type { createProductionStoreReader } from "./production-store-reader.svelte.js";
 import type { ProductionStoreState } from "./production-store-state.svelte.js";
 import { storeErrorMessage } from "./http-store-data-source.js";
@@ -20,11 +20,6 @@ import { initializeAuthenticatedBrowserStore } from "./production-browser-sessio
 
 type History = ReturnType<typeof createStoreRouteHistory>;
 type Reader = ReturnType<typeof createProductionStoreReader>;
-
-export function requireProductionSource(source: StoreDataSource | null) {
-  if (!source) throw new ApiError("not_connected");
-  return source;
-}
 
 export function reportProductionStoreError(
   data: ProductionStoreState,
@@ -132,7 +127,10 @@ export async function initializeProductionStore(options: {
 }) {
   options.data.status.connection = "connecting";
   try {
-    const bootstrap = await loadBootstrap(options.fetcher, options.signal);
+    const bootstrap = await loadProductionBootstrap(
+      options.fetcher,
+      options.signal,
+    );
     if (options.signal.aborted) return;
     options.data.accessMode = bootstrap.access_mode;
     options.data.storageReady = bootstrap.storage.ready;

@@ -1,4 +1,4 @@
-import { requireProductionSource } from "./production-store-lifecycle.svelte.js";
+import { requireProductionSource } from "./production-store-bootstrap.js";
 import type { StoreDataSource } from "./native-data-source.js";
 
 export function createProductionSessionState() {
