@@ -45,12 +45,12 @@ Current registry dependency coordinates; qualification remains separate.
 <!-- prettier-ignore -->
 | Manifest | Dependency | Range | Locked version |
 | --- | --- | --- | --- |
-| `package.json` (devDependencies) | `@lapismd/design-core` | `^0.13.8` | `0.13.8` |
+| `package.json` (devDependencies) | `@lapismd/design-core` | `^0.13.9` | `0.13.9` |
 | `package.json` (devDependencies) | `@lapismd/mira` | `~0.2.0` | `0.2.0` |
 | `package.json` (devDependencies) | `@lapismd/spec-validator` | `^0.2.1` | `0.2.1` |
 | `package.json` (devDependencies) | `@lapismd/storybook-addon-visual-delta` | `^0.1.5` | `0.1.5` |
 
 Manifest, peer and integrity facts SHA256:
-`f872c03c1f4e6ef2937dd39bd968ec6eae60017ab696e382d8bdcd9e4cef0e03`.
+`5e3cfd2ddddbd06c57a90a1e06d6e95c032de7d550b030ca6d2af1ea8c9cb11f`.
 
 <!-- dependency-intake:framework-registry:end -->
