@@ -42,7 +42,7 @@ jobs:
           capability: node
           native-dependencies: "false"
           build-tools: "false"
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
+      - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721
         with:
           tool: uv@0.9.28
       - name: Install Help reference build dependencies
@@ -87,7 +87,7 @@ jobs:
         with:
           build-tools: "false"
       - name: Install embedded runtime protocol compiler
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721
         with:
           tool: protoc@3.36.2
       - name: Report embedded runtime protocol compiler
@@ -106,7 +106,7 @@ jobs:
             "$protoc_version" "$system_compiler" "${ImageOS:-}" "${ImageVersion:-}" \
             "${RUSTFLAGS:-}" "${CARGO_ENCODED_RUSTFLAGS:-}" | sha256sum | cut -d ' ' -f 1)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         id: rustfs-binary-cache
         with:
           path: .release/rustfs-runtime
