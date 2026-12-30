@@ -18,7 +18,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 pulldown-cmark = { version = "=0.13.6", default-features = false }
 ed25519-dalek = "=3.0.0"
 jj-agent.workspace = true
-rustix = { version = "=1.1.6", features = ["process"] }
+rustix = { version = "=1.1.7", features = ["process"] }
 notify = "9.0"
 jj-store-capture.workspace = true
 jj-store-conversations.workspace = true
@@ -32,7 +32,7 @@ jj-store-http.workspace = true
 jj-store-adapters.workspace = true
 jj-store-tantivy.workspace = true
 zeroize = "1"
-jsonwebtoken = { version = "11", default-features = false, features = ["rust_crypto"] }
+jsonwebtoken = { version = "12", default-features = false, features = ["rust_crypto"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
 tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
 futures = "0.3"
